@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "rate": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 100
+        },
+        "surge": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 350
+        },
+        "deadline": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 1500
+        },
+        "payment": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 350
+        },
+        "stock": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 250
+        },
+        "failure": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 35
+        },
+        "arrivals": {
+          "anyOf": [
+            {
+              "minItems": 1,
+              "maxItems": 4500,
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 23999
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seed",
+        "rate",
+        "surge",
+        "deadline",
+        "payment",
+        "stock",
+        "failure",
+        "arrivals"
+      ],
+      "additionalProperties": false
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "integer",
+          "minimum": 70,
+          "maximum": 100
+        },
+        "budget": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "target",
+        "budget"
+      ],
+      "additionalProperties": false
+    },
+    "mask": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63
+    }
+  },
+  "required": [
+    "input",
+    "settings",
+    "mask"
+  ],
+  "additionalProperties": false
+}

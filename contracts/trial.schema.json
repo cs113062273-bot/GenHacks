@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "index": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "mask": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "test",
+        "confirm"
+      ]
+    },
+    "baseline": {
+      "type": "object",
+      "properties": {
+        "offered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "onTime": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "p95Ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "orphanMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "waves": {
+          "minItems": 2,
+          "maxItems": 2,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "offered": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "onTime": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "offered",
+              "onTime"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "offered",
+        "onTime",
+        "attempts",
+        "p95Ms",
+        "orphanMs",
+        "waves"
+      ],
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "offered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "onTime": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "p95Ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "orphanMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "waves": {
+          "minItems": 2,
+          "maxItems": 2,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "offered": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "onTime": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "offered",
+              "onTime"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "offered",
+        "onTime",
+        "attempts",
+        "p95Ms",
+        "orphanMs",
+        "waves"
+      ],
+      "additionalProperties": false
+    },
+    "rescued": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "regressed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "gainCI": {
+      "anyOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "predictedGain": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "index",
+    "mask",
+    "phase",
+    "baseline",
+    "candidate",
+    "rescued",
+    "regressed",
+    "gainCI",
+    "predictedGain",
+    "reason"
+  ],
+  "additionalProperties": false
+}

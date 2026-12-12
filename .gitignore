@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.work/
+research.txt
+skill/
+*.log
+.env*
+.venv/
+__pycache__/
+artifacts/
+data/
+docs/*.local.md
