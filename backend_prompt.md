@@ -1,5 +1,7 @@
 # Claude 實作任務｜Reflow 本機干預驗證引擎
 
+**blind2 完成後的下一次修改請直接執行 [後端修正指令](backend_fix_prompt.md)。** 下文保留原始設計供查閱。不要重跑原評估流程。
+
 你負責實作、執行、實驗、修正與交付後端。請在本專案直接完成程式，不要只回覆計畫。先讀根目錄 research.txt、skill/main_SKILL.md、skill/aux_champion_SKILL.md、README.md、docs/decision.md、contracts/wire.ts、contracts/project.mjs、src/{engine,robust}.ts、src/Sandbox.tsx 以及測試。遵循所有適用的本地 Skill 與使用者最新指示。桌面版、零額外預算、禁止付費 API，不用 computer-use，不做影片、不對外發布。不要用歷史專案的程式。保持前端與既有研究檔，必要契約變更須同步所有消費者並記錄。用英文傳回 UI 文案，文件與結案說明可用繁中。
 
 ## 1. 使用者、產品邊界、完成定義

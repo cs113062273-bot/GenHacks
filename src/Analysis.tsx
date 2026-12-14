@@ -11,6 +11,7 @@ import {
 import {
   meets,
   rate,
+  wave,
   services,
   difference,
   selected,
@@ -377,6 +378,9 @@ function Waterfall({
   );
 }
 export function Orders({
+  target,
+  replaying,
+  restore,
   a,
   b,
   deadline,
@@ -386,6 +390,9 @@ export function Orders({
   choose,
 }: {
   options: Result[];
+  target: number;
+  replaying?: boolean;
+  restore?: () => void;
   success: Uint8Array[];
   choose: (m: number) => void;
   a: Run;
@@ -394,7 +401,23 @@ export function Orders({
   show: (idx: number) => void;
 }) {
   const diff = difference(a, b);
-  const [filter, setFilter] = useState(diff.rescued ? "Rescued" : "All"),
+  const groups = [b.result, ...b.result.waves];
+  const worst = groups.reduce(
+    (low, g, i) => (g.offered && rate(g) < rate(groups[low]) ? i : low),
+    0,
+  );
+  const affected = groups[worst];
+  const gap = Math.ceil((affected.offered * target) / 100) - affected.onTime;
+  const groupName = worst ? "Surge " + worst : "All orders";
+  const [filter, setFilter] = useState(
+      replaying && gap > 0
+        ? "Worst group misses"
+        : replaying && b.result.offered > b.result.onTime
+          ? "Missed with plan"
+          : diff.rescued
+            ? "Rescued"
+            : "All",
+    ),
     [query, setQuery] = useState(""),
     [index, setIndex] = useState(-1);
   const get = (i: number) =>
@@ -408,6 +431,10 @@ export function Orders({
   const matches = a.orders.filter(
     (o) =>
       (filter === "All" ||
+        (filter === "Missed with plan" && b.orders[o.id].done === null) ||
+        (filter === "Worst group misses" &&
+          b.orders[o.id].done === null &&
+          (worst === 0 || wave(o.at) === worst - 1)) ||
         (filter === "Always missed" &&
           options.length &&
           !options.some((r) => success[r.mask][o.id])) ||
@@ -434,11 +461,29 @@ export function Orders({
     <section className="page orders">
       <div className="row">
         <div>
-          <h1>Order evidence</h1>
-          <p>
-            Same arrival times and service draws. {diff.rescued} rescued,{" "}
-            {diff.regressed} regressed.
-          </p>
+          <div className="row">
+            <h1>Order evidence</h1>
+            {restore && (
+              <button className="link" onClick={restore}>
+                Restore original
+              </button>
+            )}
+          </div>
+          {replaying && gap > 0 ? (
+            <p>
+              <b className="loss">
+                {groupName} · {gap} {gap === 1 ? "order" : "orders"} short
+              </b>{" "}
+              · {affected.onTime}/{affected.offered} on time (
+              {(rate(affected) * 100).toFixed(2)}%). The {target}% target
+              requires {affected.onTime + gap}.
+            </p>
+          ) : (
+            <p>
+              Same arrival times and service draws. {diff.rescued} rescued,{" "}
+              {diff.regressed} regressed.
+            </p>
+          )}
         </div>
         <Yield a={a} b={b} />
       </div>
@@ -464,6 +509,8 @@ export function Orders({
                 "All",
                 "Rescued",
                 "Regressed",
+                "Missed with plan",
+                "Worst group misses",
                 "Missed",
                 "On time",
                 "Always missed",

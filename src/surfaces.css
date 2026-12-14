@@ -393,6 +393,122 @@ summary b {
   gap: 10px;
   margin-bottom: 20px;
 }
+.compareHint,
+.runComparison p,
+.runComparison span {
+  font-size: 14px;
+  color: var(--dim);
+  font-weight: 450;
+  line-height: 1.5;
+}
+.compareHint {
+  display: block;
+  margin-top: 6px;
+}
+.runComparison p {
+  margin: 8px 0;
+}
+.runComparison > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.runComparison button {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 16px;
+  text-align: left;
+  background: var(--faint);
+  border-bottom: 3px solid var(--line);
+}
+.runComparison button[aria-pressed="true"] {
+  background: #fff5ef;
+  border-color: var(--accent);
+}
+.runComparison button:hover {
+  border-color: var(--accent);
+}
+.decisionTitle,
+.planDelta {
+  display: flex;
+  gap: 6px 16px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.decisionTitle {
+  font: 750 19px/1.4 var(--title);
+  letter-spacing: -0.025em;
+}
+.decisionTitle strong {
+  color: #9e470e;
+  text-transform: uppercase;
+  font:
+    650 14px "IBM Plex Sans Variable",
+    sans-serif;
+  letter-spacing: 0.045em;
+}
+.decisionTitle[data-verdict="supported"] strong {
+  color: var(--green);
+}
+.planDelta {
+  margin-top: 7px;
+  font-weight: 550;
+}
+.planDelta span:last-child {
+  color: var(--dim);
+  font-weight: 400;
+}
+.decisionEvidence table {
+  margin-top: 16px;
+}
+.decisionEvidence :is(th, td) {
+  text-align: left;
+  padding: 8px 12px;
+  position: static;
+}
+.decisionEvidence tbody :is(td, th) {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 600;
+}
+.decisionEvidence td span {
+  display: block;
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--dim);
+}
+.decisionEvidence tbody td.belowTarget {
+  background: #fff4ed;
+}
+.decisionEvidence .belowTarget span {
+  color: #a03e18;
+  font-weight: 600;
+}
+.searchObservation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  text-align: left;
+  color: #873713;
+  background: #fff4ed;
+  border-left: 3px solid var(--accent);
+}
+.searchObservation span:last-child {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.searchObservation:hover span:last-child {
+  text-decoration: underline;
+}
 .spin {
   animation: spin 1.1s linear infinite;
 }
@@ -579,4 +695,424 @@ summary b {
 }
 .orderOption {
   align-items: center;
+}
+
+.counterexample {
+  border: 1px solid #f3c7b6;
+  background: #fff7f3;
+  border-radius: 10px;
+  padding: 4px 16px 14px;
+  margin: 8px 0 12px;
+}
+.counterexample ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 6px;
+}
+.counterexample li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f6ddd2;
+}
+.measured {
+  margin: 10px 0 12px;
+}
+.measured h4 {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.measured small {
+  color: var(--dim);
+}
+.measured table {
+  width: 100%;
+}
+.real td .lucide {
+  width: 15px;
+  height: 15px;
+  display: inline;
+}
+.obScatter {
+  position: relative;
+  margin: 12px 0 0;
+  width: fit-content;
+}
+.obScatter .grid line {
+  stroke: #eef1f4;
+}
+.obScatter text {
+  font-size: 12px;
+  fill: var(--dim);
+}
+.obScatter .axis {
+  font-size: 13px;
+  fill: #4d5f71;
+}
+.obScatter .diag {
+  stroke: #b8c2cc;
+  stroke-width: 1;
+}
+.obScatter .target {
+  stroke: var(--dim);
+  stroke-dasharray: 4 4;
+}
+.obScatter .range {
+  stroke: #9db8d4;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.obScatter .dot {
+  fill: #1f5f99;
+  stroke: white;
+  stroke-width: 2;
+}
+.obScatter .tip {
+  position: absolute;
+  pointer-events: none;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px #19233022;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  width: max-content;
+  max-width: 300px;
+}
+.obScatter figcaption {
+  font-size: 13px;
+  color: var(--dim);
+  max-width: 560px;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.real {
+  max-width: 1510px;
+}
+.obContent {
+  flex: none;
+  padding-bottom: 40px;
+}
+.obEyebrow {
+  font-weight: 600;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+.real .lead {
+  color: var(--dim);
+  margin: 9px 0 22px;
+  font-size: 16px;
+}
+.obTabs {
+  display: flex;
+  gap: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.obTabs button {
+  padding: 12px 0;
+  border-bottom: 3px solid transparent;
+  color: var(--dim);
+  font-size: 16px;
+}
+.obTabs button[aria-pressed="true"],
+.obTabs button:hover {
+  color: #192330;
+  border-color: var(--accent);
+}
+.obFlag {
+  color: #ac3a0d;
+  background: #fff2e9;
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 13px;
+}
+.obFinding {
+  margin: 25px 0 20px;
+}
+.obFinding p {
+  margin: 8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #42556a;
+  flex-wrap: wrap;
+}
+.obFinding svg {
+  color: var(--green);
+}
+.obFinding b {
+  color: var(--green);
+}
+.obSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(345px, 1fr);
+  gap: clamp(20px, 3vw, 55px);
+  align-items: start;
+}
+.obStage {
+  display: grid;
+  grid-template-columns: minmax(158px, 1fr) minmax(150px, 2fr) 77px 77px;
+  gap: 10px;
+  align-items: center;
+  min-height: 50px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 8px;
+  font-size: 15px;
+}
+.obStage > button {
+  padding: 7px 0;
+  border-radius: 5px;
+}
+.obStage > button:first-child {
+  justify-content: start;
+  text-align: left;
+  line-height: 1.25;
+}
+.obStage.picked {
+  background: #f2f6fa;
+  box-shadow: inset 3px 0 #52687e;
+}
+.obStage > button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 0 0 1px currentColor;
+  color: #192330;
+  font-weight: 700;
+}
+.obStage > button:hover,
+.obLedger td button:hover {
+  text-decoration: underline;
+}
+.obTitles {
+  color: var(--dim);
+  font-size: 14px;
+  min-height: 34px;
+}
+.obTitles > span:nth-last-child(-n + 2) {
+  text-align: center;
+}
+.obTitles > div {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+.obTitles strong {
+  position: absolute;
+  transform: translateX(-50%);
+  color: #192330;
+}
+.obTrack {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(var(--line), var(--line)) center/100% 1px
+    no-repeat;
+}
+.obTrack i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  background: #d24c1a;
+  border: 2px solid white;
+}
+.obTrack .ok {
+  background: var(--green);
+}
+.obThreshold {
+  position: absolute;
+  height: 100%;
+  border-left: 1px dashed #667889;
+}
+.obSpread {
+  position: absolute;
+  height: 3px;
+  top: calc(50% - 1px);
+  background: #93a6b7;
+}
+.obInspect {
+  background: #f5f8fa;
+  border-radius: 12px;
+  padding: 20px 22px;
+  min-width: 0;
+}
+.obInspect > .row {
+  font-size: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.obInspect > .row span {
+  color: var(--dim);
+  font-family: monospace;
+  font-size: 13px;
+}
+.obInspect h3 {
+  margin: 14px 0 10px;
+  font-size: 21px;
+}
+.obInspect p,
+.obShift p,
+.obMethods p,
+.obCalibration p {
+  line-height: 1.5;
+  color: #495e70;
+  margin: 12px 0 0;
+}
+.obInspect th,
+.obInspect td {
+  background: none;
+  padding: 8px 6px;
+  position: static;
+}
+.obLow td {
+  font-weight: 650;
+}
+.obInspect .obAction {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-weight: 550;
+  color: #263747;
+}
+.real .obFail {
+  color: #b0390c;
+}
+.obShift {
+  margin-top: 18px;
+  line-height: 1.45;
+}
+.obShift p {
+  margin: 4px 0 0;
+}
+.obMethods {
+  margin: 16px 0 22px;
+  color: #354c63;
+}
+.obMethods summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 0;
+}
+.obMethods p {
+  max-width: 94ch;
+}
+.obRule {
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+}
+.obCalibration {
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  gap: 5%;
+  align-items: center;
+  margin: 25px 0 40px;
+}
+.obScatter .dot.wrong {
+  fill: #d94915;
+  stroke-width: 1px;
+}
+.obLedger > .row {
+  margin-bottom: 18px;
+}
+.obLedger .scroll {
+  max-height: 420px;
+}
+.obLedger tbody tr {
+  cursor: pointer;
+}
+.obLedger td,
+.obLedger th {
+  padding: 12px 7px;
+  font-size: 14px;
+}
+.obLedger td:first-child button {
+  text-align: left;
+}
+.obLedger .obInspect td,
+.obLedger .obInspect th {
+  padding: 8px 6px;
+}
+.obStage > button[aria-pressed="true"].loss {
+  color: #ac3a0d;
+}
+.obStage > button[aria-pressed="true"].gain {
+  color: #006957;
+}
+.obPlot .obStage > button.gain,
+.obPlot .obStage > button.loss {
+  justify-content: center;
+}
+.obMethods code {
+  overflow-wrap: anywhere;
+}
+.obInspect .obCaution {
+  font-size: 14px;
+  color: #92431b;
+}
+.obMatched {
+  float: right;
+  background: #e8f6f1;
+  color: #006957;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 10px 10px;
+}
+.obMatched:hover {
+  background: #d4f0e8;
+}
+dialog[aria-label="Matched checkout orders"] {
+  width: 925px;
+}
+.matchedRates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  gap: 12px;
+}
+.matchedRates span {
+  display: block;
+  color: var(--dim);
+  font-size: 14px;
+}
+.matchedRates b {
+  font: 800 27px var(--title);
+  letter-spacing: -0.04em;
+}
+.matchedRows {
+  max-height: 34vh;
+  margin: 10px 0 12px;
+}
+.matchedRows td,
+.matchedRows th {
+  padding: 9px 10px;
+}
+.matchedRows .obGood {
+  color: #006957;
+}
+.real .inner .row h3 {
+  margin: 0;
+}
+.real .inner .obTabs {
+  margin-top: 6px;
+}
+dialog[aria-label="Failure boundary"] {
+  width: 690px;
+}
+.boundaryFix {
+  margin: 18px 0;
+  line-height: 1.4;
+}
+.boundaryFix .link {
+  margin-right: 15px;
+}
+.counterexample .measured th,
+.counterexample .measured td {
+  padding: 8px 10px;
+}
+.counterexample .measured small {
+  display: block;
+  margin-top: 8px;
 }

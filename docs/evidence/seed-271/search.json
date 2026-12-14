@@ -1,0 +1,268 @@
+{
+ "version": "reflow.v1",
+ "id": "run-20261214-104450-r5bu",
+ "request": {
+  "input": {
+   "seed": 271,
+   "rate": 16,
+   "surge": 220,
+   "deadline": 450,
+   "payment": 122,
+   "stock": 45,
+   "failure": 18,
+   "arrivals": null
+  },
+  "settings": {
+   "target": 95,
+   "budget": 5
+  },
+  "mask": 10,
+  "version": "reflow.v1",
+  "policy": "search",
+  "trials": 5
+ },
+ "status": "completed",
+ "message": "Completed 5 trials in 270 s · inconclusive · Drop stale work + Extend attempt timeout + Expand payment pool",
+ "trials": [
+  {
+   "index": 1,
+   "mask": 10,
+   "phase": "test",
+   "baseline": {
+    "offered": 601,
+    "onTime": 124,
+    "attempts": 2310,
+    "p95Ms": 242.919,
+    "orphanMs": 73723.128,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 1
+     },
+     {
+      "offered": 207,
+      "onTime": 0
+     }
+    ]
+   },
+   "candidate": {
+    "offered": 601,
+    "onTime": 587,
+    "attempts": 1442,
+    "p95Ms": 329.37,
+    "orphanMs": 196.532,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 203
+     },
+     {
+      "offered": 207,
+      "onTime": 199
+     }
+    ]
+   },
+   "rescued": 463,
+   "regressed": 0,
+   "gainCI": [
+    0.6864669306930693,
+    0.8559968818782098
+   ],
+   "predictedGain": 0.7677836933165925,
+   "reason": "The requested plan, Extend attempt timeout + Expand payment pool (cost 3 of 5), is tested first against the incident on the same orders; the simulator ranks it #1 of 37."
+  },
+  {
+   "index": 2,
+   "mask": 11,
+   "phase": "test",
+   "baseline": {
+    "offered": 601,
+    "onTime": 158,
+    "attempts": 2270,
+    "p95Ms": 248.263,
+    "orphanMs": 71074.326,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 0
+     },
+     {
+      "offered": 207,
+      "onTime": 0
+     }
+    ]
+   },
+   "candidate": {
+    "offered": 601,
+    "onTime": 584,
+    "attempts": 1471,
+    "p95Ms": 345.623,
+    "orphanMs": 144.192,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 194
+     },
+     {
+      "offered": 207,
+      "onTime": 203
+     }
+    ]
+   },
+   "rescued": 426,
+   "regressed": 0,
+   "gainCI": [
+    0.646585951702467,
+    0.7874160029865606
+   ],
+   "predictedGain": 0.6880932712737012,
+   "reason": "Highest expected value of information (knowledge gradient 0.0207) among 37 plans within budget; Drop stale work + Extend attempt timeout + Expand payment pool costs 4 and tests a costlier alternative to the current best (Extend attempt timeout + Expand payment pool); estimated single-round pass rate 69%."
+  },
+  {
+   "index": 3,
+   "mask": 11,
+   "phase": "test",
+   "baseline": {
+    "offered": 601,
+    "onTime": 135,
+    "attempts": 2313,
+    "p95Ms": 247.673,
+    "orphanMs": 73030.973,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 0
+     },
+     {
+      "offered": 207,
+      "onTime": 0
+     }
+    ]
+   },
+   "candidate": {
+    "offered": 601,
+    "onTime": 587,
+    "attempts": 1456,
+    "p95Ms": 337.672,
+    "orphanMs": 105.787,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 202
+     },
+     {
+      "offered": 207,
+      "onTime": 201
+     }
+    ]
+   },
+   "rescued": 452,
+   "regressed": 0,
+   "gainCI": [
+    0.6759856980575416,
+    0.8287303733198866
+   ],
+   "predictedGain": 0.7073532780190169,
+   "reason": "Highest expected value of information (knowledge gradient 0.0319) among 37 plans within budget; Drop stale work + Extend attempt timeout + Expand payment pool costs 4 and tests a costlier alternative to the current best (Extend attempt timeout + Expand payment pool); estimated single-round pass rate 74%; repeat measurement #2."
+  },
+  {
+   "index": 4,
+   "mask": 11,
+   "phase": "confirm",
+   "baseline": {
+    "offered": 601,
+    "onTime": 136,
+    "attempts": 2305,
+    "p95Ms": 223.463,
+    "orphanMs": 72420.168,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 0
+     },
+     {
+      "offered": 207,
+      "onTime": 0
+     }
+    ]
+   },
+   "candidate": {
+    "offered": 601,
+    "onTime": 586,
+    "attempts": 1474,
+    "p95Ms": 337.353,
+    "orphanMs": 134.708,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 202
+     },
+     {
+      "offered": 207,
+      "onTime": 200
+     }
+    ]
+   },
+   "rescued": 450,
+   "regressed": 0,
+   "gainCI": [
+    0.6749575144081573,
+    0.8310350712016006
+   ],
+   "predictedGain": 0.7438082274640192,
+   "reason": "Confirmation 1 of 2 for Drop stale work + Extend attempt timeout + Expand payment pool (cost 4). This plan had the highest estimated utility after exploration. Estimated single-round pass rate 74% across 24 planning seeds; 2 valid exploration rounds before the lock. The plan is fixed and confirmations never update the model; the verdict comes from the confirmations."
+  },
+  {
+   "index": 5,
+   "mask": 11,
+   "phase": "confirm",
+   "baseline": {
+    "offered": 601,
+    "onTime": 135,
+    "attempts": 2586,
+    "p95Ms": 244.356,
+    "orphanMs": 88252.187,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 0
+     },
+     {
+      "offered": 207,
+      "onTime": 0
+     }
+    ]
+   },
+   "candidate": {
+    "offered": 601,
+    "onTime": 594,
+    "attempts": 1425,
+    "p95Ms": 346.369,
+    "orphanMs": 91.853,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 203
+     },
+     {
+      "offered": 207,
+      "onTime": 204
+     }
+    ]
+   },
+   "rescued": 459,
+   "regressed": 0,
+   "gainCI": [
+    0.6811437459306953,
+    0.8507625769752635
+   ],
+   "predictedGain": 0.772737366807266,
+   "reason": "Confirmation 2 of 2 for Drop stale work + Extend attempt timeout + Expand payment pool (cost 4). This plan had the highest estimated utility after exploration. Estimated single-round pass rate 74% across 24 planning seeds; 2 valid exploration rounds before the lock. The plan is fixed and confirmations never update the model; the verdict comes from the confirmations."
+  }
+ ],
+ "decision": {
+  "mask": 11,
+  "verdict": "inconclusive",
+  "detail": "Against the 95% target the 2 independent confirmation pairs reached 97.6% in the worst cohort but an exploration pair of the same plan reached only 94.2%, so evidence is insufficient on this controlled testbed."
+ }
+}

@@ -1,0 +1,3813 @@
+{
+ "system": "Online Boutique (GoogleCloudPlatform/microservices-demo, Apache-2.0), checkout path, seven upstream services run natively (productcatalogservice's Unix signal handler moved to a build-tagged file so it compiles on Windows; no other source change), faults and policies applied by a sidecar mesh between checkout and its dependencies",
+ "target": 0.95,
+ "deadline_ms": 500.0,
+ "summary": {
+  "runs": 66,
+  "agree": 61,
+  "brier": 0.061263678451178465,
+  "worst_mae": 0.007617172315641463,
+  "inside_p10_p90": 0.9393939393939394,
+  "by_role": {
+   "incident baseline": {
+    "runs": 6,
+    "passed": 0,
+    "predicted_pass": 0,
+    "agree": 6
+   },
+   "plan at incident": {
+    "runs": 6,
+    "passed": 4,
+    "predicted_pass": 6,
+    "agree": 4
+   },
+   "repair at incident": {
+    "runs": 4,
+    "passed": 4,
+    "predicted_pass": 4,
+    "agree": 4
+   },
+   "plan at counterexample": {
+    "runs": 6,
+    "passed": 0,
+    "predicted_pass": 0,
+    "agree": 6
+   },
+   "repair at counterexample": {
+    "runs": 4,
+    "passed": 4,
+    "predicted_pass": 4,
+    "agree": 4
+   },
+   "held-out condition, plan": {
+    "runs": 24,
+    "passed": 12,
+    "predicted_pass": 9,
+    "agree": 21
+   },
+   "held-out condition, repair": {
+    "runs": 16,
+    "passed": 16,
+    "predicted_pass": 16,
+    "agree": 16
+   }
+  }
+ },
+ "scenarios": {
+  "payment-email": {
+   "title": "Payment provider and email relay slow",
+   "rate": 20.0,
+   "plan": 16,
+   "repair": 25,
+   "plan_actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "repair_actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "counterexample": [
+    "share of slow payment calls +3.2 pt",
+    "payment delays x1.17",
+    "refused payment calls +1.1 pt",
+    "share of slow reads (catalog, currency, shipping) +1.4 pt"
+   ],
+   "boundary": {
+    "mask": 16,
+    "base": 0.9583333333333334,
+    "margin": 0.1875,
+    "axes": [
+     null,
+     null,
+     0.734375,
+     0.390625,
+     0.375
+    ],
+    "counterexample": {
+     "x": [
+      0.0,
+      0.265625,
+      0.171875,
+      0.28125,
+      0.28125
+     ],
+     "share": 0.08333333333333333
+    },
+    "minimal": true,
+    "evals": 62
+   },
+   "local": {
+    "checked": 27,
+    "violations": 0
+   },
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.28125,
+      "x": [
+       0.0,
+       0.265625,
+       0.28125,
+       0.28125,
+       0.28125
+      ]
+     },
+     "sobol": {
+      "severity": 0.5,
+      "x": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "random": [
+      {
+       "severity": 0.484375,
+       "x": [
+        0.03125,
+        0.484375,
+        0.34375,
+        0.28125,
+        0.34375
+       ]
+      },
+      {
+       "severity": 0.53125,
+       "x": [
+        0.328125,
+        0.53125,
+        0.171875,
+        0.21875,
+        0.390625
+       ]
+      },
+      {
+       "severity": 0.65625,
+       "x": [
+        0.09375,
+        0.078125,
+        0.609375,
+        0.65625,
+        0.25
+       ]
+      },
+      {
+       "severity": 0.59375,
+       "x": [
+        0.546875,
+        0.265625,
+        0.25,
+        0.59375,
+        0.546875
+       ]
+      },
+      {
+       "severity": 0.515625,
+       "x": [
+        0.46875,
+        0.140625,
+        0.484375,
+        0.515625,
+        0.046875
+       ]
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.28125,
+      "x": [
+       0.0,
+       0.265625,
+       0.171875,
+       0.28125,
+       0.28125
+      ]
+     },
+     "sobol": {
+      "severity": 0.5,
+      "x": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "random": [
+      {
+       "severity": 0.484375,
+       "x": [
+        0.03125,
+        0.484375,
+        0.34375,
+        0.28125,
+        0.34375
+       ]
+      },
+      {
+       "severity": 0.53125,
+       "x": [
+        0.328125,
+        0.53125,
+        0.171875,
+        0.21875,
+        0.390625
+       ]
+      },
+      {
+       "severity": 0.5,
+       "x": [
+        0.28125,
+        0.21875,
+        0.5,
+        0.375,
+        0.328125
+       ]
+      },
+      {
+       "severity": 0.453125,
+       "x": [
+        0.375,
+        0.4375,
+        0.453125,
+        0.171875,
+        0.21875
+       ]
+      },
+      {
+       "severity": 0.515625,
+       "x": [
+        0.46875,
+        0.140625,
+        0.484375,
+        0.515625,
+        0.046875
+       ]
+      }
+     ]
+    }
+   },
+   "fit": {
+    "GetCart": {
+     "calls": 808,
+     "refused": 0.0,
+     "slow": 0.0,
+     "slow_calls": 0,
+     "extra_median_ms": null,
+     "open_mass": null
+    },
+    "GetProduct": {
+     "calls": 3630,
+     "refused": 0.0,
+     "slow": 0.0356,
+     "slow_calls": 133,
+     "extra_median_ms": 120.40119999999982,
+     "open_mass": 3.774758283725532e-15
+    },
+    "Convert": {
+     "calls": 4437,
+     "refused": 0.0,
+     "slow": 0.0191,
+     "slow_calls": 89,
+     "extra_median_ms": 98.0314500000002,
+     "open_mass": -4.440892098500626e-16
+    },
+    "GetQuote": {
+     "calls": 808,
+     "refused": 0.0,
+     "slow": 0.0262,
+     "slow_calls": 22,
+     "extra_median_ms": 169.14000000000001,
+     "open_mass": -6.661338147750939e-16
+    },
+    "Charge": {
+     "calls": 806,
+     "refused": 0.0149,
+     "slow": 0.067,
+     "slow_calls": 54,
+     "extra_median_ms": 220.6326,
+     "open_mass": 4.440892098500626e-16
+    },
+    "ShipOrder": {
+     "calls": 794,
+     "refused": 0.0,
+     "slow": 0.0267,
+     "slow_calls": 22,
+     "extra_median_ms": 141.281336437247,
+     "open_mass": -2.220446049250313e-16
+    },
+    "EmptyCart": {
+     "calls": 792,
+     "refused": 0.0,
+     "slow": 0.0,
+     "slow_calls": 0,
+     "extra_median_ms": null,
+     "open_mass": null
+    },
+    "SendOrderConfirmation": {
+     "calls": 792,
+     "refused": 0.0,
+     "slow": 0.3184,
+     "slow_calls": 253,
+     "extra_median_ms": 240.23956041578384,
+     "open_mass": 0.08320846385564151
+    }
+   },
+   "truth": {
+    "payment": {
+     "delay_p": 0.08,
+     "abort_p": 0.02
+    },
+    "email": {
+     "delay_p": 0.3,
+     "abort_p": 0.0
+    },
+    "catalog": {
+     "delay_p": 0.03,
+     "abort_p": 0.0
+    },
+    "currency": {
+     "delay_p": 0.02,
+     "abort_p": 0.0
+    },
+    "shipping": {
+     "delay_p": 0.03,
+     "abort_p": 0.0
+    }
+   },
+   "topology_check": {
+    "GetCart": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "EmptyCart": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "GetProduct": {
+     "observed": 22210,
+     "expected": 22210
+    },
+    "Convert": {
+     "observed": 27101,
+     "expected": 27101
+    },
+    "GetQuote": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "ShipOrder": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "Charge": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "SendOrderConfirmation": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "failed_orders": 0,
+    "orders": 4891
+   },
+   "sha256": "b36bbb2d902ad382b31843a6b7f027efdf6fb6ffaeb52f697fa0d3f4cdd9696b",
+   "posthoc_refit": [
+    {
+     "fit_from": "observe",
+     "share": 0.9583333333333334,
+     "worst_median": 0.968078683906022,
+     "worst_p10": 0.9553257918552036,
+     "worst_p90": 0.9807587149692413
+    },
+    {
+     "fit_from": "runs/incident-none-0",
+     "share": 0.5416666666666666,
+     "worst_median": 0.9506756756756757,
+     "worst_p10": 0.9276816472765212,
+     "worst_p90": 0.9583636363636363
+    },
+    {
+     "fit_from": "runs/incident-none-1",
+     "share": 0.9166666666666666,
+     "worst_median": 0.9677095470659692,
+     "worst_p10": 0.9511687337350244,
+     "worst_p90": 0.9780852038479158
+    }
+   ]
+  },
+  "catalog-currency": {
+   "title": "Catalog database and currency service slow, payment refusals",
+   "rate": 20.0,
+   "plan": 9,
+   "repair": 27,
+   "plan_actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "repair_actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "counterexample": [
+    "order rate 20 -> 20.4/s",
+    "share of slow payment calls +9.8 pt",
+    "payment delays x1.84",
+    "refused payment calls +2.9 pt",
+    "share of slow reads (catalog, currency, shipping) +4.2 pt"
+   ],
+   "boundary": {
+    "mask": 9,
+    "base": 1.0,
+    "margin": 0.703125,
+    "axes": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "counterexample": {
+     "x": [
+      0.03125,
+      0.8125,
+      0.84375,
+      0.734375,
+      0.84375
+     ],
+     "share": 0.08333333333333333
+    },
+    "minimal": true,
+    "evals": 58
+   },
+   "local": {
+    "checked": 29,
+    "violations": 1
+   },
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.84375,
+      "x": [
+       0.03125,
+       0.84375,
+       0.84375,
+       0.84375,
+       0.84375
+      ]
+     },
+     "sobol": {
+      "severity": 0.96875,
+      "x": [
+       0.59375,
+       0.96875,
+       0.96875,
+       0.15625,
+       0.78125
+      ]
+     },
+     "random": [
+      null,
+      {
+       "severity": 0.984375,
+       "x": [
+        0.359375,
+        0.703125,
+        0.890625,
+        0.40625,
+        0.984375
+       ]
+      },
+      null,
+      null,
+      null
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.84375,
+      "x": [
+       0.03125,
+       0.8125,
+       0.84375,
+       0.734375,
+       0.84375
+      ]
+     },
+     "sobol": {
+      "severity": 0.96875,
+      "x": [
+       0.59375,
+       0.96875,
+       0.96875,
+       0.15625,
+       0.78125
+      ]
+     },
+     "random": [
+      {
+       "severity": 0.984375,
+       "x": [
+        0.859375,
+        0.96875,
+        0.8125,
+        0.90625,
+        0.984375
+       ]
+      },
+      {
+       "severity": 0.984375,
+       "x": [
+        0.359375,
+        0.703125,
+        0.890625,
+        0.40625,
+        0.984375
+       ]
+      },
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "fit": {
+    "GetCart": {
+     "calls": 775,
+     "refused": 0.0,
+     "slow": 0.0,
+     "slow_calls": 0,
+     "extra_median_ms": null,
+     "open_mass": null
+    },
+    "GetProduct": {
+     "calls": 3602,
+     "refused": 0.0,
+     "slow": 0.1428,
+     "slow_calls": 518,
+     "extra_median_ms": 119.38636680876213,
+     "open_mass": 0.002848133579422041
+    },
+    "Convert": {
+     "calls": 4340,
+     "refused": 0.0,
+     "slow": 0.0824,
+     "slow_calls": 362,
+     "extra_median_ms": 95.41829999999958,
+     "open_mass": 1.2434497875801753e-14
+    },
+    "GetQuote": {
+     "calls": 753,
+     "refused": 0.0,
+     "slow": 0.011,
+     "slow_calls": 9,
+     "extra_median_ms": 87.58505000000001,
+     "open_mass": -2.220446049250313e-16
+    },
+    "Charge": {
+     "calls": 746,
+     "refused": 0.0268,
+     "slow": 0.0238,
+     "slow_calls": 18,
+     "extra_median_ms": 126.7404825,
+     "open_mass": 0.07440476190476197
+    },
+    "ShipOrder": {
+     "calls": 723,
+     "refused": 0.0,
+     "slow": 0.0142,
+     "slow_calls": 11,
+     "extra_median_ms": 98.46334999999996,
+     "open_mass": 4.440892098500626e-16
+    },
+    "EmptyCart": {
+     "calls": 722,
+     "refused": 0.0,
+     "slow": 0.0,
+     "slow_calls": 0,
+     "extra_median_ms": null,
+     "open_mass": null
+    },
+    "SendOrderConfirmation": {
+     "calls": 722,
+     "refused": 0.0,
+     "slow": 0.0461,
+     "slow_calls": 34,
+     "extra_median_ms": 108.26034857954546,
+     "open_mass": 0.0
+    }
+   },
+   "truth": {
+    "catalog": {
+     "delay_p": 0.14,
+     "abort_p": 0.0
+    },
+    "currency": {
+     "delay_p": 0.08,
+     "abort_p": 0.0
+    },
+    "payment": {
+     "delay_p": 0.03,
+     "abort_p": 0.03
+    },
+    "shipping": {
+     "delay_p": 0.02,
+     "abort_p": 0.0
+    },
+    "email": {
+     "delay_p": 0.05,
+     "abort_p": 0.0
+    }
+   },
+   "topology_check": {
+    "GetCart": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "EmptyCart": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "GetProduct": {
+     "observed": 22210,
+     "expected": 22210
+    },
+    "Convert": {
+     "observed": 27101,
+     "expected": 27101
+    },
+    "GetQuote": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "ShipOrder": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "Charge": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "SendOrderConfirmation": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "failed_orders": 0,
+    "orders": 4891
+   },
+   "sha256": "e9947f1931d1bbdbd03808df26916d3188e794aa8957072d415893d31f3cf87e",
+   "posthoc_refit": [
+    {
+     "fit_from": "observe",
+     "share": 1.0,
+     "worst_median": 0.9862310844892812,
+     "worst_p10": 0.9758141762452107,
+     "worst_p90": 0.9943739686468647
+    },
+    {
+     "fit_from": "runs/incident-none-0",
+     "share": 1.0,
+     "worst_median": 0.9852909366212417,
+     "worst_p10": 0.9760479355277618,
+     "worst_p90": 0.9901442307692307
+    },
+    {
+     "fit_from": "runs/incident-none-1",
+     "share": 1.0,
+     "worst_median": 0.9896882557737794,
+     "worst_p10": 0.9810841983852364,
+     "worst_p90": 0.9949945702957295
+    }
+   ]
+  },
+  "shipping-payment": {
+   "title": "Shipping provider slow, long payment tail",
+   "rate": 20.0,
+   "plan": 12,
+   "repair": null,
+   "plan_actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "repair_actions": null,
+   "counterexample": [
+    "share of slow payment calls +2.6 pt",
+    "payment delays x1.23",
+    "refused payment calls +0.7 pt",
+    "share of slow reads (catalog, currency, shipping) +1.4 pt"
+   ],
+   "boundary": {
+    "mask": 12,
+    "base": 1.0,
+    "margin": 0.15625,
+    "axes": [
+     null,
+     0.75,
+     0.421875,
+     null,
+     0.5
+    ],
+    "counterexample": {
+     "x": [
+      0.0,
+      0.21875,
+      0.234375,
+      0.171875,
+      0.28125
+     ],
+     "share": 0.08333333333333333
+    },
+    "minimal": true,
+    "evals": 64
+   },
+   "local": {
+    "checked": 27,
+    "violations": 0
+   },
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.28125,
+      "x": [
+       0.0,
+       0.28125,
+       0.28125,
+       0.171875,
+       0.28125
+      ]
+     },
+     "sobol": {
+      "severity": 0.5,
+      "x": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "random": [
+      {
+       "severity": 0.484375,
+       "x": [
+        0.03125,
+        0.484375,
+        0.34375,
+        0.28125,
+        0.34375
+       ]
+      },
+      {
+       "severity": 0.53125,
+       "x": [
+        0.328125,
+        0.53125,
+        0.171875,
+        0.21875,
+        0.390625
+       ]
+      },
+      {
+       "severity": 0.65625,
+       "x": [
+        0.09375,
+        0.078125,
+        0.609375,
+        0.65625,
+        0.25
+       ]
+      },
+      {
+       "severity": 0.59375,
+       "x": [
+        0.546875,
+        0.265625,
+        0.25,
+        0.59375,
+        0.546875
+       ]
+      },
+      {
+       "severity": 0.65625,
+       "x": [
+        0.609375,
+        0.21875,
+        0.65625,
+        0.0,
+        0.0
+       ]
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.28125,
+      "x": [
+       0.0,
+       0.21875,
+       0.234375,
+       0.171875,
+       0.28125
+      ]
+     },
+     "sobol": {
+      "severity": 0.5,
+      "x": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "random": [
+      {
+       "severity": 0.484375,
+       "x": [
+        0.03125,
+        0.484375,
+        0.34375,
+        0.28125,
+        0.34375
+       ]
+      },
+      {
+       "severity": 0.53125,
+       "x": [
+        0.328125,
+        0.53125,
+        0.171875,
+        0.21875,
+        0.390625
+       ]
+      },
+      {
+       "severity": 0.5,
+       "x": [
+        0.28125,
+        0.21875,
+        0.5,
+        0.375,
+        0.328125
+       ]
+      },
+      {
+       "severity": 0.453125,
+       "x": [
+        0.375,
+        0.4375,
+        0.453125,
+        0.171875,
+        0.21875
+       ]
+      },
+      {
+       "severity": 0.609375,
+       "x": [
+        0.390625,
+        0.046875,
+        0.609375,
+        0.46875,
+        0.1875
+       ]
+      }
+     ]
+    }
+   },
+   "fit": {
+    "GetCart": {
+     "calls": 816,
+     "refused": 0.0,
+     "slow": 0.0,
+     "slow_calls": 0,
+     "extra_median_ms": null,
+     "open_mass": null
+    },
+    "GetProduct": {
+     "calls": 3680,
+     "refused": 0.0,
+     "slow": 0.0158,
+     "slow_calls": 62,
+     "extra_median_ms": 101.84899999999993,
+     "open_mass": 5.551115123125783e-16
+    },
+    "Convert": {
+     "calls": 4494,
+     "refused": 0.0,
+     "slow": 0.0184,
+     "slow_calls": 87,
+     "extra_median_ms": 75.04874999999996,
+     "open_mass": 7.771561172376096e-16
+    },
+    "GetQuote": {
+     "calls": 816,
+     "refused": 0.0,
+     "slow": 0.151,
+     "slow_calls": 124,
+     "extra_median_ms": 174.557856043956,
+     "open_mass": 1.4432899320127035e-15
+    },
+    "Charge": {
+     "calls": 814,
+     "refused": 0.0184,
+     "slow": 0.0941,
+     "slow_calls": 76,
+     "extra_median_ms": 223.2043595251769,
+     "open_mass": 0.05906929485876877
+    },
+    "ShipOrder": {
+     "calls": 789,
+     "refused": 0.0,
+     "slow": 0.1283,
+     "slow_calls": 102,
+     "extra_median_ms": 188.91091493328778,
+     "open_mass": 0.012305170806309662
+    },
+    "EmptyCart": {
+     "calls": 779,
+     "refused": 0.0,
+     "slow": 0.0,
+     "slow_calls": 0,
+     "extra_median_ms": null,
+     "open_mass": null
+    },
+    "SendOrderConfirmation": {
+     "calls": 779,
+     "refused": 0.0,
+     "slow": 0.0901,
+     "slow_calls": 71,
+     "extra_median_ms": 160.65259314606266,
+     "open_mass": 9.992007221626409e-16
+    }
+   },
+   "truth": {
+    "shipping": {
+     "delay_p": 0.15,
+     "abort_p": 0.0
+    },
+    "payment": {
+     "delay_p": 0.1,
+     "abort_p": 0.01
+    },
+    "catalog": {
+     "delay_p": 0.02,
+     "abort_p": 0.0
+    },
+    "currency": {
+     "delay_p": 0.02,
+     "abort_p": 0.0
+    },
+    "email": {
+     "delay_p": 0.1,
+     "abort_p": 0.0
+    }
+   },
+   "topology_check": {
+    "GetCart": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "EmptyCart": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "GetProduct": {
+     "observed": 22210,
+     "expected": 22210
+    },
+    "Convert": {
+     "observed": 27101,
+     "expected": 27101
+    },
+    "GetQuote": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "ShipOrder": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "Charge": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "SendOrderConfirmation": {
+     "observed": 4891,
+     "expected": 4891
+    },
+    "failed_orders": 0,
+    "orders": 4891
+   },
+   "sha256": "c558279eb6b0768876acde1d9b75b8debdeb8379dcd1b17fd0f4d18e47f18b1d",
+   "posthoc_refit": [
+    {
+     "fit_from": "observe",
+     "share": 1.0,
+     "worst_median": 0.9681978798586572,
+     "worst_p10": 0.9588698696751605,
+     "worst_p90": 0.9801567398119122
+    },
+    {
+     "fit_from": "runs/incident-none-0",
+     "share": 0.75,
+     "worst_median": 0.9542816011888178,
+     "worst_p10": 0.9389407839866556,
+     "worst_p90": 0.9741827012889968
+    },
+    {
+     "fit_from": "runs/incident-none-1",
+     "share": 0.875,
+     "worst_median": 0.9642275476966031,
+     "worst_p10": 0.9494087807666203,
+     "worst_p90": 0.975486111111111
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "scenario": "payment-email",
+   "id": "incident-none-0",
+   "role": "incident baseline",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 0,
+   "actions": [],
+   "predicted": {
+    "share": 0.0,
+    "worst_median": 0.9019237883832778,
+    "worst_p10": 0.885197172302189,
+    "worst_p90": 0.9210992539840311
+   },
+   "measured": {
+    "cohorts": [
+     0.9167,
+     0.9084,
+     0.892
+    ],
+    "n": [
+     276,
+     273,
+     213
+    ],
+    "worst": 0.892018779342723,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 12288
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "incident-plan-0",
+   "role": "plan at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.9583333333333334,
+    "worst_median": 0.968078683906022,
+    "worst_p10": 0.9553257918552036,
+    "worst_p90": 0.9807587149692413
+   },
+   "measured": {
+    "cohorts": [
+     0.9848,
+     0.9681,
+     0.9858
+    ],
+    "n": [
+     329,
+     313,
+     212
+    ],
+    "worst": 0.9680511182108626,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 836,
+    "calls": 13497
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "incident-repair-0",
+   "role": "repair at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9950737720830907,
+    "worst_p10": 0.9915730699022871,
+    "worst_p90": 1.0
+   },
+   "measured": {
+    "cohorts": [
+     1.0,
+     0.993,
+     1.0
+    ],
+    "n": [
+     286,
+     284,
+     202
+    ],
+    "worst": 0.9929577464788732,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 770,
+    "calls": 12409
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "cx-plan-0",
+   "role": "plan at counterexample",
+   "x": [
+    0.0,
+    0.265625,
+    0.171875,
+    0.28125,
+    0.28125
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9364794846660132,
+    "worst_p10": 0.9137376210081228,
+    "worst_p90": 0.9484559585492228
+   },
+   "measured": {
+    "cohorts": [
+     0.9631,
+     0.9549,
+     0.9455
+    ],
+    "n": [
+     325,
+     288,
+     202
+    ],
+    "worst": 0.9455445544554455,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 779,
+    "calls": 12731
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "cx-repair-0",
+   "role": "repair at counterexample",
+   "x": [
+    0.0,
+    0.265625,
+    0.171875,
+    0.28125,
+    0.28125
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9847652927074472,
+    "worst_p10": 0.9763898305084746,
+    "worst_p90": 0.9903498535330681
+   },
+   "measured": {
+    "cohorts": [
+     0.9934,
+     0.9902,
+     0.9814
+    ],
+    "n": [
+     302,
+     307,
+     215
+    ],
+    "worst": 0.9813953488372092,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 815,
+    "calls": 13187
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "incident-none-1",
+   "role": "incident baseline",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 0,
+   "actions": [],
+   "predicted": {
+    "share": 0.0,
+    "worst_median": 0.9019237883832778,
+    "worst_p10": 0.885197172302189,
+    "worst_p90": 0.9210992539840311
+   },
+   "measured": {
+    "cohorts": [
+     0.918,
+     0.9043,
+     0.9207
+    ],
+    "n": [
+     305,
+     303,
+     227
+    ],
+    "worst": 0.9042904290429042,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13484
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "incident-plan-1",
+   "role": "plan at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.9583333333333334,
+    "worst_median": 0.968078683906022,
+    "worst_p10": 0.9553257918552036,
+    "worst_p90": 0.9807587149692413
+   },
+   "measured": {
+    "cohorts": [
+     0.9758,
+     0.9781,
+     0.9821
+    ],
+    "n": [
+     331,
+     274,
+     223
+    ],
+    "worst": 0.9758308157099698,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 810,
+    "calls": 13122
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "incident-repair-1",
+   "role": "repair at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9950737720830907,
+    "worst_p10": 0.9915730699022871,
+    "worst_p90": 1.0
+   },
+   "measured": {
+    "cohorts": [
+     1.0,
+     1.0,
+     0.9909
+    ],
+    "n": [
+     283,
+     302,
+     220
+    ],
+    "worst": 0.990909090909091,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 803,
+    "calls": 13138
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "cx-plan-1",
+   "role": "plan at counterexample",
+   "x": [
+    0.0,
+    0.265625,
+    0.171875,
+    0.28125,
+    0.28125
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9364794846660132,
+    "worst_p10": 0.9137376210081228,
+    "worst_p90": 0.9484559585492228
+   },
+   "measured": {
+    "cohorts": [
+     0.9726,
+     0.9658,
+     0.9222
+    ],
+    "n": [
+     292,
+     322,
+     167
+    ],
+    "worst": 0.9221556886227545,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 749,
+    "calls": 12214
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "cx-repair-1",
+   "role": "repair at counterexample",
+   "x": [
+    0.0,
+    0.265625,
+    0.171875,
+    0.28125,
+    0.28125
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9847652927074472,
+    "worst_p10": 0.9763898305084746,
+    "worst_p90": 0.9903498535330681
+   },
+   "measured": {
+    "cohorts": [
+     0.9934,
+     0.9899,
+     0.9858
+    ],
+    "n": [
+     304,
+     297,
+     211
+    ],
+    "worst": 0.985781990521327,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 804,
+    "calls": 12988
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-0-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.375,
+    0.125,
+    0.125,
+    0.125,
+    0.375
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.4583333333333333,
+    "worst_median": 0.9437138508371385,
+    "worst_p10": 0.9293984262627972,
+    "worst_p90": 0.9562444444444445
+   },
+   "measured": {
+    "cohorts": [
+     0.9708,
+     0.9549,
+     0.9454
+    ],
+    "n": [
+     342,
+     355,
+     238
+    ],
+    "worst": 0.9453781512605042,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 896,
+    "calls": 14902
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-0-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.375,
+    0.125,
+    0.125,
+    0.125,
+    0.375
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9871570729561823,
+    "worst_p10": 0.9807482391119962,
+    "worst_p90": 0.9938059620596206
+   },
+   "measured": {
+    "cohorts": [
+     0.9973,
+     0.9923,
+     0.9916
+    ],
+    "n": [
+     372,
+     389,
+     237
+    ],
+    "worst": 0.9915611814345991,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 992,
+    "calls": 15836
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-1-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.125,
+    0.375,
+    0.375,
+    0.375,
+    0.125
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.0,
+    "worst_median": 0.9289717007565144,
+    "worst_p10": 0.9032106115988997,
+    "worst_p90": 0.9448858329008821
+   },
+   "measured": {
+    "cohorts": [
+     0.9554,
+     0.94,
+     0.9179
+    ],
+    "n": [
+     336,
+     300,
+     207
+    ],
+    "worst": 0.9178743961352657,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 793,
+    "calls": 13201
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-1-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.125,
+    0.375,
+    0.375,
+    0.375,
+    0.125
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9749327432092336,
+    "worst_p10": 0.9621848739495799,
+    "worst_p90": 0.9844427244582044
+   },
+   "measured": {
+    "cohorts": [
+     0.987,
+     0.9874,
+     0.9763
+    ],
+    "n": [
+     308,
+     318,
+     211
+    ],
+    "worst": 0.976303317535545,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 824,
+    "calls": 13397
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-2-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.1875,
+    0.1875,
+    0.3125,
+    0.4375,
+    0.1875
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.041666666666666664,
+    "worst_median": 0.936071726438699,
+    "worst_p10": 0.9111318581599888,
+    "worst_p90": 0.946657894736842
+   },
+   "measured": {
+    "cohorts": [
+     0.9481,
+     0.9308,
+     0.9369
+    ],
+    "n": [
+     308,
+     347,
+     206
+    ],
+    "worst": 0.930835734870317,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 808,
+    "calls": 13693
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-2-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.1875,
+    0.1875,
+    0.3125,
+    0.4375,
+    0.1875
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9824174974882138,
+    "worst_p10": 0.9728674162342239,
+    "worst_p90": 0.9872402696479596
+   },
+   "measured": {
+    "cohorts": [
+     0.9912,
+     0.9761,
+     0.9802
+    ],
+    "n": [
+     339,
+     335,
+     252
+    ],
+    "worst": 0.9761194029850746,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 910,
+    "calls": 14947
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-3-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.4375,
+    0.4375,
+    0.0625,
+    0.1875,
+    0.4375
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.16666666666666666,
+    "worst_median": 0.9343894264212989,
+    "worst_p10": 0.9159394100451768,
+    "worst_p90": 0.950644806847097
+   },
+   "measured": {
+    "cohorts": [
+     0.9545,
+     0.9565,
+     0.9216
+    ],
+    "n": [
+     374,
+     368,
+     268
+    ],
+    "worst": 0.9216417910447762,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 956,
+    "calls": 16061
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-3-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.4375,
+    0.4375,
+    0.0625,
+    0.1875,
+    0.4375
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9833900409214216,
+    "worst_p10": 0.9769891277489499,
+    "worst_p90": 0.9881061692969871
+   },
+   "measured": {
+    "cohorts": [
+     0.9926,
+     0.9804,
+     0.9964
+    ],
+    "n": [
+     406,
+     358,
+     276
+    ],
+    "worst": 0.9804469273743017,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 1030,
+    "calls": 16614
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-4-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.3125,
+    0.0625,
+    0.4375,
+    0.3125,
+    0.3125
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9344853755334104,
+    "worst_p10": 0.9091982820329277,
+    "worst_p90": 0.9410644384221619
+   },
+   "measured": {
+    "cohorts": [
+     0.9617,
+     0.9388,
+     0.9265
+    ],
+    "n": [
+     366,
+     376,
+     245
+    ],
+    "worst": 0.926530612244898,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 932,
+    "calls": 15640
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-4-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.3125,
+    0.0625,
+    0.4375,
+    0.3125,
+    0.3125
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9787061597406425,
+    "worst_p10": 0.965493346350574,
+    "worst_p90": 0.9858420079527899
+   },
+   "measured": {
+    "cohorts": [
+     0.9718,
+     0.9845,
+     0.9802
+    ],
+    "n": [
+     319,
+     323,
+     252
+    ],
+    "worst": 0.9717868338557993,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 875,
+    "calls": 14496
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-5-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.0625,
+    0.3125,
+    0.1875,
+    0.0625,
+    0.0625
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.625,
+    "worst_median": 0.9551357827476038,
+    "worst_p10": 0.9362321307011573,
+    "worst_p90": 0.9734030197444832
+   },
+   "measured": {
+    "cohorts": [
+     0.9744,
+     0.9524,
+     0.9548
+    ],
+    "n": [
+     273,
+     294,
+     199
+    ],
+    "worst": 0.9523809523809523,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 736,
+    "calls": 12244
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-5-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.0625,
+    0.3125,
+    0.1875,
+    0.0625,
+    0.0625
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.988782923907463,
+    "worst_p10": 0.9822458210422812,
+    "worst_p90": 0.9951405249756075
+   },
+   "measured": {
+    "cohorts": [
+     0.9867,
+     0.9905,
+     0.9953
+    ],
+    "n": [
+     300,
+     316,
+     213
+    ],
+    "worst": 0.9866666666666667,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 821,
+    "calls": 13318
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-6-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.09375,
+    0.15625,
+    0.46875,
+    0.21875,
+    0.28125
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.041666666666666664,
+    "worst_median": 0.933649289099526,
+    "worst_p10": 0.9049452233203096,
+    "worst_p90": 0.9477783366867873
+   },
+   "measured": {
+    "cohorts": [
+     0.9595,
+     0.939,
+     0.9551
+    ],
+    "n": [
+     321,
+     295,
+     178
+    ],
+    "worst": 0.9389830508474576,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 755,
+    "calls": 12319
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-6-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.09375,
+    0.15625,
+    0.46875,
+    0.21875,
+    0.28125
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9723591717293807,
+    "worst_p10": 0.9580371931937961,
+    "worst_p90": 0.9823578406704958
+   },
+   "measured": {
+    "cohorts": [
+     0.9807,
+     0.9934,
+     0.9868
+    ],
+    "n": [
+     311,
+     302,
+     228
+    ],
+    "worst": 0.9807073954983923,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 830,
+    "calls": 13539
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-7-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.34375,
+    0.40625,
+    0.21875,
+    0.46875,
+    0.03125
+   ],
+   "mask": 16,
+   "actions": [
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.20833333333333334,
+    "worst_median": 0.9339282669243449,
+    "worst_p10": 0.9159674657534247,
+    "worst_p90": 0.9540085605732698
+   },
+   "measured": {
+    "cohorts": [
+     0.9451,
+     0.9586,
+     0.9252
+    ],
+    "n": [
+     364,
+     338,
+     254
+    ],
+    "worst": 0.9251968503937008,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 903,
+    "calls": 15258
+   }
+  },
+  {
+   "scenario": "payment-email",
+   "id": "held-7-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.34375,
+    0.40625,
+    0.21875,
+    0.46875,
+    0.03125
+   ],
+   "mask": 25,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9864542563600782,
+    "worst_p10": 0.9797686524002314,
+    "worst_p90": 0.9934273747431642
+   },
+   "measured": {
+    "cohorts": [
+     0.986,
+     0.9918,
+     0.9874
+    ],
+    "n": [
+     358,
+     365,
+     238
+    ],
+    "worst": 0.9860335195530726,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 950,
+    "calls": 15394
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "incident-none-0",
+   "role": "incident baseline",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 0,
+   "actions": [],
+   "predicted": {
+    "share": 0.0,
+    "worst_median": 0.8725490196078431,
+    "worst_p10": 0.852133859748073,
+    "worst_p90": 0.8923964174661813
+   },
+   "measured": {
+    "cohorts": [
+     0.9172,
+     0.8662,
+     0.8287
+    ],
+    "n": [
+     338,
+     299,
+     181
+    ],
+    "worst": 0.8287292817679558,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 11747
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "incident-plan-0",
+   "role": "plan at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9862310844892812,
+    "worst_p10": 0.9758141762452107,
+    "worst_p90": 0.9943739686468647
+   },
+   "measured": {
+    "cohorts": [
+     0.9964,
+     1.0,
+     1.0
+    ],
+    "n": [
+     278,
+     321,
+     221
+    ],
+    "worst": 0.9964028776978417,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13325
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "incident-repair-0",
+   "role": "repair at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9965510679796394,
+    "worst_p10": 0.9896369275679621,
+    "worst_p90": 1.0
+   },
+   "measured": {
+    "cohorts": [
+     0.9966,
+     1.0,
+     1.0
+    ],
+    "n": [
+     295,
+     326,
+     195
+    ],
+    "worst": 0.9966101694915255,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 815,
+    "calls": 13089
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "cx-plan-0",
+   "role": "plan at counterexample",
+   "x": [
+    0.03125,
+    0.8125,
+    0.84375,
+    0.734375,
+    0.84375
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9303760661669682,
+    "worst_p10": 0.9080257256911931,
+    "worst_p90": 0.9487559955097459
+   },
+   "measured": {
+    "cohorts": [
+     0.9899,
+     0.9623,
+     0.9397
+    ],
+    "n": [
+     298,
+     318,
+     232
+    ],
+    "worst": 0.9396551724137931,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13691
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "cx-repair-0",
+   "role": "repair at counterexample",
+   "x": [
+    0.03125,
+    0.8125,
+    0.84375,
+    0.734375,
+    0.84375
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.9166666666666666,
+    "worst_median": 0.9773425499231951,
+    "worst_p10": 0.9553795957345217,
+    "worst_p90": 0.9876809116809117
+   },
+   "measured": {
+    "cohorts": [
+     0.9832,
+     0.9868,
+     0.9853
+    ],
+    "n": [
+     297,
+     303,
+     204
+    ],
+    "worst": 0.9831649831649831,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 792,
+    "calls": 12911
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "incident-none-1",
+   "role": "incident baseline",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 0,
+   "actions": [],
+   "predicted": {
+    "share": 0.0,
+    "worst_median": 0.8725490196078431,
+    "worst_p10": 0.852133859748073,
+    "worst_p90": 0.8923964174661813
+   },
+   "measured": {
+    "cohorts": [
+     0.9647,
+     0.9333,
+     0.8818
+    ],
+    "n": [
+     283,
+     285,
+     203
+    ],
+    "worst": 0.8817733990147784,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 12097
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "incident-plan-1",
+   "role": "plan at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9862310844892812,
+    "worst_p10": 0.9758141762452107,
+    "worst_p90": 0.9943739686468647
+   },
+   "measured": {
+    "cohorts": [
+     0.9936,
+     1.0,
+     1.0
+    ],
+    "n": [
+     313,
+     323,
+     198
+    ],
+    "worst": 0.9936102236421726,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13351
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "incident-repair-1",
+   "role": "repair at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9965510679796394,
+    "worst_p10": 0.9896369275679621,
+    "worst_p90": 1.0
+   },
+   "measured": {
+    "cohorts": [
+     1.0,
+     0.9965,
+     1.0
+    ],
+    "n": [
+     308,
+     282,
+     198
+    ],
+    "worst": 0.9964539007092199,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 787,
+    "calls": 12561
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "cx-plan-1",
+   "role": "plan at counterexample",
+   "x": [
+    0.03125,
+    0.8125,
+    0.84375,
+    0.734375,
+    0.84375
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9303760661669682,
+    "worst_p10": 0.9080257256911931,
+    "worst_p90": 0.9487559955097459
+   },
+   "measured": {
+    "cohorts": [
+     0.9735,
+     0.9661,
+     0.9147
+    ],
+    "n": [
+     339,
+     295,
+     211
+    ],
+    "worst": 0.9146919431279621,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13292
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "cx-repair-1",
+   "role": "repair at counterexample",
+   "x": [
+    0.03125,
+    0.8125,
+    0.84375,
+    0.734375,
+    0.84375
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.9166666666666666,
+    "worst_median": 0.9773425499231951,
+    "worst_p10": 0.9553795957345217,
+    "worst_p90": 0.9876809116809117
+   },
+   "measured": {
+    "cohorts": [
+     0.9965,
+     0.9823,
+     0.9858
+    ],
+    "n": [
+     283,
+     339,
+     212
+    ],
+    "worst": 0.9823008849557522,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 824,
+    "calls": 13491
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-0-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.375,
+    0.125,
+    0.125,
+    0.125,
+    0.375
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9760363520408164,
+    "worst_p10": 0.968541324344011,
+    "worst_p90": 0.9901491232331083
+   },
+   "measured": {
+    "cohorts": [
+     0.9889,
+     0.992,
+     0.9793
+    ],
+    "n": [
+     359,
+     376,
+     242
+    ],
+    "worst": 0.9793388429752066,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 15653
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-0-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.375,
+    0.125,
+    0.125,
+    0.125,
+    0.375
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9945124747235565,
+    "worst_p10": 0.9894662797854568,
+    "worst_p90": 0.9973545311369344
+   },
+   "measured": {
+    "cohorts": [
+     0.9972,
+     0.9974,
+     1.0
+    ],
+    "n": [
+     355,
+     387,
+     238
+    ],
+    "worst": 0.9971830985915493,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 978,
+    "calls": 15692
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-1-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.125,
+    0.375,
+    0.375,
+    0.375,
+    0.125
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.9583333333333334,
+    "worst_median": 0.9739921536796536,
+    "worst_p10": 0.9587323943661972,
+    "worst_p90": 0.9871059172371691
+   },
+   "measured": {
+    "cohorts": [
+     0.9935,
+     0.9908,
+     0.9819
+    ],
+    "n": [
+     309,
+     327,
+     221
+    ],
+    "worst": 0.9819004524886877,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13777
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-1-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.125,
+    0.375,
+    0.375,
+    0.375,
+    0.125
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.9583333333333334,
+    "worst_median": 0.9922275216392864,
+    "worst_p10": 0.9768854859762504,
+    "worst_p90": 0.9954044117647058
+   },
+   "measured": {
+    "cohorts": [
+     0.994,
+     0.9969,
+     0.9909
+    ],
+    "n": [
+     334,
+     322,
+     220
+    ],
+    "worst": 0.990909090909091,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 871,
+    "calls": 14021
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-2-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.1875,
+    0.1875,
+    0.3125,
+    0.4375,
+    0.1875
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.978584268838506,
+    "worst_p10": 0.9693688707856463,
+    "worst_p90": 0.9859615637751744
+   },
+   "measured": {
+    "cohorts": [
+     0.9933,
+     0.9969,
+     0.9818
+    ],
+    "n": [
+     298,
+     326,
+     220
+    ],
+    "worst": 0.9818181818181818,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13580
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-2-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.1875,
+    0.1875,
+    0.3125,
+    0.4375,
+    0.1875
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9911958866769155,
+    "worst_p10": 0.9849245491350755,
+    "worst_p90": 0.9950388311175464
+   },
+   "measured": {
+    "cohorts": [
+     1.0,
+     1.0,
+     0.9957
+    ],
+    "n": [
+     312,
+     336,
+     234
+    ],
+    "worst": 0.9957264957264957,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 881,
+    "calls": 14327
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-3-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.4375,
+    0.4375,
+    0.0625,
+    0.1875,
+    0.4375
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.9583333333333334,
+    "worst_median": 0.9713690655425073,
+    "worst_p10": 0.9561856802208836,
+    "worst_p90": 0.9866647158969993
+   },
+   "measured": {
+    "cohorts": [
+     0.9942,
+     0.9922,
+     0.9826
+    ],
+    "n": [
+     344,
+     384,
+     230
+    ],
+    "worst": 0.9826086956521739,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 15397
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-3-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.4375,
+    0.4375,
+    0.0625,
+    0.1875,
+    0.4375
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.9583333333333334,
+    "worst_median": 0.9922778771615981,
+    "worst_p10": 0.9826166203274637,
+    "worst_p90": 0.9962614058803649
+   },
+   "measured": {
+    "cohorts": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n": [
+     368,
+     388,
+     227
+    ],
+    "worst": 1.0,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 983,
+    "calls": 15543
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-4-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.3125,
+    0.0625,
+    0.4375,
+    0.3125,
+    0.3125
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9788135593220338,
+    "worst_p10": 0.9663946432308014,
+    "worst_p90": 0.9885698689956331
+   },
+   "measured": {
+    "cohorts": [
+     0.9942,
+     0.9913,
+     0.986
+    ],
+    "n": [
+     343,
+     345,
+     214
+    ],
+    "worst": 0.985981308411215,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 14353
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-4-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.3125,
+    0.0625,
+    0.4375,
+    0.3125,
+    0.3125
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9942938542938543,
+    "worst_p10": 0.9885930477328326,
+    "worst_p90": 0.996858167751802
+   },
+   "measured": {
+    "cohorts": [
+     1.0,
+     0.9971,
+     0.9912
+    ],
+    "n": [
+     348,
+     350,
+     228
+    ],
+    "worst": 0.9912280701754386,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 923,
+    "calls": 14789
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-5-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.0625,
+    0.3125,
+    0.1875,
+    0.0625,
+    0.0625
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9802293010227346,
+    "worst_p10": 0.9669369369369369,
+    "worst_p90": 0.9903994805516048
+   },
+   "measured": {
+    "cohorts": [
+     0.9936,
+     1.0,
+     0.9828
+    ],
+    "n": [
+     312,
+     311,
+     232
+    ],
+    "worst": 0.9827586206896551,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13773
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-5-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.0625,
+    0.3125,
+    0.1875,
+    0.0625,
+    0.0625
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9938078121255691,
+    "worst_p10": 0.9824718084282976,
+    "worst_p90": 0.9991017964071857
+   },
+   "measured": {
+    "cohorts": [
+     0.9933,
+     1.0,
+     1.0
+    ],
+    "n": [
+     299,
+     295,
+     221
+    ],
+    "worst": 0.9933110367892977,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 813,
+    "calls": 13073
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-6-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.09375,
+    0.15625,
+    0.46875,
+    0.21875,
+    0.28125
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9751237623762377,
+    "worst_p10": 0.9671515827356363,
+    "worst_p90": 0.9850159971560611
+   },
+   "measured": {
+    "cohorts": [
+     0.9966,
+     0.9868,
+     0.991
+    ],
+    "n": [
+     297,
+     302,
+     222
+    ],
+    "worst": 0.9867549668874173,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13275
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-6-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.09375,
+    0.15625,
+    0.46875,
+    0.21875,
+    0.28125
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9938366571699905,
+    "worst_p10": 0.9850569922784655,
+    "worst_p90": 0.9969391853126792
+   },
+   "measured": {
+    "cohorts": [
+     0.9906,
+     0.9969,
+     1.0
+    ],
+    "n": [
+     320,
+     325,
+     215
+    ],
+    "worst": 0.990625,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 856,
+    "calls": 13799
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-7-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.34375,
+    0.40625,
+    0.21875,
+    0.46875,
+    0.03125
+   ],
+   "mask": 9,
+   "actions": [
+    "cache GetProduct",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.9583333333333334,
+    "worst_median": 0.9773687580025608,
+    "worst_p10": 0.9617068645640074,
+    "worst_p90": 0.9870070091013704
+   },
+   "measured": {
+    "cohorts": [
+     0.9944,
+     0.9909,
+     0.9879
+    ],
+    "n": [
+     358,
+     331,
+     248
+    ],
+    "worst": 0.9879032258064516,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 14994
+   }
+  },
+  {
+   "scenario": "catalog-currency",
+   "id": "held-7-repair",
+   "role": "held-out condition, repair",
+   "x": [
+    0.34375,
+    0.40625,
+    0.21875,
+    0.46875,
+    0.03125
+   ],
+   "mask": 27,
+   "actions": [
+    "cache GetProduct",
+    "cache Convert",
+    "retry refused Charge",
+    "queue SendOrderConfirmation"
+   ],
+   "predicted": {
+    "share": 0.9583333333333334,
+    "worst_median": 0.9914702458897133,
+    "worst_p10": 0.9794401555778184,
+    "worst_p90": 0.9958672906041327
+   },
+   "measured": {
+    "cohorts": [
+     0.9921,
+     0.9969,
+     0.9925
+    ],
+    "n": [
+     378,
+     322,
+     268
+    ],
+    "worst": 0.9920634920634921,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 962,
+    "calls": 15550
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "incident-none-0",
+   "role": "incident baseline",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 0,
+   "actions": [],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9314838365283469,
+    "worst_p10": 0.9132488406073311,
+    "worst_p90": 0.9486520659291037
+   },
+   "measured": {
+    "cohorts": [
+     0.9542,
+     0.9286,
+     0.9577
+    ],
+    "n": [
+     306,
+     280,
+     213
+    ],
+    "worst": 0.9285714285714286,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 12755
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "incident-plan-0",
+   "role": "plan at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9681978798586572,
+    "worst_p10": 0.9588698696751605,
+    "worst_p90": 0.9801567398119122
+   },
+   "measured": {
+    "cohorts": [
+     0.9862,
+     0.9773,
+     0.9462
+    ],
+    "n": [
+     290,
+     308,
+     186
+    ],
+    "worst": 0.946236559139785,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 12441
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "cx-plan-0",
+   "role": "plan at counterexample",
+   "x": [
+    0.0,
+    0.21875,
+    0.234375,
+    0.171875,
+    0.28125
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9358270418668497,
+    "worst_p10": 0.9219508499325013,
+    "worst_p90": 0.9476448994364304
+   },
+   "measured": {
+    "cohorts": [
+     0.9633,
+     0.9377,
+     0.9552
+    ],
+    "n": [
+     300,
+     289,
+     201
+    ],
+    "worst": 0.9377162629757786,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 12494
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "incident-none-1",
+   "role": "incident baseline",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 0,
+   "actions": [],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9314838365283469,
+    "worst_p10": 0.9132488406073311,
+    "worst_p90": 0.9486520659291037
+   },
+   "measured": {
+    "cohorts": [
+     0.9534,
+     0.9645,
+     0.9177
+    ],
+    "n": [
+     279,
+     310,
+     231
+    ],
+    "worst": 0.9177489177489178,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13362
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "incident-plan-1",
+   "role": "plan at incident",
+   "x": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 1.0,
+    "worst_median": 0.9681978798586572,
+    "worst_p10": 0.9588698696751605,
+    "worst_p90": 0.9801567398119122
+   },
+   "measured": {
+    "cohorts": [
+     0.9868,
+     0.9479,
+     0.9695
+    ],
+    "n": [
+     302,
+     307,
+     197
+    ],
+    "worst": 0.9478827361563518,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 12813
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "cx-plan-1",
+   "role": "plan at counterexample",
+   "x": [
+    0.0,
+    0.21875,
+    0.234375,
+    0.171875,
+    0.28125
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9358270418668497,
+    "worst_p10": 0.9219508499325013,
+    "worst_p90": 0.9476448994364304
+   },
+   "measured": {
+    "cohorts": [
+     0.9477,
+     0.9364,
+     0.9372
+    ],
+    "n": [
+     287,
+     283,
+     223
+    ],
+    "worst": 0.9363957597173145,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 12791
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "held-0-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.375,
+    0.125,
+    0.125,
+    0.125,
+    0.375
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.375,
+    "worst_median": 0.9478732774966036,
+    "worst_p10": 0.9270719602977667,
+    "worst_p90": 0.9595797720797721
+   },
+   "measured": {
+    "cohorts": [
+     0.9735,
+     0.9596,
+     0.9561
+    ],
+    "n": [
+     378,
+     371,
+     228
+    ],
+    "worst": 0.956140350877193,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 15387
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "held-1-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.125,
+    0.375,
+    0.375,
+    0.375,
+    0.125
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.0,
+    "worst_median": 0.92913483548912,
+    "worst_p10": 0.9125360870530758,
+    "worst_p90": 0.9454667721518988
+   },
+   "measured": {
+    "cohorts": [
+     0.9506,
+     0.9521,
+     0.9463
+    ],
+    "n": [
+     324,
+     334,
+     205
+    ],
+    "worst": 0.9463414634146341,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13696
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "held-2-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.1875,
+    0.1875,
+    0.3125,
+    0.4375,
+    0.1875
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.20833333333333334,
+    "worst_median": 0.9397216633132126,
+    "worst_p10": 0.9225851773796979,
+    "worst_p90": 0.9524243258117776
+   },
+   "measured": {
+    "cohorts": [
+     0.9564,
+     0.9536,
+     0.9315
+    ],
+    "n": [
+     321,
+     323,
+     248
+    ],
+    "worst": 0.9314516129032258,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 14346
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "held-3-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.4375,
+    0.4375,
+    0.0625,
+    0.1875,
+    0.4375
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.125,
+    "worst_median": 0.9350542841521519,
+    "worst_p10": 0.9166328368449641,
+    "worst_p90": 0.9512582093329959
+   },
+   "measured": {
+    "cohorts": [
+     0.9787,
+     0.9637,
+     0.9011
+    ],
+    "n": [
+     376,
+     386,
+     283
+    ],
+    "worst": 0.901060070671378,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 16784
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "held-4-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.3125,
+    0.0625,
+    0.4375,
+    0.3125,
+    0.3125
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9376748433634661,
+    "worst_p10": 0.9147759870651437,
+    "worst_p90": 0.9490989459367561
+   },
+   "measured": {
+    "cohorts": [
+     0.9421,
+     0.9362,
+     0.9483
+    ],
+    "n": [
+     363,
+     345,
+     232
+    ],
+    "worst": 0.936231884057971,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 14873
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "held-5-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.0625,
+    0.3125,
+    0.1875,
+    0.0625,
+    0.0625
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.2916666666666667,
+    "worst_median": 0.9421354734128777,
+    "worst_p10": 0.9287776802263195,
+    "worst_p90": 0.9607754002013184
+   },
+   "measured": {
+    "cohorts": [
+     0.9615,
+     0.961,
+     0.9507
+    ],
+    "n": [
+     286,
+     308,
+     203
+    ],
+    "worst": 0.9507389162561576,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 12723
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "held-6-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.09375,
+    0.15625,
+    0.46875,
+    0.21875,
+    0.28125
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.08333333333333333,
+    "worst_median": 0.9306668001601922,
+    "worst_p10": 0.9127623996707142,
+    "worst_p90": 0.9446398659966498
+   },
+   "measured": {
+    "cohorts": [
+     0.9167,
+     0.947,
+     0.9209
+    ],
+    "n": [
+     300,
+     302,
+     215
+    ],
+    "worst": 0.9166666666666666,
+    "pass": false
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 13033
+   }
+  },
+  {
+   "scenario": "shipping-payment",
+   "id": "held-7-plan",
+   "role": "held-out condition, plan",
+   "x": [
+    0.34375,
+    0.40625,
+    0.21875,
+    0.46875,
+    0.03125
+   ],
+   "mask": 12,
+   "actions": [
+    "hedge GetQuote",
+    "retry refused Charge"
+   ],
+   "predicted": {
+    "share": 0.25,
+    "worst_median": 0.9356223175965666,
+    "worst_p10": 0.9251929343165838,
+    "worst_p90": 0.9565500077172403
+   },
+   "measured": {
+    "cohorts": [
+     0.9551,
+     0.9564,
+     0.9643
+    ],
+    "n": [
+     334,
+     367,
+     252
+    ],
+    "worst": 0.9550898203592815,
+    "pass": true
+   },
+   "mesh": {
+    "async_failed": 0,
+    "async_sent": 0,
+    "calls": 15353
+   }
+  }
+ ]
+}

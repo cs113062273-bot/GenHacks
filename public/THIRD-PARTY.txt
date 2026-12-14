@@ -7,6 +7,11 @@ Zhang et al. Faster and Cheaper Serverless Computing on Harvested Resources. SOS
 https://www.microsoft.com/en-us/research/publication/faster-and-cheaper-serverless-computing-on-harvested-resources/
 Reflow uses relative arrival times. We subtracted duration from end timestamps, selected the first 480 seconds of each half day, removed IDs, accelerated by 20x, and rounded down to milliseconds. Checkout results are synthetic.
 
+External system: Online Boutique (GoogleCloudPlatform/microservices-demo), commit d2e4dbdd, Copyright Google LLC.
+https://github.com/GoogleCloudPlatform/microservices-demo
+License: Apache License 2.0 https://www.apache.org/licenses/LICENSE-2.0
+Used by the backend experiment in backend/ob. The services are built from the upstream source on the local machine and are not redistributed. backend/ob/genproto is the upstream generated gRPC code, copied unchanged with its license headers. One upstream file, src/productcatalogservice/server.go, is patched locally so it builds on Windows: its Unix signal handler moved to a build-tagged file.
+
 ----------------
 @fontsource-variable/ibm-plex-sans 5.3.1
 

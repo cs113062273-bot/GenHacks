@@ -103,7 +103,8 @@
       "type": "string",
       "enum": [
         "paired",
-        "search"
+        "search",
+        "fast"
       ]
     },
     "trials": {

@@ -108,9 +108,15 @@ export function Panel({
   open,
   preview,
   toggle,
+  boundary,
+  pending,
+  replaying,
 }: {
   a: Run;
   b: Run;
+  boundary?: ReactNode;
+  pending?: boolean;
+  replaying?: boolean;
   best?: Result;
   settings: Settings;
   setMask: (m: number) => void;
@@ -136,19 +142,36 @@ export function Panel({
             <Settings2 />
           </button>
         </div>
-        <Yield a={a} b={b} />
+        {pending ? (
+          <div className="yield" role="status">
+            On-time orders · Incident
+            <div className="rates">{pct(rate(a.result))}</div>
+            Testing 64 recovery plans…
+          </div>
+        ) : (
+          <Yield a={a} b={b} />
+        )}
         <button className="goal" onClick={() => open("goals")}>
-          <span className={good ? "gain" : "loss"}>
-            {good ? <Check /> : <X />}
-            {settings.target}% target {good ? "met" : "missed"}
-          </span>
-          <span>
-            {auto && good ? "Min. cost" : "Cost"}{" "}
-            <b>
-              {r.cost} / {settings.budget}
-            </b>
-          </span>
+          {pending ? (
+            <span>Target {settings.target}% per group</span>
+          ) : (
+            <span className={good ? "gain" : "loss"}>
+              {good ? <Check /> : <X />}
+              {settings.target}% target {good ? "met" : "missed"}
+            </span>
+          )}
+          {pending ? (
+            <span>Budget {settings.budget}</span>
+          ) : (
+            <span>
+              {auto && good ? "Min. cost" : "Cost"}{" "}
+              <b>
+                {r.cost} / {settings.budget}
+              </b>
+            </span>
+          )}
         </button>
+        {boundary}
         <div className="row repairs">
           <h3>Interventions</h3>
           {auto ? (
@@ -202,12 +225,24 @@ export function Panel({
             No plan meets the target · {pct(worst(r))} worst rate
           </button>
         )}
-        <button className="primary" onClick={toggle}>
+        <button className="primary" disabled={pending} onClick={toggle}>
           {preview ? "Show incident" : "Preview recovery"}
           <ArrowRight />
         </button>
-        <button className="evidence" onClick={() => open("orders")}>
-          {delta.rescued} rescued <span>·</span> {delta.regressed} regressed{" "}
+        <button
+          className="evidence"
+          disabled={pending}
+          onClick={() => open("orders")}
+        >
+          {pending ? (
+            "Preparing order evidence…"
+          ) : replaying && !good ? (
+            "Inspect worst group misses"
+          ) : (
+            <>
+              {delta.rescued} rescued <span>·</span> {delta.regressed} regressed
+            </>
+          )}
           <ArrowRight />
         </button>
       </div>

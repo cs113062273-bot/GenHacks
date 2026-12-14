@@ -1,0 +1,8461 @@
+{
+ "split": "blind2",
+ "budgets": [
+  24,
+  48,
+  96
+ ],
+ "randomReps": 5,
+ "seconds": 716.6222431,
+ "plans": [
+  {
+   "id": "blind2-bottleneck-0",
+   "family": "bottleneck",
+   "mask": 11,
+   "cost": 4,
+   "base": 1,
+   "margin": 0.046875,
+   "axes": [
+    0.15625,
+    0.140625,
+    0.078125,
+    0.859375,
+    0.46875
+   ],
+   "counterexample": {
+    "x": [
+     0.0625,
+     0.015625,
+     0.0625,
+     0,
+     0
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "20 → 21 (+5%)",
+     "201 → 203 (+1%)",
+     "143 → 148 (+3%)"
+    ]
+   },
+   "evals": 49,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.0625,
+      "spread": 0.140625,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.0625,
+      "spread": 0.140625,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.0625,
+      "spread": 0.140625,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 0.9583333333333334,
+     "margin": 0.046875
+    },
+    {
+     "mask": 42,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.0625
+    }
+   ],
+   "repair": null,
+   "totalEvals": 280,
+   "strategies": [
+    "fast"
+   ],
+   "labels": {
+    "locked": 11,
+    "verdict": "supported",
+    "labels": [
+     0.992,
+     0.992,
+     0.98828125
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-bottleneck-0",
+   "family": "bottleneck",
+   "mask": 14,
+   "cost": 4,
+   "base": 1,
+   "margin": 0.046875,
+   "axes": [
+    0.0625,
+    0.125,
+    0.078125,
+    0.78125,
+    0.375
+   ],
+   "counterexample": {
+    "x": [
+     0.0625,
+     0,
+     0.046875,
+     0,
+     0
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "20 → 21 (+5%)",
+     "143 → 147 (+3%)"
+    ]
+   },
+   "evals": 44,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.0625,
+      "spread": 0.109375,
+      "factors": 2
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.0625,
+      "spread": 0.109375,
+      "factors": 2
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.0625,
+      "spread": 0.109375,
+      "factors": 2
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 0.9583333333333334,
+     "margin": 0.046875
+    },
+    {
+     "mask": 42,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.0625
+    }
+   ],
+   "repair": null,
+   "totalEvals": 275,
+   "strategies": [
+    "v2"
+   ],
+   "labels": {
+    "locked": 14,
+    "verdict": "inconclusive",
+    "labels": [
+     0.988,
+     0.992,
+     0.94921875
+    ],
+    "labelValid": 3,
+    "labelPass": 2
+   }
+  },
+  {
+   "id": "blind2-bottleneck-1",
+   "family": "bottleneck",
+   "mask": 18,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.25,
+   "axes": [
+    null,
+    null,
+    null,
+    0.46875,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.25732421875,
+     0.265625,
+     0,
+     0.25732421875,
+     0.1328125
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "12 → 14 (+17%)",
+     "238 → 270 (+13%)",
+     "114 → 132 (+16%)",
+     "9% → 11% errors"
+    ]
+   },
+   "evals": 45,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6538709367159754,
+       "spread": 1.706863377476111,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.265625,
+      "spread": 0.9130859375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.5405207276344299,
+       "spread": 1.7403135688509792,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.265625,
+      "spread": 0.9130859375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.5405207276344299,
+       "spread": 1.7403135688509792,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 18,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.25
+    },
+    {
+     "mask": 19,
+     "cost": 4,
+     "base": 1,
+     "margin": 0.28125
+    }
+   ],
+   "repair": null,
+   "totalEvals": 276,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 18,
+    "verdict": "supported",
+    "labels": [
+     0.9978586723768736,
+     1,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-bottleneck-2",
+   "family": "bottleneck",
+   "mask": 11,
+   "cost": 4,
+   "base": 0.9583333333333334,
+   "margin": 0.0625,
+   "axes": [
+    0.171875,
+    0.1875,
+    0.203125,
+    null,
+    0.546875
+   ],
+   "counterexample": {
+    "x": [
+     0.0625,
+     0.0625,
+     0.0625,
+     0,
+     0
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "18 → 19 (+6%)",
+     "227 → 234 (+3%)",
+     "133 → 138 (+4%)"
+    ]
+   },
+   "evals": 45,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.0625,
+      "spread": 0.1875,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.0625,
+      "spread": 0.1875,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.0625,
+      "spread": 0.1875,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 0.9583333333333334,
+     "margin": 0.0625
+    }
+   ],
+   "repair": null,
+   "totalEvals": 268,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 11,
+    "verdict": "supported",
+    "labels": [
+     0.9746835443037974,
+     0.9831223628691983,
+     0.9704641350210971
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-bottleneck-3",
+   "family": "bottleneck",
+   "mask": 18,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.328125,
+   "axes": [
+    null,
+    null,
+    null,
+    0.640625,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.25830078125,
+     0.359375,
+     0,
+     0.359375,
+     0
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "12 → 14 (+17%)",
+     "185 → 218 (+18%)",
+     "114 → 139 (+22%)"
+    ]
+   },
+   "evals": 41,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6687147314660251,
+       "spread": 1.6738497863989323,
+       "factors": 5
+      },
+      {
+       "severity": 0.6785417872015387,
+       "spread": 1.8933986858464777,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.359375,
+      "spread": 0.97705078125,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5846066067460924,
+       "spread": 1.8888470423407853,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.5405207276344299,
+       "spread": 1.7403135688509792,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.359375,
+      "spread": 0.97705078125,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5846066067460924,
+       "spread": 1.8888470423407853,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.5405207276344299,
+       "spread": 1.7403135688509792,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 18,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.328125
+    },
+    {
+     "mask": 19,
+     "cost": 4,
+     "base": 1,
+     "margin": 0.34375
+    }
+   ],
+   "repair": null,
+   "totalEvals": 272,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 18,
+    "verdict": "supported",
+    "labels": [
+     1,
+     1,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-bottleneck-4",
+   "family": "bottleneck",
+   "mask": 10,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.46875,
+   "axes": [
+    null,
+    null,
+    0.875,
+    null,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.42333984375,
+     0.43994140625,
+     0.52294921875,
+     0,
+     0.46484375
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "12 → 15 (+25%)",
+     "180 → 220 (+22%)",
+     "124 → 163 (+31%)",
+     "7% → 13% errors"
+    ]
+   },
+   "evals": 48,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.71875,
+      "spread": 2.21875,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.7760177149903029,
+       "spread": 2.8296816791407764,
+       "factors": 5
+      },
+      {
+       "severity": 0.66366569371894,
+       "spread": 2.789593920810148,
+       "factors": 5
+      },
+      {
+       "severity": 0.6946413789410144,
+       "spread": 2.4235720622818917,
+       "factors": 5
+      },
+      {
+       "severity": 0.7877622209489346,
+       "spread": 2.8232191810384393,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.52294921875,
+      "spread": 1.85107421875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.71875,
+      "spread": 2.21875,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.7760177149903029,
+       "spread": 2.8296816791407764,
+       "factors": 5
+      },
+      {
+       "severity": 0.66366569371894,
+       "spread": 2.789593920810148,
+       "factors": 5
+      },
+      {
+       "severity": 0.6946413789410144,
+       "spread": 2.4235720622818917,
+       "factors": 5
+      },
+      {
+       "severity": 0.7877622209489346,
+       "spread": 2.8232191810384393,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.52294921875,
+      "spread": 1.85107421875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.7109375,
+      "spread": 2.9140625,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.6883124713785946,
+       "spread": 2.1803543977439404,
+       "factors": 5
+      },
+      {
+       "severity": 0.6518993971403688,
+       "spread": 2.2800414743833244,
+       "factors": 5
+      },
+      {
+       "severity": 0.6743234181776643,
+       "spread": 2.2455882516223937,
+       "factors": 5
+      },
+      {
+       "severity": 0.7748550320975482,
+       "spread": 3.5118580530397594,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.46875
+    }
+   ],
+   "repair": null,
+   "totalEvals": 293,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 10,
+    "verdict": "supported",
+    "labels": [
+     1,
+     0.9930555555555556,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-bottleneck-5",
+   "family": "bottleneck",
+   "mask": 18,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.15625,
+   "axes": [
+    0.625,
+    0.578125,
+    0.9375,
+    0.5,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.171875,
+     0.150390625,
+     0,
+     0.150390625,
+     0
+    ],
+    "share": 0.041666666666666664,
+    "changes": [
+     "18 → 20 (+11%)",
+     "186 → 200 (+8%)",
+     "110 → 120 (+9%)"
+    ]
+   },
+   "evals": 53,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.171875,
+      "spread": 0.47265625,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.171875,
+      "spread": 0.47265625,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 18,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.15625
+    },
+    {
+     "mask": 19,
+     "cost": 4,
+     "base": 1,
+     "margin": 0.171875
+    }
+   ],
+   "repair": null,
+   "totalEvals": 284,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 18,
+    "verdict": "supported",
+    "labels": [
+     1,
+     0.9894736842105263,
+     0.99836867862969
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-double-0",
+   "family": "double",
+   "mask": 26,
+   "cost": 5,
+   "base": 1,
+   "margin": 0.25,
+   "axes": [
+    null,
+    null,
+    0.59375,
+    0.890625,
+    0.875
+   ],
+   "counterexample": {
+    "x": [
+     0.22265625,
+     0.22265625,
+     0.28759765625,
+     0,
+     0.296875
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "14 → 16 (+14%)",
+     "220 → 244 (+11%)",
+     "119 → 140 (+18%)",
+     "11% → 15% errors"
+    ]
+   },
+   "evals": 55,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.6785417872015387,
+       "spread": 1.8933986858464777,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.296875,
+      "spread": 1.02978515625,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5165887733455747,
+       "spread": 1.729148613056168,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.296875,
+      "spread": 1.02978515625,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.4921875,
+      "spread": 1.3828125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5098458353895694,
+       "spread": 1.7236034995876253,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.25
+    },
+    {
+     "mask": 27,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.28125
+    },
+    {
+     "mask": 59,
+     "cost": 9,
+     "base": 1,
+     "margin": 0.296875
+    }
+   ],
+   "repair": null,
+   "totalEvals": 220,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 26,
+    "verdict": "supported",
+    "labels": [
+     0.9939393939393939,
+     0.9846153846153847,
+     0.9818181818181818
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-double-1",
+   "family": "double",
+   "mask": 26,
+   "cost": 5,
+   "base": 1,
+   "margin": 0.1875,
+   "axes": [
+    0.796875,
+    0.71875,
+    0.390625,
+    null,
+    0.875
+   ],
+   "counterexample": {
+    "x": [
+     0.21875,
+     0.13671875,
+     0.19140625,
+     0,
+     0.21875
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "14 → 16 (+14%)",
+     "214 → 229 (+7%)",
+     "127 → 142 (+12%)",
+     "13% → 16% errors"
+    ]
+   },
+   "evals": 55,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.21875,
+      "spread": 0.765625,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.21875,
+      "spread": 0.765625,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.4921875,
+      "spread": 1.3828125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.1875
+    },
+    {
+     "mask": 27,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.203125
+    },
+    {
+     "mask": 58,
+     "cost": 8,
+     "base": 1,
+     "margin": 0.21875
+    }
+   ],
+   "repair": null,
+   "totalEvals": 218,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 26,
+    "verdict": "supported",
+    "labels": [
+     0.978494623655914,
+     0.9838709677419355,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-double-2",
+   "family": "double",
+   "mask": 26,
+   "cost": 5,
+   "base": 1,
+   "margin": 0.0625,
+   "axes": [
+    0.296875,
+    0.3125,
+    0.1875,
+    0.8125,
+    0.625
+   ],
+   "counterexample": {
+    "x": [
+     0.0703125,
+     0.09375,
+     0.09375,
+     0,
+     0.046875
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "17 → 18 (+6%)",
+     "226 → 237 (+5%)",
+     "134 → 142 (+6%)",
+     "11% → 12% errors"
+    ]
+   },
+   "evals": 56,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.09375,
+      "spread": 0.3046875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.09375,
+      "spread": 0.3046875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.09375,
+      "spread": 0.3046875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.0625
+    },
+    {
+     "mask": 27,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.078125
+    },
+    {
+     "mask": 58,
+     "cost": 8,
+     "base": 1,
+     "margin": 0.09375
+    }
+   ],
+   "repair": null,
+   "totalEvals": 223,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 26,
+    "verdict": "supported",
+    "labels": [
+     0.9861751152073732,
+     0.9790794979079498,
+     0.9907834101382489
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-double-3",
+   "family": "double",
+   "mask": 26,
+   "cost": 5,
+   "base": 1,
+   "margin": 0.21875,
+   "axes": [
+    0.734375,
+    0.703125,
+    0.546875,
+    0.90625,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.17431640625,
+     0.265625,
+     0.24072265625,
+     0,
+     0.2158203125
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "18 → 20 (+11%)",
+     "211 → 239 (+13%)",
+     "109 → 125 (+15%)",
+     "14% → 17% errors"
+    ]
+   },
+   "evals": 59,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.265625,
+      "spread": 0.896484375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.265625,
+      "spread": 0.896484375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.4921875,
+      "spread": 1.3828125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.21875
+    },
+    {
+     "mask": 27,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.234375
+    },
+    {
+     "mask": 58,
+     "cost": 8,
+     "base": 1,
+     "margin": 0.265625
+    },
+    {
+     "mask": 59,
+     "cost": 9,
+     "base": 1,
+     "margin": 0.28125
+    }
+   ],
+   "repair": null,
+   "totalEvals": 222,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 26,
+    "verdict": "supported",
+    "labels": [
+     0.9954545454545455,
+     0.990909090909091,
+     0.9913419913419913
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-double-4",
+   "family": "double",
+   "mask": 10,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.078125,
+   "axes": [
+    0.21875,
+    0.234375,
+    0.84375,
+    0.125,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.078125,
+     0.009765625,
+     0,
+     0.078125,
+     0.048828125
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "14 → 15 (+7%)",
+     "223 → 224 (+0%)",
+     "83 → 87 (+5%)",
+     "14% → 15% errors"
+    ]
+   },
+   "evals": 47,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.078125,
+      "spread": 0.21484375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.078125,
+      "spread": 0.21484375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.078125,
+      "spread": 0.21484375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.078125
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.328125
+    },
+    {
+     "mask": 27,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.34375
+    },
+    {
+     "mask": 58,
+     "cost": 8,
+     "base": 1,
+     "margin": 0.359375
+    }
+   ],
+   "repair": {
+    "mask": 26,
+    "cost": 5,
+    "base": 1,
+    "margin": 0.328125,
+    "atCounterexample": 1,
+    "counterexample": {
+     "x": [
+      0.359375,
+      0.25830078125,
+      0.34814453125,
+      0,
+      0.2919921875
+     ],
+     "share": 0.08333333333333333
+    }
+   },
+   "totalEvals": 301,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 10,
+    "verdict": "supported",
+    "labels": [
+     0.9888268156424581,
+     0.994475138121547,
+     0.9888268156424581
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-double-5",
+   "family": "double",
+   "mask": 26,
+   "cost": 5,
+   "base": 1,
+   "margin": 0.0625,
+   "axes": [
+    0.4375,
+    0.65625,
+    0.15625,
+    null,
+    0.71875
+   ],
+   "counterexample": {
+    "x": [
+     0.068359375,
+     0.095703125,
+     0.109375,
+     0,
+     0
+    ],
+    "share": 0.041666666666666664,
+    "changes": [
+     "16 → 17 (+6%)",
+     "191 → 200 (+5%)",
+     "140 → 149 (+6%)"
+    ]
+   },
+   "evals": 49,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.109375,
+      "spread": 0.2734375,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.109375,
+      "spread": 0.2734375,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4081813294906169,
+       "spread": 1.1257293408270925,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.109375,
+      "spread": 0.2734375,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.4081813294906169,
+       "spread": 1.1257293408270925,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.0625
+    },
+    {
+     "mask": 27,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.078125
+    },
+    {
+     "mask": 59,
+     "cost": 9,
+     "base": 1,
+     "margin": 0.109375
+    }
+   ],
+   "repair": null,
+   "totalEvals": 214,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 26,
+    "verdict": "supported",
+    "labels": [
+     0.9845360824742269,
+     0.9690721649484536,
+     0.9572192513368984
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-healthy-0",
+   "family": "healthy",
+   "mask": 0,
+   "cost": 0,
+   "base": 1,
+   "margin": 0.34375,
+   "axes": [
+    null,
+    null,
+    0.703125,
+    null,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.3427734375,
+     0.3427734375,
+     0.40869140625,
+     0,
+     0.30322265625
+    ],
+    "share": 0.041666666666666664,
+    "changes": [
+     "9 → 11 (+22%)",
+     "127 → 149 (+17%)",
+     "52 → 65 (+25%)",
+     "3% → 7% errors"
+    ]
+   },
+   "evals": 42,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.7535119233652949,
+       "spread": 1.5781969400122762,
+       "factors": 5
+      },
+      {
+       "severity": 0.6377259963192046,
+       "spread": 1.4838446301873773,
+       "factors": 5
+      },
+      {
+       "severity": 0.6946413789410144,
+       "spread": 2.4235720622818917,
+       "factors": 5
+      },
+      {
+       "severity": 0.7533648065291345,
+       "spread": 2.3021286129951477,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.40869140625,
+      "spread": 1.3974609375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.6867443209048361,
+       "spread": 2.0649157234001905,
+       "factors": 5
+      },
+      {
+       "severity": 0.5672654025256634,
+       "spread": 2.174103760626167,
+       "factors": 5
+      },
+      {
+       "severity": 0.6946413789410144,
+       "spread": 2.4235720622818917,
+       "factors": 5
+      },
+      {
+       "severity": 0.6543862100224942,
+       "spread": 1.79262889851816,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.40869140625,
+      "spread": 1.3974609375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.6150457530748099,
+       "spread": 1.8997744957450777,
+       "factors": 5
+      },
+      {
+       "severity": 0.5672654025256634,
+       "spread": 2.174103760626167,
+       "factors": 5
+      },
+      {
+       "severity": 0.6743234181776643,
+       "spread": 2.2455882516223937,
+       "factors": 5
+      },
+      {
+       "severity": 0.6508097986225039,
+       "spread": 1.8355402222368866,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 1,
+     "margin": 0.34375
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 1,
+     "margin": null
+    }
+   ],
+   "repair": {
+    "mask": 2,
+    "cost": 1,
+    "base": 1,
+    "margin": null,
+    "atCounterexample": 1,
+    "counterexample": null
+   },
+   "totalEvals": 504,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 0,
+    "verdict": "supported",
+    "labels": [
+     1,
+     1,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-healthy-1",
+   "family": "healthy",
+   "mask": 0,
+   "cost": 0,
+   "base": 1,
+   "margin": 0.625,
+   "axes": [
+    null,
+    null,
+    0.984375,
+    null,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.703125,
+     0.4833984375,
+     0.692138671875,
+     0,
+     0.626220703125
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "10 → 14 (+40%)",
+     "112 → 139 (+24%)",
+     "47 → 67 (+43%)",
+     "1% → 9% errors"
+    ]
+   },
+   "evals": 45,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.8125,
+      "spread": 2.8125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.9583022384904325,
+       "spread": 2.786427323706448,
+       "factors": 5
+      },
+      {
+       "severity": 0.9293460871558636,
+       "spread": 3.4133868138305843,
+       "factors": 5
+      },
+      {
+       "severity": 0.8667366388253868,
+       "spread": 3.41688172519207,
+       "factors": 5
+      },
+      {
+       "severity": 0.8958033637609333,
+       "spread": 2.9828992174007,
+       "factors": 5
+      },
+      {
+       "severity": 0.979959713993594,
+       "spread": 4.1276614759117365,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.703125,
+      "spread": 2.5048828125,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.765625,
+      "spread": 2.765625,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.859692573081702,
+       "spread": 2.64656697306782,
+       "factors": 5
+      },
+      {
+       "severity": 0.8061951214913279,
+       "spread": 2.757215744815767,
+       "factors": 5
+      },
+      {
+       "severity": 0.8667366388253868,
+       "spread": 3.41688172519207,
+       "factors": 5
+      },
+      {
+       "severity": 0.7894090709742159,
+       "spread": 2.933246965985745,
+       "factors": 5
+      },
+      {
+       "severity": 0.8796660972293466,
+       "spread": 2.9256797023117542,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.703125,
+      "spread": 2.5048828125,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.765625,
+      "spread": 2.765625,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.7524132910184562,
+       "spread": 2.9002735547255725,
+       "factors": 5
+      },
+      {
+       "severity": 0.8061951214913279,
+       "spread": 2.757215744815767,
+       "factors": 5
+      },
+      {
+       "severity": 0.8212982604745775,
+       "spread": 2.546992721268907,
+       "factors": 5
+      },
+      {
+       "severity": 0.7894090709742159,
+       "spread": 2.933246965985745,
+       "factors": 5
+      },
+      {
+       "severity": 0.7748550320975482,
+       "spread": 3.5118580530397594,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 1,
+     "margin": 0.625
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 1,
+     "margin": null
+    }
+   ],
+   "repair": {
+    "mask": 2,
+    "cost": 1,
+    "base": 1,
+    "margin": null,
+    "atCounterexample": 1,
+    "counterexample": null
+   },
+   "totalEvals": 411,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 0,
+    "verdict": "supported",
+    "labels": [
+     1,
+     1,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-healthy-2",
+   "family": "healthy",
+   "mask": 0,
+   "cost": 0,
+   "base": 1,
+   "margin": 0.53125,
+   "axes": [
+    null,
+    null,
+    0.78125,
+    null,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.380859375,
+     0.625,
+     0.615234375,
+     0,
+     0.380859375
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "8 → 10 (+25%)",
+     "141 → 185 (+31%)",
+     "48 → 66 (+38%)",
+     "1% → 6% errors"
+    ]
+   },
+   "evals": 43,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.75,
+      "spread": 2.75,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.8323200473096222,
+       "spread": 2.83107420662418,
+       "factors": 5
+      },
+      {
+       "severity": 0.90803412348032,
+       "spread": 2.6942764485720545,
+       "factors": 5
+      },
+      {
+       "severity": 0.751041182084009,
+       "spread": 2.6352543307002634,
+       "factors": 5
+      },
+      {
+       "severity": 0.6946413789410144,
+       "spread": 2.4235720622818917,
+       "factors": 5
+      },
+      {
+       "severity": 0.7877622209489346,
+       "spread": 2.8232191810384393,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.625,
+      "spread": 2.001953125,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.75,
+      "spread": 2.75,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.8236111304722726,
+       "spread": 2.5810075199697167,
+       "factors": 5
+      },
+      {
+       "severity": 0.793154911370948,
+       "spread": 2.6292732355650514,
+       "factors": 5
+      },
+      {
+       "severity": 0.751041182084009,
+       "spread": 2.6352543307002634,
+       "factors": 5
+      },
+      {
+       "severity": 0.6946413789410144,
+       "spread": 2.4235720622818917,
+       "factors": 5
+      },
+      {
+       "severity": 0.7877622209489346,
+       "spread": 2.8232191810384393,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.625,
+      "spread": 2.001953125,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.7109375,
+      "spread": 2.9140625,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.7524132910184562,
+       "spread": 2.9002735547255725,
+       "factors": 5
+      },
+      {
+       "severity": 0.793154911370948,
+       "spread": 2.6292732355650514,
+       "factors": 5
+      },
+      {
+       "severity": 0.741361923282966,
+       "spread": 2.2837522430345416,
+       "factors": 5
+      },
+      {
+       "severity": 0.6946413789410144,
+       "spread": 2.4235720622818917,
+       "factors": 5
+      },
+      {
+       "severity": 0.7748550320975482,
+       "spread": 3.5118580530397594,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 1,
+     "margin": 0.53125
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 1,
+     "margin": null
+    }
+   ],
+   "repair": {
+    "mask": 2,
+    "cost": 1,
+    "base": 1,
+    "margin": null,
+    "atCounterexample": 1,
+    "counterexample": null
+   },
+   "totalEvals": 409,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 0,
+    "verdict": "supported",
+    "labels": [
+     1,
+     1,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-healthy-3",
+   "family": "healthy",
+   "mask": 0,
+   "cost": 0,
+   "base": 1,
+   "margin": 0.328125,
+   "axes": [
+    null,
+    null,
+    0.65625,
+    null,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.421875,
+     0.27685546875,
+     0.421875,
+     0,
+     0.2109375
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "12 → 15 (+25%)",
+     "146 → 166 (+14%)",
+     "50 → 63 (+26%)",
+     "0% → 3% errors"
+    ]
+   },
+   "evals": 45,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6538709367159754,
+       "spread": 1.706863377476111,
+       "factors": 5
+      },
+      {
+       "severity": 0.7535119233652949,
+       "spread": 1.5781969400122762,
+       "factors": 5
+      },
+      {
+       "severity": 0.6377259963192046,
+       "spread": 1.4838446301873773,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.7135677167680115,
+       "spread": 1.3282963018864393,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.421875,
+      "spread": 1.33154296875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6538709367159754,
+       "spread": 1.706863377476111,
+       "factors": 5
+      },
+      {
+       "severity": 0.6867443209048361,
+       "spread": 2.0649157234001905,
+       "factors": 5
+      },
+      {
+       "severity": 0.5672654025256634,
+       "spread": 2.174103760626167,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.6543862100224942,
+       "spread": 1.79262889851816,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.421875,
+      "spread": 1.33154296875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6538709367159754,
+       "spread": 1.706863377476111,
+       "factors": 5
+      },
+      {
+       "severity": 0.6150487745180726,
+       "spread": 2.41661579022184,
+       "factors": 5
+      },
+      {
+       "severity": 0.5672654025256634,
+       "spread": 2.174103760626167,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5460373782552779,
+       "spread": 2.306636346736923,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 1,
+     "margin": 0.328125
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 1,
+     "margin": null
+    }
+   ],
+   "repair": {
+    "mask": 2,
+    "cost": 1,
+    "base": 1,
+    "margin": null,
+    "atCounterexample": 1,
+    "counterexample": null
+   },
+   "totalEvals": 411,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 0,
+    "verdict": "supported",
+    "labels": [
+     1,
+     1,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-healthy-4",
+   "family": "healthy",
+   "mask": 0,
+   "cost": 0,
+   "base": 1,
+   "margin": 0.46875,
+   "axes": [
+    null,
+    null,
+    0.734375,
+    null,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.46142578125,
+     0.435791015625,
+     0.52978515625,
+     0,
+     0.299072265625
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "11 → 14 (+27%)",
+     "110 → 134 (+22%)",
+     "52 → 69 (+33%)",
+     "4% → 8% errors"
+    ]
+   },
+   "evals": 45,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.71875,
+      "spread": 2.21875,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.7535119233652949,
+       "spread": 1.5781969400122762,
+       "factors": 5
+      },
+      {
+       "severity": 0.66366569371894,
+       "spread": 2.789593920810148,
+       "factors": 5
+      },
+      {
+       "severity": 0.6946413789410144,
+       "spread": 2.4235720622818917,
+       "factors": 5
+      },
+      {
+       "severity": 0.7533648065291345,
+       "spread": 2.3021286129951477,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.52978515625,
+      "spread": 1.72607421875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.703125,
+      "spread": 1.703125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.7535119233652949,
+       "spread": 1.5781969400122762,
+       "factors": 5
+      },
+      {
+       "severity": 0.66366569371894,
+       "spread": 2.789593920810148,
+       "factors": 5
+      },
+      {
+       "severity": 0.6946413789410144,
+       "spread": 2.4235720622818917,
+       "factors": 5
+      },
+      {
+       "severity": 0.7533648065291345,
+       "spread": 2.3021286129951477,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.52978515625,
+      "spread": 1.72607421875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.671875,
+      "spread": 1.796875,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.6883124713785946,
+       "spread": 2.1803543977439404,
+       "factors": 5
+      },
+      {
+       "severity": 0.6518993971403688,
+       "spread": 2.2800414743833244,
+       "factors": 5
+      },
+      {
+       "severity": 0.6743234181776643,
+       "spread": 2.2455882516223937,
+       "factors": 5
+      },
+      {
+       "severity": 0.7533648065291345,
+       "spread": 2.3021286129951477,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 1,
+     "margin": 0.46875
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 1,
+     "margin": null
+    }
+   ],
+   "repair": {
+    "mask": 2,
+    "cost": 1,
+    "base": 1,
+    "margin": null,
+    "atCounterexample": 1,
+    "counterexample": null
+   },
+   "totalEvals": 499,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 0,
+    "verdict": "supported",
+    "labels": [
+     1,
+     1,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-healthy-5",
+   "family": "healthy",
+   "mask": 0,
+   "cost": 0,
+   "base": 1,
+   "margin": 0.140625,
+   "axes": [
+    0.25,
+    0.328125,
+    0.453125,
+    null,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.087890625,
+     0.1318359375,
+     0.017578125,
+     0,
+     0
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "12 → 13 (+8%)",
+     "118 → 126 (+7%)",
+     "54 → 55 (+2%)"
+    ]
+   },
+   "evals": 41,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.1318359375,
+      "spread": 0.2373046875,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.1318359375,
+      "spread": 0.2373046875,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.1318359375,
+      "spread": 0.2373046875,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 1,
+     "margin": 0.140625
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 1,
+     "margin": 0.921875
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": null
+    }
+   ],
+   "repair": {
+    "mask": 2,
+    "cost": 1,
+    "base": 1,
+    "margin": 0.921875,
+    "atCounterexample": 1,
+    "counterexample": null
+   },
+   "totalEvals": 551,
+   "strategies": [
+    "v2"
+   ],
+   "labels": {
+    "locked": 0,
+    "verdict": "supported",
+    "labels": [
+     0.9753086419753086,
+     0.9803921568627451,
+     0.9967320261437909
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-healthy-5",
+   "family": "healthy",
+   "mask": 2,
+   "cost": 1,
+   "base": 1,
+   "margin": 0.921875,
+   "axes": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "counterexample": null,
+   "evals": 13,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": null,
+     "random": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "48": {
+     "reflow": null,
+     "sobol": null,
+     "random": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "96": {
+     "reflow": null,
+     "sobol": null,
+     "random": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 1,
+     "margin": 0.140625
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 1,
+     "margin": 0.921875
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": null
+    }
+   ],
+   "repair": null,
+   "totalEvals": 517,
+   "strategies": [
+    "fast"
+   ],
+   "labels": {
+    "locked": 2,
+    "verdict": "inconclusive",
+    "labels": [
+     1,
+     1,
+     1
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-infeasible-0",
+   "family": "infeasible",
+   "mask": 2,
+   "cost": 1,
+   "base": 0,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share": 0,
+    "changes": []
+   },
+   "evals": 1,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 112,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 2,
+    "verdict": "missed",
+    "labels": [
+     0.0017452006980802793,
+     0.005235602094240838,
+     0.0017452006980802793
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-infeasible-1",
+   "family": "infeasible",
+   "mask": 3,
+   "cost": 2,
+   "base": 0,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share": 0,
+    "changes": []
+   },
+   "evals": 1,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 112,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 3,
+    "verdict": "missed",
+    "labels": [
+     0.007936507936507936,
+     0.004918032786885246,
+     0.00819672131147541
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-infeasible-2",
+   "family": "infeasible",
+   "mask": 3,
+   "cost": 2,
+   "base": 0,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share": 0,
+    "changes": []
+   },
+   "evals": 1,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 112,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 3,
+    "verdict": "missed",
+    "labels": [
+     0.006036217303822937,
+     0.009025270758122744,
+     0.005415162454873646
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-infeasible-3",
+   "family": "infeasible",
+   "mask": 26,
+   "cost": 5,
+   "base": 0,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share": 0,
+    "changes": []
+   },
+   "evals": 1,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 112,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 26,
+    "verdict": "missed",
+    "labels": [
+     0.06611570247933884,
+     0.0440251572327044,
+     0.05660377358490566
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-infeasible-4",
+   "family": "infeasible",
+   "mask": 3,
+   "cost": 2,
+   "base": 0,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share": 0,
+    "changes": []
+   },
+   "evals": 1,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 112,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 3,
+    "verdict": "missed",
+    "labels": [
+     0.006482982171799027,
+     0.006482982171799027,
+     0.006482982171799027
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-infeasible-5",
+   "family": "infeasible",
+   "mask": 2,
+   "cost": 1,
+   "base": 0,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share": 0,
+    "changes": []
+   },
+   "evals": 1,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 112,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 2,
+    "verdict": "missed",
+    "labels": [
+     0.008676789587852495,
+     0.0040650406504065045,
+     0.006097560975609756
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-shift-0",
+   "family": "shift",
+   "mask": 10,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.21875,
+   "axes": [
+    1,
+    null,
+    0.5,
+    null,
+    0.875
+   ],
+   "counterexample": {
+    "x": [
+     0.203125,
+     0.25,
+     0.25,
+     0,
+     0.21875
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "15 → 17 (+13%)",
+     "200 → 225 (+13%)",
+     "129 → 148 (+15%)",
+     "10% → 13% errors"
+    ]
+   },
+   "evals": 46,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.6785417872015387,
+       "spread": 1.8933986858464777,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.25,
+      "spread": 0.921875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5165887733455747,
+       "spread": 1.729148613056168,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.25,
+      "spread": 0.921875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.4921875,
+      "spread": 1.3828125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5098458353895694,
+       "spread": 1.7236034995876253,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.21875
+    },
+    {
+     "mask": 42,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.234375
+    }
+   ],
+   "repair": null,
+   "totalEvals": 277,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 10,
+    "verdict": "supported",
+    "labels": [
+     0.9776536312849162,
+     0.9720670391061452,
+     0.9888268156424581
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-shift-1",
+   "family": "shift",
+   "mask": 18,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.3125,
+   "axes": [
+    null,
+    null,
+    0.75,
+    null,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.21484375,
+     0.3330078125,
+     0.322265625,
+     0,
+     0.30078125
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "14 → 16 (+14%)",
+     "190 → 222 (+17%)",
+     "75 → 90 (+20%)",
+     "7% → 11% errors"
+    ]
+   },
+   "evals": 42,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.7045167060568929,
+       "spread": 1.4689913208130747,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.7135677167680115,
+       "spread": 1.3282963018864393,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.3330078125,
+      "spread": 1.1708984375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.5165887733455747,
+       "spread": 1.729148613056168,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.4860142164397985,
+       "spread": 1.5318039231933653,
+       "factors": 5
+      },
+      {
+       "severity": 0.6543862100224942,
+       "spread": 1.79262889851816,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.3330078125,
+      "spread": 1.1708984375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.5165887733455747,
+       "spread": 1.729148613056168,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.4860142164397985,
+       "spread": 1.5318039231933653,
+       "factors": 5
+      },
+      {
+       "severity": 0.5362498911563307,
+       "spread": 2.0128518112469465,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 0.625,
+     "margin": 0.015625
+    },
+    {
+     "mask": 3,
+     "cost": 2,
+     "base": 0.9166666666666666,
+     "margin": 0.03125
+    },
+    {
+     "mask": 18,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.3125
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.578125
+    },
+    {
+     "mask": 27,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.609375
+    }
+   ],
+   "repair": {
+    "mask": 26,
+    "cost": 5,
+    "base": 1,
+    "margin": 0.578125,
+    "atCounterexample": 1,
+    "counterexample": {
+     "x": [
+      0.50048828125,
+      0.610595703125,
+      0,
+      0.62060546875,
+      0
+     ],
+     "share": 0.08333333333333333
+    }
+   },
+   "totalEvals": 406,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 18,
+    "verdict": "inconclusive",
+    "labels": [
+     0.9714285714285714,
+     0.9828571428571429,
+     0.9828571428571429
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-shift-2",
+   "family": "shift",
+   "mask": 10,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.359375,
+   "axes": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.3662109375,
+     0.390625,
+     0.390625,
+     0,
+     0.37841796875
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "14 → 17 (+21%)",
+     "220 → 263 (+20%)",
+     "105 → 130 (+24%)",
+     "10% → 15% errors"
+    ]
+   },
+   "evals": 40,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6538709367159754,
+       "spread": 1.706863377476111,
+       "factors": 5
+      },
+      {
+       "severity": 0.7045167060568929,
+       "spread": 1.4689913208130747,
+       "factors": 5
+      },
+      {
+       "severity": 0.66366569371894,
+       "spread": 2.789593920810148,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.7533648065291345,
+       "spread": 2.3021286129951477,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.390625,
+      "spread": 1.52587890625,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6538709367159754,
+       "spread": 1.706863377476111,
+       "factors": 5
+      },
+      {
+       "severity": 0.7045167060568929,
+       "spread": 1.4689913208130747,
+       "factors": 5
+      },
+      {
+       "severity": 0.5672654025256634,
+       "spread": 2.174103760626167,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.6543862100224942,
+       "spread": 1.79262889851816,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.390625,
+      "spread": 1.52587890625,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6538709367159754,
+       "spread": 1.706863377476111,
+       "factors": 5
+      },
+      {
+       "severity": 0.6150487745180726,
+       "spread": 2.41661579022184,
+       "factors": 5
+      },
+      {
+       "severity": 0.5672654025256634,
+       "spread": 2.174103760626167,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5460373782552779,
+       "spread": 2.306636346736923,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.359375
+    },
+    {
+     "mask": 42,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.390625
+    },
+    {
+     "mask": 43,
+     "cost": 7,
+     "base": 1,
+     "margin": 0.40625
+    }
+   ],
+   "repair": null,
+   "totalEvals": 271,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 10,
+    "verdict": "supported",
+    "labels": [
+     0.9980916030534351,
+     0.9945945945945946,
+     0.9945945945945946
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-shift-3",
+   "family": "shift",
+   "mask": 10,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.171875,
+   "axes": [
+    0.390625,
+    0.40625,
+    0.9375,
+    0.453125,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.171875,
+     0.0966796875,
+     0,
+     0.150390625,
+     0
+    ],
+    "share": 0,
+    "changes": [
+     "18 → 20 (+11%)",
+     "202 → 212 (+5%)",
+     "62 → 68 (+10%)"
+    ]
+   },
+   "evals": 50,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.171875,
+      "spread": 0.4189453125,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.171875,
+      "spread": 0.4189453125,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.171875
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.265625
+    },
+    {
+     "mask": 27,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.28125
+    },
+    {
+     "mask": 58,
+     "cost": 8,
+     "base": 1,
+     "margin": 0.3125
+    }
+   ],
+   "repair": {
+    "mask": 26,
+    "cost": 5,
+    "base": 1,
+    "margin": 0.265625,
+    "atCounterexample": 1,
+    "counterexample": {
+     "x": [
+      0.28125,
+      0.2109375,
+      0.2109375,
+      0,
+      0
+     ],
+     "share": 0.08333333333333333
+    }
+   },
+   "totalEvals": 308,
+   "strategies": [
+    "fast"
+   ],
+   "labels": {
+    "locked": 10,
+    "verdict": "missed",
+    "labels": [
+     0.9653465346534653,
+     0.8811881188118812,
+     0.9642857142857143
+    ],
+    "labelValid": 3,
+    "labelPass": 2
+   }
+  },
+  {
+   "id": "blind2-shift-3",
+   "family": "shift",
+   "mask": 11,
+   "cost": 4,
+   "base": 1,
+   "margin": 0.171875,
+   "axes": [
+    0.390625,
+    0.40625,
+    0.96875,
+    0.484375,
+    null
+   ],
+   "counterexample": {
+    "x": [
+     0.171875,
+     0.0966796875,
+     0.1611328125,
+     0.150390625,
+     0
+    ],
+    "share": 0,
+    "changes": [
+     "18 → 20 (+11%)",
+     "202 → 212 (+5%)",
+     "94 → 103 (+10%)",
+     "62 → 68 (+10%)"
+    ]
+   },
+   "evals": 55,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.171875,
+      "spread": 0.580078125,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.171875,
+      "spread": 0.580078125,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.171875
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.265625
+    },
+    {
+     "mask": 27,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.28125
+    },
+    {
+     "mask": 58,
+     "cost": 8,
+     "base": 1,
+     "margin": 0.3125
+    }
+   ],
+   "repair": {
+    "mask": 26,
+    "cost": 5,
+    "base": 1,
+    "margin": 0.265625,
+    "atCounterexample": 1,
+    "counterexample": {
+     "x": [
+      0.28125,
+      0.2109375,
+      0.2109375,
+      0,
+      0
+     ],
+     "share": 0.08333333333333333
+    }
+   },
+   "totalEvals": 313,
+   "strategies": [
+    "v2"
+   ],
+   "labels": {
+    "locked": 11,
+    "verdict": "missed",
+    "labels": [
+     0.9653465346534653,
+     0.9108910891089109,
+     0.9642857142857143
+    ],
+    "labelValid": 3,
+    "labelPass": 2
+   }
+  },
+  {
+   "id": "blind2-shift-4",
+   "family": "shift",
+   "mask": 10,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.21875,
+   "axes": [
+    null,
+    null,
+    0.453125,
+    null,
+    0.71875
+   ],
+   "counterexample": {
+    "x": [
+     0.2021484375,
+     0.24609375,
+     0.28125,
+     0,
+     0.2109375
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "15 → 17 (+13%)",
+     "186 → 209 (+12%)",
+     "122 → 143 (+17%)",
+     "15% → 18% errors"
+    ]
+   },
+   "evals": 48,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.7045167060568929,
+       "spread": 1.4689913208130747,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.28125,
+      "spread": 0.9404296875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5165887733455747,
+       "spread": 1.729148613056168,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.28125,
+      "spread": 0.9404296875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.4921875,
+      "spread": 1.3828125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5098458353895694,
+       "spread": 1.7236034995876253,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.21875
+    },
+    {
+     "mask": 42,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.25
+    }
+   ],
+   "repair": null,
+   "totalEvals": 215,
+   "strategies": [
+    "fast"
+   ],
+   "labels": {
+    "locked": 10,
+    "verdict": "missed",
+    "labels": [
+     0.926829268292683,
+     0.9146341463414634,
+     0.9451219512195121
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-shift-4",
+   "family": "shift",
+   "mask": 11,
+   "cost": 4,
+   "base": 1,
+   "margin": 0.21875,
+   "axes": [
+    null,
+    null,
+    0.453125,
+    null,
+    0.71875
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0.28759765625,
+     0.296875,
+     0,
+     0.296875
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "186 → 213 (+15%)",
+     "122 → 144 (+18%)",
+     "15% → 19% errors"
+    ]
+   },
+   "evals": 48,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.7045167060568929,
+       "spread": 1.4689913208130747,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.296875,
+      "spread": 0.88134765625,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5165887733455747,
+       "spread": 1.729148613056168,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5113447208423167,
+       "spread": 1.9021479929797351,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.296875,
+      "spread": 0.88134765625,
+      "factors": 3
+     },
+     "sobol": {
+      "severity": 0.4921875,
+      "spread": 1.3828125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.5098458353895694,
+       "spread": 1.7236034995876253,
+       "factors": 5
+      },
+      {
+       "severity": 0.4294780297204852,
+       "spread": 1.6700548930093646,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.21875
+    },
+    {
+     "mask": 42,
+     "cost": 6,
+     "base": 1,
+     "margin": 0.25
+    }
+   ],
+   "repair": null,
+   "totalEvals": 215,
+   "strategies": [
+    "v2"
+   ],
+   "labels": {
+    "locked": 11,
+    "verdict": "missed",
+    "labels": [
+     0.9329268292682927,
+     0.9146341463414634,
+     0.9451219512195121
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-shift-5",
+   "family": "shift",
+   "mask": 2,
+   "cost": 1,
+   "base": 1,
+   "margin": 0.0625,
+   "axes": [
+    0.078125,
+    0.109375,
+    0.265625,
+    0.078125,
+    0.875
+   ],
+   "counterexample": {
+    "x": [
+     0.068359375,
+     0,
+     0,
+     0.0390625,
+     0
+    ],
+    "share": 0,
+    "changes": [
+     "15 → 16 (+7%)",
+     "79 → 81 (+3%)"
+    ]
+   },
+   "evals": 48,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.068359375,
+      "spread": 0.107421875,
+      "factors": 2
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.068359375,
+      "spread": 0.107421875,
+      "factors": 2
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.068359375,
+      "spread": 0.107421875,
+      "factors": 2
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 1,
+     "margin": 0.0625
+    },
+    {
+     "mask": 18,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.09375
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.46875
+    },
+    {
+     "mask": 58,
+     "cost": 8,
+     "base": 1,
+     "margin": 0.53125
+    },
+    {
+     "mask": 59,
+     "cost": 9,
+     "base": 1,
+     "margin": 0.546875
+    }
+   ],
+   "repair": {
+    "mask": 18,
+    "cost": 3,
+    "base": 1,
+    "margin": 0.09375,
+    "atCounterexample": 1,
+    "counterexample": {
+     "x": [
+      0.078125,
+      0.09375,
+      0.09375,
+      0,
+      0.125
+     ],
+     "share": 0.041666666666666664
+    }
+   },
+   "totalEvals": 420,
+   "strategies": [
+    "v2"
+   ],
+   "labels": {
+    "locked": 2,
+    "verdict": "supported",
+    "labels": [
+     0.9809523809523809,
+     0.9904761904761905,
+     0.9842105263157894
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-shift-5",
+   "family": "shift",
+   "mask": 18,
+   "cost": 3,
+   "base": 1,
+   "margin": 0.09375,
+   "axes": [
+    0.34375,
+    0.34375,
+    0.265625,
+    null,
+    0.875
+   ],
+   "counterexample": {
+    "x": [
+     0.078125,
+     0.09375,
+     0.09375,
+     0,
+     0.125
+    ],
+    "share": 0.041666666666666664,
+    "changes": [
+     "15 → 16 (+7%)",
+     "214 → 224 (+5%)",
+     "80 → 85 (+6%)",
+     "12% → 14% errors"
+    ]
+   },
+   "evals": 50,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6460778850596398,
+       "spread": 1.7297153894323856,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.125,
+      "spread": 0.390625,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.125,
+      "spread": 0.390625,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 1,
+     "margin": 0.0625
+    },
+    {
+     "mask": 18,
+     "cost": 3,
+     "base": 1,
+     "margin": 0.09375
+    },
+    {
+     "mask": 26,
+     "cost": 5,
+     "base": 1,
+     "margin": 0.46875
+    },
+    {
+     "mask": 58,
+     "cost": 8,
+     "base": 1,
+     "margin": 0.53125
+    },
+    {
+     "mask": 59,
+     "cost": 9,
+     "base": 1,
+     "margin": 0.546875
+    }
+   ],
+   "repair": {
+    "mask": 26,
+    "cost": 5,
+    "base": 1,
+    "margin": 0.46875,
+    "atCounterexample": 1,
+    "counterexample": {
+     "x": [
+      0.46875,
+      0.46875,
+      0.46875,
+      0,
+      0.46875
+     ],
+     "share": 0.08333333333333333
+    }
+   },
+   "totalEvals": 415,
+   "strategies": [
+    "fast"
+   ],
+   "labels": {
+    "locked": 18,
+    "verdict": "supported",
+    "labels": [
+     0.9809523809523809,
+     0.9952380952380953,
+     0.9857142857142858
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-transient-0",
+   "family": "transient",
+   "mask": 3,
+   "cost": 2,
+   "base": 0,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share": 0,
+    "changes": []
+   },
+   "evals": 1,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 112,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 3,
+    "verdict": "missed",
+    "labels": [
+     0.7140151515151515,
+     0.7102272727272727,
+     0.7102272727272727
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-transient-1",
+   "family": "transient",
+   "mask": 2,
+   "cost": 1,
+   "base": 0.9583333333333334,
+   "margin": 0.125,
+   "axes": [
+    0.6875,
+    0.640625,
+    0.3125,
+    null,
+    0.375
+   ],
+   "counterexample": {
+    "x": [
+     0.0703125,
+     0.1875,
+     0.1875,
+     0,
+     0.046875
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "16 → 17 (+6%)",
+     "187 → 205 (+10%)",
+     "68 → 76 (+12%)",
+     "22% → 23% errors"
+    ]
+   },
+   "evals": 54,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.1875,
+      "spread": 0.4921875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.1875,
+      "spread": 0.4921875,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 0.9583333333333334,
+     "margin": 0.125
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 0.9583333333333334,
+     "margin": 0.46875
+    }
+   ],
+   "repair": {
+    "mask": 10,
+    "cost": 3,
+    "base": 0.9583333333333334,
+    "margin": 0.46875,
+    "atCounterexample": 0.9166666666666666,
+    "counterexample": {
+     "x": [
+      0.4443359375,
+      0.546875,
+      0.52978515625,
+      0,
+      0.546875
+     ],
+     "share": 0.08333333333333333
+    }
+   },
+   "totalEvals": 309,
+   "strategies": [
+    "fast"
+   ],
+   "labels": {
+    "locked": 2,
+    "verdict": "supported",
+    "labels": [
+     0.9837837837837838,
+     0.9693251533742331,
+     0.9754601226993865
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-transient-1",
+   "family": "transient",
+   "mask": 10,
+   "cost": 3,
+   "base": 0.9583333333333334,
+   "margin": 0.46875,
+   "axes": [
+    null,
+    null,
+    null,
+    null,
+    0.546875
+   ],
+   "counterexample": {
+    "x": [
+     0.4443359375,
+     0.546875,
+     0.52978515625,
+     0,
+     0.546875
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "16 → 20 (+25%)",
+     "187 → 238 (+27%)",
+     "68 → 90 (+32%)",
+     "22% → 29% errors"
+    ]
+   },
+   "evals": 45,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.75,
+      "spread": 2.25,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.7760177149903029,
+       "spread": 2.8296816791407764,
+       "factors": 5
+      },
+      {
+       "severity": 0.7631133859977126,
+       "spread": 3.107748623471707,
+       "factors": 5
+      },
+      {
+       "severity": 0.734438405605033,
+       "spread": 2.6064951503649354,
+       "factors": 5
+      },
+      {
+       "severity": 0.7877622209489346,
+       "spread": 2.8232191810384393,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.546875,
+      "spread": 2.06787109375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.71875,
+      "spread": 1.65625,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6539598421659321,
+       "spread": 2.288469604915008,
+       "factors": 5
+      },
+      {
+       "severity": 0.7534925488289446,
+       "spread": 2.1837464689742774,
+       "factors": 5
+      },
+      {
+       "severity": 0.7565615309868008,
+       "spread": 2.8826907123439014,
+       "factors": 5
+      },
+      {
+       "severity": 0.734438405605033,
+       "spread": 2.6064951503649354,
+       "factors": 5
+      },
+      {
+       "severity": 0.767047255532816,
+       "spread": 2.4515234550926834,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.546875,
+      "spread": 2.06787109375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.7109375,
+      "spread": 2.9140625,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.6432754008565098,
+       "spread": 1.981034931493923,
+       "factors": 5
+      },
+      {
+       "severity": 0.7083686932455748,
+       "spread": 2.407163569936529,
+       "factors": 5
+      },
+      {
+       "severity": 0.6775723989121616,
+       "spread": 2.242216789862141,
+       "factors": 5
+      },
+      {
+       "severity": 0.6600505621172488,
+       "spread": 1.8252801774069667,
+       "factors": 5
+      },
+      {
+       "severity": 0.767047255532816,
+       "spread": 2.4515234550926834,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 2,
+     "cost": 1,
+     "base": 0.9583333333333334,
+     "margin": 0.125
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 0.9583333333333334,
+     "margin": 0.46875
+    }
+   ],
+   "repair": null,
+   "totalEvals": 276,
+   "strategies": [
+    "v2"
+   ],
+   "labels": {
+    "locked": 10,
+    "verdict": "supported",
+    "labels": [
+     0.9837837837837838,
+     0.9754601226993865,
+     0.9754601226993865
+    ],
+    "labelValid": 3,
+    "labelPass": 3
+   }
+  },
+  {
+   "id": "blind2-transient-2",
+   "family": "transient",
+   "mask": 3,
+   "cost": 2,
+   "base": 0,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share": 0,
+    "changes": []
+   },
+   "evals": 1,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 112,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 3,
+    "verdict": "missed",
+    "labels": [
+     0.6497175141242938,
+     0.6497175141242938,
+     0.653954802259887
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-transient-3",
+   "family": "transient",
+   "mask": 2,
+   "cost": 1,
+   "base": 0.4166666666666667,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0.068359375,
+     0.095703125,
+     0.068359375,
+     0,
+     0.0546875
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "17 → 18 (+6%)",
+     "181 → 190 (+5%)",
+     "62 → 65 (+5%)",
+     "28% → 29% errors"
+    ]
+   },
+   "evals": 23,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.095703125,
+      "spread": 0.287109375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.095703125,
+      "spread": 0.287109375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.095703125,
+      "spread": 0.287109375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 134,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 2,
+    "verdict": "inconclusive",
+    "labels": [
+     0.927461139896373,
+     0.927461139896373,
+     0.9264705882352942
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-transient-4",
+   "family": "transient",
+   "mask": 2,
+   "cost": 1,
+   "base": 0,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share": 0,
+    "changes": []
+   },
+   "evals": 1,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0,
+      "spread": 0,
+      "factors": 0
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 112,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": {
+    "locked": 2,
+    "verdict": "missed",
+    "labels": [
+     0.7606973058637084,
+     0.7606973058637084,
+     0.7606973058637084
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-transient-5",
+   "family": "transient",
+   "mask": 10,
+   "cost": 3,
+   "base": 0.25,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0.125
+    ],
+    "share": 0.041666666666666664,
+    "changes": [
+     "29% → 31% errors"
+    ]
+   },
+   "evals": 17,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.125,
+      "spread": 0.125,
+      "factors": 1
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.125,
+      "spread": 0.125,
+      "factors": 1
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.125,
+      "spread": 0.125,
+      "factors": 1
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 128,
+   "strategies": [
+    "fast"
+   ],
+   "labels": {
+    "locked": 10,
+    "verdict": "missed",
+    "labels": [
+     0.9345955249569707,
+     0.9363166953528399,
+     0.9421052631578948
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  },
+  {
+   "id": "blind2-transient-5",
+   "family": "transient",
+   "mask": 11,
+   "cost": 4,
+   "base": 0.25,
+   "margin": 0,
+   "axes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "counterexample": {
+    "x": [
+     0,
+     0,
+     0,
+     0,
+     0.125
+    ],
+    "share": 0.041666666666666664,
+    "changes": [
+     "29% → 31% errors"
+    ]
+   },
+   "evals": 17,
+   "compare": {
+    "24": {
+     "reflow": {
+      "severity": 0.125,
+      "spread": 0.125,
+      "factors": 1
+     },
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.125,
+      "spread": 0.125,
+      "factors": 1
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.125,
+      "spread": 0.125,
+      "factors": 1
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    }
+   ],
+   "repair": null,
+   "totalEvals": 128,
+   "strategies": [
+    "v2"
+   ],
+   "labels": {
+    "locked": 11,
+    "verdict": "missed",
+    "labels": [
+     0.9345955249569707,
+     0.9363166953528399,
+     0.9421052631578948
+    ],
+    "labelValid": 3,
+    "labelPass": 0
+   }
+  }
+ ],
+ "heroes": [
+  {
+   "id": "seed271",
+   "family": "preset",
+   "mask": 10,
+   "cost": 3,
+   "base": 0.9583333333333334,
+   "margin": 0.0625,
+   "axes": [
+    0.4375,
+    0.46875,
+    0.171875,
+    null,
+    0.296875
+   ],
+   "counterexample": {
+    "x": [
+     0.0703125,
+     0.0791015625,
+     0.1318359375,
+     0,
+     0.1318359375
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "16/s → 17/s (+6%)",
+     "220% → 229% (+4%)",
+     "122 ms → 132 ms (+8%)",
+     "18% → 20%"
+    ]
+   },
+   "evals": 53,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.1318359375,
+      "spread": 0.4130859375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.1318359375,
+      "spread": 0.4130859375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 0.9583333333333334,
+     "margin": 0.0625
+    },
+    {
+     "mask": 42,
+     "cost": 6,
+     "base": 0.9583333333333334,
+     "margin": 0.125
+    }
+   ],
+   "repair": null,
+   "totalEvals": 220,
+   "strategies": [
+    "lab"
+   ],
+   "labels": null
+  },
+  {
+   "id": "seed271",
+   "family": "preset",
+   "mask": 11,
+   "cost": 4,
+   "base": 0.9583333333333334,
+   "margin": 0.0625,
+   "axes": [
+    0.4375,
+    0.515625,
+    0.171875,
+    null,
+    0.296875
+   ],
+   "counterexample": {
+    "x": [
+     0.0703125,
+     0.0791015625,
+     0.1318359375,
+     0,
+     0.1318359375
+    ],
+    "share": 0.08333333333333333,
+    "changes": [
+     "16/s → 17/s (+6%)",
+     "220% → 229% (+4%)",
+     "122 ms → 132 ms (+8%)",
+     "18% → 20%"
+    ]
+   },
+   "evals": 53,
+   "compare": {
+    "24": {
+     "reflow": null,
+     "sobol": {
+      "severity": 0.5,
+      "spread": 2.5,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.4213514958973974,
+       "spread": 0.7337560406886041,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.6495795373339206,
+       "spread": 2.0612651566043496,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "48": {
+     "reflow": {
+      "severity": 0.1318359375,
+      "spread": 0.4130859375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.3989067857619375,
+       "spread": 1.5226547007914633,
+       "factors": 5
+      },
+      {
+       "severity": 0.5108794651459903,
+       "spread": 1.3359304517507553,
+       "factors": 5
+      }
+     ]
+    },
+    "96": {
+     "reflow": {
+      "severity": 0.1318359375,
+      "spread": 0.4130859375,
+      "factors": 4
+     },
+     "sobol": {
+      "severity": 0.421875,
+      "spread": 1.328125,
+      "factors": 5
+     },
+     "random": [
+      {
+       "severity": 0.40471583092585206,
+       "spread": 1.7790199860464782,
+       "factors": 5
+      },
+      {
+       "severity": 0.48890657629817724,
+       "spread": 1.4591305817011744,
+       "factors": 5
+      },
+      {
+       "severity": 0.311622365610674,
+       "spread": 1.1537669240497053,
+       "factors": 5
+      },
+      {
+       "severity": 0.31503160228021443,
+       "spread": 0.7062030998058617,
+       "factors": 5
+      },
+      {
+       "severity": 0.4783054846338928,
+       "spread": 1.540070079267025,
+       "factors": 5
+      }
+     ]
+    }
+   },
+   "monotone": {
+    "checked": 24,
+    "violations": 0
+   },
+   "frontier": [
+    {
+     "mask": 0,
+     "cost": 0,
+     "base": 0,
+     "margin": 0
+    },
+    {
+     "mask": 10,
+     "cost": 3,
+     "base": 0.9583333333333334,
+     "margin": 0.0625
+    },
+    {
+     "mask": 42,
+     "cost": 6,
+     "base": 0.9583333333333334,
+     "margin": 0.125
+    }
+   ],
+   "repair": null,
+   "totalEvals": 220,
+   "strategies": [
+    "v2",
+    "fast"
+   ],
+   "labels": null
+  }
+ ]
+}

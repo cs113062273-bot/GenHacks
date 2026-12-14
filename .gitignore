@@ -10,3 +10,5 @@ __pycache__/
 artifacts/
 data/
 docs/*.local.md
+backend/.tools/
+.pytest_cache/

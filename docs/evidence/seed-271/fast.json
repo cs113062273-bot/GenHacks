@@ -1,0 +1,127 @@
+{
+ "version": "reflow.v1",
+ "id": "run-20261214-110223-tono",
+ "request": {
+  "version": "reflow.v1",
+  "input": {
+   "seed": 271,
+   "rate": 16,
+   "surge": 220,
+   "deadline": 450,
+   "payment": 122,
+   "stock": 45,
+   "failure": 18,
+   "arrivals": null
+  },
+  "settings": {
+   "target": 95,
+   "budget": 5
+  },
+  "mask": 10,
+  "policy": "fast",
+  "trials": 5
+ },
+ "status": "completed",
+ "message": "Completed 2 trials in 114 s · supported · Drop stale work + Extend attempt timeout + Expand payment pool",
+ "trials": [
+  {
+   "index": 1,
+   "mask": 11,
+   "phase": "confirm",
+   "baseline": {
+    "offered": 601,
+    "onTime": 137,
+    "attempts": 2301,
+    "p95Ms": 229.359,
+    "orphanMs": 72522.88,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 0
+     },
+     {
+      "offered": 207,
+      "onTime": 0
+     }
+    ]
+   },
+   "candidate": {
+    "offered": 601,
+    "onTime": 588,
+    "attempts": 1474,
+    "p95Ms": 337.711,
+    "orphanMs": 136.176,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 203
+     },
+     {
+      "offered": 207,
+      "onTime": 201
+     }
+    ]
+   },
+   "rescued": 451,
+   "regressed": 0,
+   "gainCI": [
+    0.6766629720853858,
+    0.8310886951225014
+   ],
+   "predictedGain": 0.7321137645906391,
+   "reason": "Confirmation 1 of 2 for Drop stale work + Extend attempt timeout + Expand payment pool (cost 4). This plan ranked first across the planning seeds before any measurement. Estimated single-round pass rate 72% across 24 planning seeds; no valid exploration round before the lock. The plan is fixed and confirmations never update the model; the verdict comes from the confirmations."
+  },
+  {
+   "index": 2,
+   "mask": 11,
+   "phase": "confirm",
+   "baseline": {
+    "offered": 601,
+    "onTime": 125,
+    "attempts": 2305,
+    "p95Ms": 251.095,
+    "orphanMs": 74416.035,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 0
+     },
+     {
+      "offered": 207,
+      "onTime": 0
+     }
+    ]
+   },
+   "candidate": {
+    "offered": 601,
+    "onTime": 594,
+    "attempts": 1426,
+    "p95Ms": 345.624,
+    "orphanMs": 68.598,
+    "waves": [
+     {
+      "offered": 206,
+      "onTime": 203
+     },
+     {
+      "offered": 207,
+      "onTime": 204
+     }
+    ]
+   },
+   "rescued": 469,
+   "regressed": 0,
+   "gainCI": [
+    0.693807775355165,
+    0.8678621031746032
+   ],
+   "predictedGain": 0.7596641016445712,
+   "reason": "Confirmation 2 of 2 for Drop stale work + Extend attempt timeout + Expand payment pool (cost 4). This plan ranked first across the planning seeds before any measurement. Estimated single-round pass rate 72% across 24 planning seeds; no valid exploration round before the lock. The plan is fixed and confirmations never update the model; the verdict comes from the confirmations."
+  }
+ ],
+ "decision": {
+  "mask": 11,
+  "verdict": "supported",
+  "detail": "Against the 95% target the 2 independent confirmation pairs reached a worst cohort of 97.8% (one-sided 95% bound 96.4%) with gain above +71.6 pp, on this controlled testbed only."
+ }
+}

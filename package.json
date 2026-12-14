@@ -6,7 +6,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 48173 --strictPort",
-    "test": "node --experimental-strip-types --test tests/engine.test.mjs",
+    "test": "node --experimental-strip-types --test tests/engine.test.mjs tests/boundary.test.mjs",
     "browser": "node tests/browser.mjs",
     "contract": "node --experimental-strip-types contracts/generate.mjs",
     "test:contract": "node tests/contract-ui.mjs",

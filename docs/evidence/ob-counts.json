@@ -1,0 +1,538 @@
+{
+ "plans": {
+  "payment-email": "b36bbb2d902ad382b31843a6b7f027efdf6fb6ffaeb52f697fa0d3f4cdd9696b",
+  "catalog-currency": "e9947f1931d1bbdbd03808df26916d3188e794aa8957072d415893d31f3cf87e",
+  "shipping-payment": "c558279eb6b0768876acde1d9b75b8debdeb8379dcd1b17fd0f4d18e47f18b1d"
+ },
+ "runs": {
+  "payment-email/incident-none-0": {
+   "ok": [
+    253,
+    248,
+    190
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/incident-plan-0": {
+   "ok": [
+    324,
+    303,
+    209
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/incident-repair-0": {
+   "ok": [
+    286,
+    282,
+    202
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/cx-plan-0": {
+   "ok": [
+    313,
+    275,
+    191
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/cx-repair-0": {
+   "ok": [
+    300,
+    304,
+    211
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/incident-none-1": {
+   "ok": [
+    280,
+    274,
+    209
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/incident-plan-1": {
+   "ok": [
+    323,
+    268,
+    219
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/incident-repair-1": {
+   "ok": [
+    283,
+    302,
+    218
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/cx-plan-1": {
+   "ok": [
+    284,
+    311,
+    154
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/cx-repair-1": {
+   "ok": [
+    302,
+    294,
+    208
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-0-plan": {
+   "ok": [
+    332,
+    339,
+    225
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-0-repair": {
+   "ok": [
+    371,
+    386,
+    235
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-1-plan": {
+   "ok": [
+    321,
+    282,
+    190
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-1-repair": {
+   "ok": [
+    304,
+    314,
+    206
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-2-plan": {
+   "ok": [
+    292,
+    323,
+    193
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-2-repair": {
+   "ok": [
+    336,
+    327,
+    247
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-3-plan": {
+   "ok": [
+    357,
+    352,
+    247
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-3-repair": {
+   "ok": [
+    403,
+    351,
+    275
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-4-plan": {
+   "ok": [
+    352,
+    353,
+    227
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-4-repair": {
+   "ok": [
+    310,
+    318,
+    247
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-5-plan": {
+   "ok": [
+    266,
+    280,
+    190
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-5-repair": {
+   "ok": [
+    296,
+    313,
+    212
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-6-plan": {
+   "ok": [
+    308,
+    277,
+    170
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-6-repair": {
+   "ok": [
+    305,
+    300,
+    225
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-7-plan": {
+   "ok": [
+    344,
+    324,
+    235
+   ],
+   "setupFailed": 0
+  },
+  "payment-email/held-7-repair": {
+   "ok": [
+    353,
+    362,
+    235
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/incident-none-0": {
+   "ok": [
+    310,
+    259,
+    150
+   ],
+   "setupFailed": 46,
+   "withoutSetup": 0.8928571428571429
+  },
+  "catalog-currency/incident-plan-0": {
+   "ok": [
+    277,
+    321,
+    221
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/incident-repair-0": {
+   "ok": [
+    294,
+    326,
+    195
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/cx-plan-0": {
+   "ok": [
+    295,
+    306,
+    218
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/cx-repair-0": {
+   "ok": [
+    292,
+    299,
+    201
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/incident-none-1": {
+   "ok": [
+    273,
+    266,
+    179
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/incident-plan-1": {
+   "ok": [
+    311,
+    323,
+    198
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/incident-repair-1": {
+   "ok": [
+    308,
+    281,
+    198
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/cx-plan-1": {
+   "ok": [
+    330,
+    285,
+    193
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/cx-repair-1": {
+   "ok": [
+    282,
+    333,
+    209
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-0-plan": {
+   "ok": [
+    355,
+    373,
+    237
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-0-repair": {
+   "ok": [
+    354,
+    386,
+    238
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-1-plan": {
+   "ok": [
+    307,
+    324,
+    217
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-1-repair": {
+   "ok": [
+    332,
+    321,
+    218
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-2-plan": {
+   "ok": [
+    296,
+    325,
+    216
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-2-repair": {
+   "ok": [
+    312,
+    336,
+    233
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-3-plan": {
+   "ok": [
+    342,
+    381,
+    226
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-3-repair": {
+   "ok": [
+    368,
+    388,
+    227
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-4-plan": {
+   "ok": [
+    341,
+    342,
+    211
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-4-repair": {
+   "ok": [
+    348,
+    349,
+    226
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-5-plan": {
+   "ok": [
+    310,
+    311,
+    228
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-5-repair": {
+   "ok": [
+    297,
+    295,
+    221
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-6-plan": {
+   "ok": [
+    296,
+    298,
+    220
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-6-repair": {
+   "ok": [
+    317,
+    324,
+    215
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-7-plan": {
+   "ok": [
+    356,
+    328,
+    245
+   ],
+   "setupFailed": 0
+  },
+  "catalog-currency/held-7-repair": {
+   "ok": [
+    375,
+    321,
+    266
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/incident-none-0": {
+   "ok": [
+    292,
+    260,
+    204
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/incident-plan-0": {
+   "ok": [
+    286,
+    301,
+    176
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/cx-plan-0": {
+   "ok": [
+    289,
+    271,
+    192
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/incident-none-1": {
+   "ok": [
+    266,
+    299,
+    212
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/incident-plan-1": {
+   "ok": [
+    298,
+    291,
+    191
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/cx-plan-1": {
+   "ok": [
+    272,
+    265,
+    209
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/held-0-plan": {
+   "ok": [
+    368,
+    356,
+    218
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/held-1-plan": {
+   "ok": [
+    308,
+    318,
+    194
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/held-2-plan": {
+   "ok": [
+    307,
+    308,
+    231
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/held-3-plan": {
+   "ok": [
+    368,
+    372,
+    255
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/held-4-plan": {
+   "ok": [
+    342,
+    323,
+    220
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/held-5-plan": {
+   "ok": [
+    275,
+    296,
+    193
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/held-6-plan": {
+   "ok": [
+    275,
+    286,
+    198
+   ],
+   "setupFailed": 0
+  },
+  "shipping-payment/held-7-plan": {
+   "ok": [
+    319,
+    351,
+    243
+   ],
+   "setupFailed": 0
+  }
+ }
+}

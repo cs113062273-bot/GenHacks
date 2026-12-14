@@ -114,7 +114,8 @@
           "type": "string",
           "enum": [
             "paired",
-            "search"
+            "search",
+            "fast"
           ]
         },
         "trials": {
@@ -409,5 +410,237 @@
     "trials",
     "decision"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "request": {
+        "properties": {
+          "policy": {
+            "const": "fast"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "anyOf": [
+      {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "properties": {
+              "trials": {
+                "type": "number",
+                "const": 5
+              }
+            },
+            "required": [
+              "trials"
+            ],
+            "additionalProperties": {}
+          },
+          "trials": {
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "phase": {
+                  "type": "string",
+                  "const": "confirm"
+                }
+              },
+              "required": [
+                "phase"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "cancelled",
+              "failed"
+            ]
+          },
+          "decision": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "request",
+          "trials",
+          "status",
+          "decision"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "properties": {
+              "trials": {
+                "type": "number",
+                "const": 5
+              }
+            },
+            "required": [
+              "trials"
+            ],
+            "additionalProperties": {}
+          },
+          "trials": {
+            "allOf": [
+              {
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "phase": {
+                      "type": "string",
+                      "const": "confirm"
+                    }
+                  },
+                  "required": [
+                    "phase"
+                  ],
+                  "additionalProperties": {}
+                }
+              },
+              {
+                "minItems": 2,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "phase": {
+                      "type": "string",
+                      "const": "confirm"
+                    }
+                  },
+                  "required": [
+                    "phase"
+                  ],
+                  "additionalProperties": {}
+                }
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "const": "completed"
+          },
+          "decision": {
+            "type": "object",
+            "properties": {
+              "verdict": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "missed",
+                  "inconclusive"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "request",
+          "trials",
+          "status",
+          "decision"
+        ]
+      },
+      {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object",
+            "properties": {
+              "trials": {
+                "type": "number",
+                "const": 5
+              }
+            },
+            "required": [
+              "trials"
+            ],
+            "additionalProperties": {}
+          },
+          "trials": {
+            "allOf": [
+              {
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "phase": {
+                      "type": "string",
+                      "const": "confirm"
+                    }
+                  },
+                  "required": [
+                    "phase"
+                  ],
+                  "additionalProperties": {}
+                }
+              },
+              {
+                "minItems": 1,
+                "maxItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "phase": {
+                      "type": "string",
+                      "const": "confirm"
+                    }
+                  },
+                  "required": [
+                    "phase"
+                  ],
+                  "additionalProperties": {}
+                }
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "const": "completed"
+          },
+          "decision": {
+            "type": "object",
+            "properties": {
+              "verdict": {
+                "type": "string",
+                "const": "inconclusive"
+              }
+            },
+            "required": [
+              "verdict"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "request",
+          "trials",
+          "status",
+          "decision"
+        ]
+      }
+    ]
+  }
 }

@@ -12,7 +12,11 @@ const body = validateConfig(
   request.parse(JSON.parse(readFileSync(0, "utf8").replace(/^\uFEFF/, ""))),
 );
 const { input: c, settings } = body;
-if (body.policy === "paired" ? body.trials !== 1 : body.trials < 3)
+if (
+  (body.policy === "paired" && body.trials !== 1) ||
+  (body.policy === "search" && body.trials < 3) ||
+  (body.policy === "fast" && body.trials !== 5)
+)
   throw Error("invalid trial count");
 const schedule = arrivals(c);
 const results = Array.from(

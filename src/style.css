@@ -667,6 +667,25 @@ aside {
   color: var(--dim);
   font-size: 14px;
 }
+.boundary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+  color: var(--dim);
+  font-size: 14px;
+}
+.boundary b {
+  margin-left: auto;
+  font-weight: 650;
+  text-align: right;
+}
+.boundary:not(:disabled):hover b {
+  text-decoration: underline;
+}
 .goal:hover span:last-child {
   text-decoration: underline;
 }
@@ -766,4 +785,39 @@ aside {
 }
 .evidence span {
   margin: 0 2px;
+}
+.boundary svg {
+  width: 16px;
+  height: 16px;
+}
+.boundary:not(:disabled):hover {
+  background: #f7f9fb;
+}
+@media (max-height: 960px) {
+  .panelBody {
+    padding-top: 19px;
+  }
+  .panelBody .yield {
+    margin-top: 16px;
+  }
+  .panelBody .goal {
+    padding: 11px 0;
+    margin-top: 13px;
+  }
+  .boundary {
+    padding: 12px 0;
+  }
+  .repairs {
+    margin: 17px 0 6px;
+  }
+  .action {
+    min-height: clamp(52px, 6.8vh, 64px);
+    padding-block: 5px;
+  }
+  .panelFoot {
+    padding-block: 11px 12px;
+  }
+  .panelFoot .evidence {
+    margin-top: 10px;
+  }
 }

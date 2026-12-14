@@ -1,0 +1,19 @@
+{
+  "jobs": 36,
+  "physicalPairs": 444,
+  "incomplete": 19,
+  "v2Early": 20,
+  "v2ChangedToUntested": 2,
+  "v2BelowGlobal": 3,
+  "fastPass": 71,
+  "fastPairs": 72,
+  "v2Pairs": 143,
+  "v2Pass": 70,
+  "fastNotAll": 13,
+  "labelledPlans": 58,
+  "bestObservedPass": 71,
+  "missingRound1": 15,
+  "missingFastNotAll": 13,
+  "observedMaskChanges": 1,
+  "missingRound2": 4
+}

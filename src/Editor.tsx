@@ -370,7 +370,9 @@ export function Help({ close }: { close: () => void }) {
       <p>
         Sandbox tests local services when connected. A simulation winner is
         specific to this schedule and the six available changes. Use another
-        seed to probe sensitivity.
+        seed to probe sensitivity. Real system shows recorded live runs of the
+        same loop on Online Boutique, a separate open-source shop with its own
+        services and actions.
       </p>
     </Modal>
   );

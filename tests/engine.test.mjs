@@ -12,7 +12,8 @@ import {
   difference,
   capacities,
 } from "../src/engine.ts";
-import { request } from "../contracts/wire.ts";
+import { job, request } from "../contracts/wire.ts";
+import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 test("single-order fork joins the last completed branch, boundaries are half open", () => {
   const a = simulate({ ...initial, failure: 0, arrivals: [0] }, 2);
@@ -99,4 +100,96 @@ test("node adapter and browser engine share exact request and projection", () =>
     run.orders.map((o) => o.at),
   );
   assert.deepEqual(projected.results[10], run.result);
+});
+
+test("fast reports require a fixed five-round schedule and two confirmations for a decisive verdict", () => {
+  const original = JSON.parse(
+    readFileSync(
+      new URL("../docs/evidence/seed-271/fast.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(job.safeParse(original).success, true);
+  const cases = [
+    [
+      true,
+      (j) => {
+        j.status = "running";
+        j.decision = null;
+        j.trials.pop();
+      },
+    ],
+    [
+      true,
+      (j) => {
+        j.status = "cancelled";
+        j.decision = null;
+        j.trials = [];
+      },
+    ],
+    [
+      true,
+      (j) => {
+        j.trials.pop();
+        j.decision.verdict = "inconclusive";
+      },
+    ],
+    [
+      false,
+      (j) => {
+        j.trials.pop();
+        j.decision.verdict = "supported";
+      },
+    ],
+    [
+      false,
+      (j) => {
+        j.trials.pop();
+        j.decision.verdict = "missed";
+      },
+    ],
+    [
+      false,
+      (j) => {
+        j.trials[0].phase = "test";
+      },
+    ],
+    [
+      false,
+      (j) => {
+        j.status = "running";
+      },
+    ],
+    [
+      false,
+      (j) => {
+        j.trials.push({ ...j.trials[0], index: 3 });
+      },
+    ],
+    [
+      false,
+      (j) => {
+        j.request.trials = 2;
+      },
+    ],
+  ];
+  for (const [ok, change] of cases) {
+    const item = structuredClone(original);
+    change(item);
+    assert.equal(job.safeParse(item).success, ok, String(change));
+  }
+});
+
+test("the simulator adapter rejects fast requests with the wrong schedule", () => {
+  const req = JSON.parse(
+    readFileSync(
+      new URL("../docs/evidence/seed-271/fast.json", import.meta.url),
+      "utf8",
+    ),
+  ).request;
+  const res = spawnSync(process.execPath, ["contracts/project.mjs"], {
+    input: JSON.stringify({ ...req, trials: 3 }),
+  });
+  assert.notEqual(res.status, 0);
+  assert.match(res.stderr.toString(), /invalid trial count/);
 });

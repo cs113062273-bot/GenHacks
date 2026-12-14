@@ -1,0 +1,206 @@
+{
+  "summary": {
+    "sim_rank": {
+      "labels": 65,
+      "all3": 20,
+      "confirms": 22,
+      "supported": 20,
+      "false": 0,
+      "fragile": 1,
+      "early": 0,
+      "pairs": 72,
+      "cost": 2.9166666666666665,
+      "net1000": 486.6895771307931,
+      "regressed1000": 0.16247029114676176,
+      "armMinutes": 1.6385701525463918
+    },
+    "sim_rank5": {
+      "labels": 65,
+      "all3": 20,
+      "confirms": 22,
+      "supported": 19,
+      "false": 0,
+      "fragile": 0,
+      "early": 0,
+      "pairs": 180,
+      "cost": 2.9166666666666665,
+      "net1000": 488.3857576764366,
+      "regressed1000": 0.09655377302436126,
+      "armMinutes": 4.097202408055697
+    },
+    "ens_rank": {
+      "labels": 71,
+      "all3": 23,
+      "confirms": 24,
+      "supported": 21,
+      "false": 0,
+      "fragile": 0,
+      "early": 0,
+      "pairs": 72,
+      "cost": 2.5,
+      "net1000": 503.17803497605865,
+      "regressed1000": 0.0,
+      "armMinutes": 1.6390289832870621,
+      "shareMSE": 0.034054338932037354,
+      "brierPerLabel": 0.04022717843821019,
+      "logLoss1e-06": 0.16230654573353331,
+      "logLoss0.001": 0.16273335718712426,
+      "high": 23,
+      "highMiss": 2
+    },
+    "reflow_v1": {
+      "labels": 70,
+      "all3": 22,
+      "confirms": 24,
+      "supported": 20,
+      "false": 0,
+      "fragile": 0,
+      "early": 0,
+      "pairs": 180,
+      "cost": 2.5277777777777777,
+      "net1000": 502.2302417058804,
+      "regressed1000": 0.0,
+      "armMinutes": 4.097670150463091,
+      "shareMSE": 0.042884496994960455,
+      "brierPerLabel": 0.05523017600730614,
+      "logLoss1e-06": 0.3038298255864188,
+      "logLoss0.001": 0.2406650269724539,
+      "high": 24,
+      "highMiss": 3
+    },
+    "reflow": {
+      "labels": 70,
+      "all3": 22,
+      "confirms": 24,
+      "supported": 22,
+      "false": 0,
+      "fragile": 0,
+      "early": 20,
+      "pairs": 143,
+      "cost": 2.5555555555555554,
+      "net1000": 502.66416761648645,
+      "regressed1000": 0.0,
+      "armMinutes": 3.256999526527862,
+      "shareMSE": 0.019040036348649012,
+      "brierPerLabel": 0.031385715360994694,
+      "logLoss1e-06": 0.10842335892779958,
+      "logLoss0.001": 0.1088224408902523,
+      "high": 22,
+      "highMiss": 1
+    }
+  },
+  "comparisons": {
+    "sim_rank": {
+      "diff": 0.0462962962962963,
+      "ci": [
+        0.0,
+        0.12037037037037039
+      ],
+      "wins": 2,
+      "losses": 0
+    },
+    "sim_rank5": {
+      "diff": 0.0462962962962963,
+      "ci": [
+        0.0,
+        0.12037037037037039
+      ],
+      "wins": 2,
+      "losses": 0
+    },
+    "ens_rank": {
+      "diff": -0.00925925925925926,
+      "ci": [
+        -0.027777777777777776,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 1
+    },
+    "reflow_v1": {
+      "diff": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0
+    },
+    "pairsV1": {
+      "diff": -1.0277777777777777,
+      "ci": [
+        -1.3333333333333333,
+        -0.7222222222222222
+      ],
+      "wins": 0,
+      "losses": 20
+    }
+  },
+  "costBothAllPass": {
+    "n": 20,
+    "reflow": 2.55,
+    "sim_rank": 2.4
+  },
+  "lossesVsV1": {
+    "shareMSE": {
+      "diff": -0.023844460646311443,
+      "ci": [
+        -0.0630884203829883,
+        -0.0003728182411488207
+      ],
+      "wins": 17,
+      "losses": 6
+    },
+    "brierPerLabel": {
+      "diff": -0.023844460646311443,
+      "ci": [
+        -0.0630884203829883,
+        -0.00037281824114882147
+      ],
+      "wins": 17,
+      "losses": 6
+    },
+    "logLoss1e-06": {
+      "diff": -0.19540646665861916,
+      "ci": [
+        -0.4796732120443254,
+        0.0036496830945951346
+      ],
+      "wins": 17,
+      "losses": 6
+    },
+    "logLoss0.001": {
+      "diff": -0.13184258608220162,
+      "ci": [
+        -0.34911986728690353,
+        0.003213062675364252
+      ],
+      "wins": 15,
+      "losses": 6
+    }
+  },
+  "fixedPlan": {
+    "before": {
+      "shareMSE": 0.034054338932037354,
+      "brierPerLabel": 0.04022717843821019,
+      "logLoss1e-06": 0.16230654573353331,
+      "logLoss0.001": 0.16273335718712426
+    },
+    "after": {
+      "shareMSE": 0.012288495346351904,
+      "brierPerLabel": 0.018461334852524745,
+      "logLoss1e-06": 0.06842183614311811,
+      "logLoss0.001": 0.06884868200371203
+    }
+  },
+  "shift4Share": 0.8291873389957013,
+  "untested": [
+    "blind2-transient-5",
+    "blind2-shift-3"
+  ],
+  "notGlobalLeader": [
+    "blind2-healthy-5",
+    "blind2-bottleneck-0",
+    "blind2-shift-5"
+  ]
+}

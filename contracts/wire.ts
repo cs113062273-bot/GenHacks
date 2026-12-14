@@ -22,7 +22,9 @@ export type Config = z.infer<typeof config>;
 const version = z.literal("reflow.v1");
 export const request = config.extend({
   version,
-  policy: z.enum(["paired", "search"]),
+  // fast: plan ranked across planning seeds, two confirmations on rounds 4 and 5 (trials must be 5).
+  // Offered only when GET /api/v1/capabilities lists it.
+  policy: z.enum(["paired", "search", "fast"]),
   trials: int(1, 12),
 });
 export type RequestBody = z.infer<typeof request>;
@@ -48,21 +50,59 @@ export const trial = z.strictObject({
   reason: z.string().min(1),
 });
 export type Trial = z.infer<typeof trial>;
-export const job = z.strictObject({
-  version,
-  id: z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/),
-  request,
-  status: z.enum(["queued", "running", "completed", "cancelled", "failed"]),
-  message: z.string(),
-  trials: z.array(trial).max(12),
-  decision: z
-    .strictObject({
-      mask: int(0, 63),
-      verdict: z.enum(["supported", "inconclusive", "missed"]),
-      detail: z.string().min(1),
-    })
-    .nullable(),
-});
+// Supplemental constraints over a structurally validated Job. The same
+// partial schema feeds Zod and the Python validator via generate.mjs.
+export const FAST_TRIALS = 5;
+export const FAST_CONFIRMS = 2;
+const confirmations = z
+  .array(z.looseObject({ phase: z.literal("confirm") }))
+  .max(FAST_CONFIRMS);
+export const fastEvidence = z
+  .looseObject({
+    request: z.looseObject({ trials: z.literal(FAST_TRIALS) }),
+    trials: confirmations,
+  })
+  .and(
+    z.union([
+      z.looseObject({
+        status: z.enum(["queued", "running", "cancelled", "failed"]),
+        decision: z.null(),
+      }),
+      z.looseObject({
+        status: z.literal("completed"),
+        trials: confirmations.length(FAST_CONFIRMS),
+        decision: z.looseObject({
+          verdict: z.enum(["supported", "missed", "inconclusive"]),
+        }),
+      }),
+      // A lost confirmation leaves one recorded pair and cannot be decisive.
+      z.looseObject({
+        status: z.literal("completed"),
+        trials: confirmations.length(1),
+        decision: z.looseObject({ verdict: z.literal("inconclusive") }),
+      }),
+    ]),
+  );
+export const job = z
+  .strictObject({
+    version,
+    id: z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/),
+    request,
+    status: z.enum(["queued", "running", "completed", "cancelled", "failed"]),
+    message: z.string(),
+    trials: z.array(trial).max(12),
+    decision: z
+      .strictObject({
+        mask: int(0, 63),
+        verdict: z.enum(["supported", "inconclusive", "missed"]),
+        detail: z.string().min(1),
+      })
+      .nullable(),
+  })
+  .refine(
+    (j) => j.request.policy !== "fast" || fastEvidence.safeParse(j).success,
+    "Inconsistent experiment evidence. Check the runner output.",
+  );
 export type Job = z.infer<typeof job>;
 export const health = z.strictObject({
   version,
@@ -70,3 +110,7 @@ export const health = z.strictObject({
   message: z.string(),
 });
 export const error = z.strictObject({ message: z.string() });
+export const capabilities = z.strictObject({
+  version,
+  policies: z.array(z.enum(["paired", "search", "fast"])).min(1),
+});

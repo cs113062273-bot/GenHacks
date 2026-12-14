@@ -1,0 +1,111 @@
+{
+ "source": "local testbed",
+ "version": "reflow.v1",
+ "seed": 271,
+ "target": 95,
+ "x": [
+  0.0703125,
+  0.0791015625,
+  0.1318359375,
+  0,
+  0.1318359375
+ ],
+ "pairs": [
+  {
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.9154929577464789,
+   "measured": 0.9107981220657277,
+   "quality": true
+  },
+  {
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.9357798165137615,
+   "measured": 0.9357798165137615,
+   "quality": true
+  },
+  {
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 303,
+   "predicted": 0.9495412844036697,
+   "measured": 0.9495412844036697,
+   "quality": true
+  },
+  {
+   "role": "plan@incident",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.9710144927536232,
+   "measured": 0.9710144927536232,
+   "quality": true
+  },
+  {
+   "role": "plan@incident",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.9757281553398058,
+   "measured": 0.9757281553398058,
+   "quality": true
+  },
+  {
+   "role": "plan@incident",
+   "mask": 10,
+   "round": 303,
+   "predicted": 0.970873786407767,
+   "measured": 0.970873786407767,
+   "quality": true
+  },
+  {
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 301,
+   "predicted": 0.9389671361502347,
+   "measured": 0.9389671361502347,
+   "quality": true
+  },
+  {
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 302,
+   "predicted": 0.9357798165137615,
+   "measured": 0.9357798165137615,
+   "quality": true
+  },
+  {
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 303,
+   "predicted": 0.9541284403669725,
+   "measured": 0.9541284403669725,
+   "quality": true
+  },
+  {
+   "role": "plan@incident",
+   "mask": 11,
+   "round": 301,
+   "predicted": 0.9710144927536232,
+   "measured": 0.9710144927536232,
+   "quality": true
+  },
+  {
+   "role": "plan@incident",
+   "mask": 11,
+   "round": 302,
+   "predicted": 0.9757281553398058,
+   "measured": 0.9757281553398058,
+   "quality": true
+  },
+  {
+   "role": "plan@incident",
+   "mask": 11,
+   "round": 303,
+   "predicted": 0.970873786407767,
+   "measured": 0.970873786407767,
+   "quality": true
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+diff --git a/src/productcatalogservice/server.go b/src/productcatalogservice/server.go
+index 3243b92..f7b087a 100644
+--- a/src/productcatalogservice/server.go
++++ b/src/productcatalogservice/server.go
+@@ -20,9 +20,7 @@ import (
+ 	"fmt"
+ 	"net"
+ 	"os"
+-	"os/signal"
+ 	"sync"
+-	"syscall"
+ 	"time"
+ 
+ 	pb "github.com/GoogleCloudPlatform/microservices-demo/src/productcatalogservice/genproto"
+@@ -96,21 +94,7 @@ func main() {
+ 		extraLatency = time.Duration(0)
+ 	}
+ 
+-	sigs := make(chan os.Signal, 1)
+-	signal.Notify(sigs, syscall.SIGUSR1, syscall.SIGUSR2)
+-	go func() {
+-		for {
+-			sig := <-sigs
+-			log.Printf("Received signal: %s", sig)
+-			if sig == syscall.SIGUSR1 {
+-				reloadCatalog = true
+-				log.Infof("Enable catalog reloading")
+-			} else {
+-				reloadCatalog = false
+-				log.Infof("Disable catalog reloading")
+-			}
+-		}
+-	}()
++	watchSignals()
+ 
+ 	if os.Getenv("PORT") != "" {
+ 		port = os.Getenv("PORT")
+diff --git a/src/productcatalogservice/signals_unix.go b/src/productcatalogservice/signals_unix.go
+new file mode 100644
+index 0000000..d10b2e6
+--- /dev/null
++++ b/src/productcatalogservice/signals_unix.go
+@@ -0,0 +1,28 @@
++//go:build !windows
++
++package main
++
++import (
++	"os"
++	"os/signal"
++	"syscall"
++)
++
++// watchSignals toggles catalog reloading on SIGUSR1/SIGUSR2 (unchanged upstream behaviour).
++func watchSignals() {
++	sigs := make(chan os.Signal, 1)
++	signal.Notify(sigs, syscall.SIGUSR1, syscall.SIGUSR2)
++	go func() {
++		for {
++			sig := <-sigs
++			log.Printf("Received signal: %s", sig)
++			if sig == syscall.SIGUSR1 {
++				reloadCatalog = true
++				log.Infof("Enable catalog reloading")
++			} else {
++				reloadCatalog = false
++				log.Infof("Disable catalog reloading")
++			}
++		}
++	}()
++}
+diff --git a/src/productcatalogservice/signals_windows.go b/src/productcatalogservice/signals_windows.go
+new file mode 100644
+index 0000000..c9c4c30
+--- /dev/null
++++ b/src/productcatalogservice/signals_windows.go
+@@ -0,0 +1,6 @@
++//go:build windows
++
++package main
++
++// watchSignals is a no-op on Windows, which has no SIGUSR1/SIGUSR2; catalog reloading stays off as upstream defaults.
++func watchSignals() {}

@@ -1,0 +1,2186 @@
+{
+ "rounds": [
+  301,
+  302
+ ],
+ "pending": 0,
+ "invalid": 0,
+ "summary": {
+  "plan@counterexample": {
+   "pairs": 48,
+   "passed": 2,
+   "predictedPass": 3,
+   "agree": 47
+  },
+  "plan@incident": {
+   "pairs": 6,
+   "passed": 6,
+   "predictedPass": 6,
+   "agree": 6
+  },
+  "repair@counterexample": {
+   "pairs": 16,
+   "passed": 14,
+   "predictedPass": 15,
+   "agree": 15
+  },
+  "repair@incident": {
+   "pairs": 16,
+   "passed": 16,
+   "predictedPass": 16,
+   "agree": 16
+  }
+ },
+ "pairs": [
+  {
+   "job": "seed271",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.9154929577464789,
+   "predictedPass": false,
+   "measured": 0.9107981220657277,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     220,
+     226
+    ],
+    "wave1": [
+     206,
+     218
+    ],
+    "wave2": [
+     194,
+     213
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.9357798165137615,
+   "predictedPass": false,
+   "measured": 0.9357798165137615,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     220,
+     226
+    ],
+    "wave1": [
+     204,
+     218
+    ],
+    "wave2": [
+     202,
+     213
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 303,
+   "predicted": 0.9495412844036697,
+   "predictedPass": false,
+   "measured": 0.9495412844036697,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     221,
+     226
+    ],
+    "wave1": [
+     207,
+     218
+    ],
+    "wave2": [
+     204,
+     213
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@incident",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.9710144927536232,
+   "predictedPass": true,
+   "measured": 0.9710144927536232,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     185,
+     188
+    ],
+    "wave1": [
+     201,
+     206
+    ],
+    "wave2": [
+     201,
+     207
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@incident",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.9757281553398058,
+   "predictedPass": true,
+   "measured": 0.9757281553398058,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     183,
+     188
+    ],
+    "wave1": [
+     201,
+     206
+    ],
+    "wave2": [
+     203,
+     207
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@incident",
+   "mask": 10,
+   "round": 303,
+   "predicted": 0.970873786407767,
+   "predictedPass": true,
+   "measured": 0.970873786407767,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     187,
+     188
+    ],
+    "wave1": [
+     200,
+     206
+    ],
+    "wave2": [
+     203,
+     207
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 301,
+   "predicted": 0.9389671361502347,
+   "predictedPass": false,
+   "measured": 0.9389671361502347,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     220,
+     226
+    ],
+    "wave1": [
+     205,
+     218
+    ],
+    "wave2": [
+     200,
+     213
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 302,
+   "predicted": 0.9357798165137615,
+   "predictedPass": false,
+   "measured": 0.9357798165137615,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     220,
+     226
+    ],
+    "wave1": [
+     204,
+     218
+    ],
+    "wave2": [
+     203,
+     213
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 303,
+   "predicted": 0.9541284403669725,
+   "predictedPass": true,
+   "measured": 0.9541284403669725,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     221,
+     226
+    ],
+    "wave1": [
+     208,
+     218
+    ],
+    "wave2": [
+     204,
+     213
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@incident",
+   "mask": 11,
+   "round": 301,
+   "predicted": 0.9710144927536232,
+   "predictedPass": true,
+   "measured": 0.9710144927536232,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     185,
+     188
+    ],
+    "wave1": [
+     201,
+     206
+    ],
+    "wave2": [
+     201,
+     207
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@incident",
+   "mask": 11,
+   "round": 302,
+   "predicted": 0.9757281553398058,
+   "predictedPass": true,
+   "measured": 0.9757281553398058,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     183,
+     188
+    ],
+    "wave1": [
+     201,
+     206
+    ],
+    "wave2": [
+     203,
+     207
+    ]
+   }
+  },
+  {
+   "job": "seed271",
+   "role": "plan@incident",
+   "mask": 11,
+   "round": 303,
+   "predicted": 0.970873786407767,
+   "predictedPass": true,
+   "measured": 0.970873786407767,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     187,
+     188
+    ],
+    "wave1": [
+     200,
+     206
+    ],
+    "wave2": [
+     203,
+     207
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-0",
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 301,
+   "predicted": 0.5833333333333334,
+   "predictedPass": false,
+   "measured": 0.5688405797101449,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     264,
+     264
+    ],
+    "wave1": [
+     243,
+     258
+    ],
+    "wave2": [
+     157,
+     276
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-0",
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 302,
+   "predicted": 0.605072463768116,
+   "predictedPass": false,
+   "measured": 0.5942028985507246,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     264,
+     264
+    ],
+    "wave1": [
+     254,
+     258
+    ],
+    "wave2": [
+     164,
+     276
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-1",
+   "role": "plan@counterexample",
+   "mask": 18,
+   "round": 301,
+   "predicted": 0.3317757009345794,
+   "predictedPass": false,
+   "measured": 0.3317757009345794,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     157,
+     168
+    ],
+    "wave1": [
+     210,
+     211
+    ],
+    "wave2": [
+     71,
+     214
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-1",
+   "role": "plan@counterexample",
+   "mask": 18,
+   "round": 302,
+   "predicted": 0.4205607476635514,
+   "predictedPass": false,
+   "measured": 0.40186915887850466,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     158,
+     168
+    ],
+    "wave1": [
+     208,
+     211
+    ],
+    "wave2": [
+     86,
+     214
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-2",
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 301,
+   "predicted": 0.8487084870848709,
+   "predictedPass": false,
+   "measured": 0.8413284132841329,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     222,
+     224
+    ],
+    "wave1": [
+     249,
+     259
+    ],
+    "wave2": [
+     228,
+     271
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-2",
+   "role": "plan@counterexample",
+   "mask": 11,
+   "round": 302,
+   "predicted": 0.8708487084870848,
+   "predictedPass": false,
+   "measured": 0.8597785977859779,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     223,
+     224
+    ],
+    "wave1": [
+     246,
+     259
+    ],
+    "wave2": [
+     233,
+     271
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-3",
+   "role": "plan@counterexample",
+   "mask": 18,
+   "round": 301,
+   "predicted": 0.6818181818181818,
+   "predictedPass": false,
+   "measured": 0.6761363636363636,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     152,
+     153
+    ],
+    "wave1": [
+     119,
+     176
+    ],
+    "wave2": [
+     179,
+     179
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-3",
+   "role": "plan@counterexample",
+   "mask": 18,
+   "round": 302,
+   "predicted": 0.3409090909090909,
+   "predictedPass": false,
+   "measured": 0.3409090909090909,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     150,
+     153
+    ],
+    "wave1": [
+     60,
+     176
+    ],
+    "wave2": [
+     179,
+     179
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-4",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.8972972972972973,
+   "predictedPass": false,
+   "measured": 0.8918918918918919,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     185,
+     190
+    ],
+    "wave1": [
+     195,
+     207
+    ],
+    "wave2": [
+     165,
+     185
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-4",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.8840579710144928,
+   "predictedPass": false,
+   "measured": 0.8454106280193237,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     189,
+     190
+    ],
+    "wave1": [
+     175,
+     207
+    ],
+    "wave2": [
+     167,
+     185
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-5",
+   "role": "plan@counterexample",
+   "mask": 18,
+   "round": 301,
+   "predicted": 0.6929133858267716,
+   "predictedPass": false,
+   "measured": 0.6889763779527559,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     248,
+     257
+    ],
+    "wave1": [
+     229,
+     229
+    ],
+    "wave2": [
+     175,
+     254
+    ]
+   }
+  },
+  {
+   "job": "blind2-bottleneck-5",
+   "role": "plan@counterexample",
+   "mask": 18,
+   "round": 302,
+   "predicted": 0.7677165354330708,
+   "predictedPass": false,
+   "measured": 0.7401574803149606,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     248,
+     257
+    ],
+    "wave1": [
+     229,
+     229
+    ],
+    "wave2": [
+     188,
+     254
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-0",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 301,
+   "predicted": 0.960352422907489,
+   "predictedPass": true,
+   "measured": 0.957345971563981,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     192,
+     192
+    ],
+    "wave1": [
+     202,
+     211
+    ],
+    "wave2": [
+     218,
+     227
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-0",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 302,
+   "predicted": 0.9030837004405287,
+   "predictedPass": false,
+   "measured": 0.9074889867841409,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     191,
+     192
+    ],
+    "wave1": [
+     195,
+     211
+    ],
+    "wave2": [
+     206,
+     227
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-1",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 301,
+   "predicted": 0.9388646288209607,
+   "predictedPass": false,
+   "measured": 0.9388646288209607,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     209,
+     210
+    ],
+    "wave1": [
+     215,
+     229
+    ],
+    "wave2": [
+     218,
+     222
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-1",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 302,
+   "predicted": 0.74235807860262,
+   "predictedPass": false,
+   "measured": 0.7074235807860262,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     201,
+     210
+    ],
+    "wave1": [
+     162,
+     229
+    ],
+    "wave2": [
+     216,
+     222
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-2",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 301,
+   "predicted": 0.6370370370370371,
+   "predictedPass": false,
+   "measured": 0.6333333333333333,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     202,
+     218
+    ],
+    "wave1": [
+     171,
+     270
+    ],
+    "wave2": [
+     259,
+     266
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-2",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 302,
+   "predicted": 0.9074074074074074,
+   "predictedPass": false,
+   "measured": 0.6481481481481481,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     205,
+     218
+    ],
+    "wave1": [
+     175,
+     270
+    ],
+    "wave2": [
+     240,
+     266
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-3",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 301,
+   "predicted": 0.9628378378378378,
+   "predictedPass": true,
+   "measured": 0.49640287769784175,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     190,
+     207
+    ],
+    "wave1": [
+     138,
+     278
+    ],
+    "wave2": [
+     280,
+     296
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-3",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 302,
+   "predicted": 0.7297297297297297,
+   "predictedPass": false,
+   "measured": 0.7533783783783784,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     197,
+     207
+    ],
+    "wave1": [
+     269,
+     278
+    ],
+    "wave2": [
+     223,
+     296
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-4",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.2562814070351759,
+   "predictedPass": false,
+   "measured": 0.25125628140703515,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     181,
+     189
+    ],
+    "wave1": [
+     50,
+     199
+    ],
+    "wave2": [
+     195,
+     196
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-4",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.6377551020408163,
+   "predictedPass": false,
+   "measured": 0.6071428571428571,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     178,
+     189
+    ],
+    "wave1": [
+     179,
+     199
+    ],
+    "wave2": [
+     119,
+     196
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-4",
+   "role": "repair@counterexample",
+   "mask": 26,
+   "round": 301,
+   "predicted": 0.9849246231155779,
+   "predictedPass": true,
+   "measured": 0.9849246231155779,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     188,
+     189
+    ],
+    "wave1": [
+     196,
+     199
+    ],
+    "wave2": [
+     195,
+     196
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-4",
+   "role": "repair@counterexample",
+   "mask": 26,
+   "round": 302,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     189,
+     189
+    ],
+    "wave1": [
+     199,
+     199
+    ],
+    "wave2": [
+     196,
+     196
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-4",
+   "role": "repair@incident",
+   "mask": 26,
+   "round": 301,
+   "predicted": 0.9836065573770492,
+   "predictedPass": true,
+   "measured": 0.9836065573770492,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     180,
+     181
+    ],
+    "wave1": [
+     180,
+     183
+    ],
+    "wave2": [
+     179,
+     179
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-4",
+   "role": "repair@incident",
+   "mask": 26,
+   "round": 302,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     181,
+     181
+    ],
+    "wave1": [
+     183,
+     183
+    ],
+    "wave2": [
+     179,
+     179
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-5",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 301,
+   "predicted": 0.135,
+   "predictedPass": false,
+   "measured": 0.125,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     187,
+     196
+    ],
+    "wave1": [
+     25,
+     200
+    ],
+    "wave2": [
+     207,
+     224
+    ]
+   }
+  },
+  {
+   "job": "blind2-double-5",
+   "role": "plan@counterexample",
+   "mask": 26,
+   "round": 302,
+   "predicted": 0.115,
+   "predictedPass": false,
+   "measured": 0.115,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     186,
+     196
+    ],
+    "wave1": [
+     23,
+     200
+    ],
+    "wave2": [
+     221,
+     224
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-0",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 301,
+   "predicted": 0.8130081300813008,
+   "predictedPass": false,
+   "measured": 0.7398373983739838,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     119,
+     125
+    ],
+    "wave1": [
+     93,
+     94
+    ],
+    "wave2": [
+     91,
+     123
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-0",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 302,
+   "predicted": 0.7154471544715447,
+   "predictedPass": false,
+   "measured": 0.6829268292682927,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     117,
+     125
+    ],
+    "wave1": [
+     94,
+     94
+    ],
+    "wave2": [
+     84,
+     123
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-0",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 301,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     125,
+     125
+    ],
+    "wave1": [
+     94,
+     94
+    ],
+    "wave2": [
+     123,
+     123
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-0",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 302,
+   "predicted": 0.9970760233918129,
+   "predictedPass": true,
+   "measured": 0.9970760233918129,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     124,
+     125
+    ],
+    "wave1": [
+     94,
+     94
+    ],
+    "wave2": [
+     123,
+     123
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-0",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 301,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     105,
+     105
+    ],
+    "wave1": [
+     63,
+     63
+    ],
+    "wave2": [
+     69,
+     69
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-0",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 302,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     105,
+     105
+    ],
+    "wave1": [
+     63,
+     63
+    ],
+    "wave2": [
+     69,
+     69
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-1",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 301,
+   "predicted": 0.7153284671532847,
+   "predictedPass": false,
+   "measured": 0.10218978102189781,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     157,
+     165
+    ],
+    "wave1": [
+     99,
+     113
+    ],
+    "wave2": [
+     14,
+     137
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-1",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 302,
+   "predicted": 0.043795620437956206,
+   "predictedPass": false,
+   "measured": 0.043795620437956206,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     125,
+     165
+    ],
+    "wave1": [
+     92,
+     113
+    ],
+    "wave2": [
+     6,
+     137
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-1",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 301,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     165,
+     165
+    ],
+    "wave1": [
+     113,
+     113
+    ],
+    "wave2": [
+     137,
+     137
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-1",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 302,
+   "predicted": 0.9911504424778761,
+   "predictedPass": true,
+   "measured": 0.9911504424778761,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     164,
+     165
+    ],
+    "wave1": [
+     112,
+     113
+    ],
+    "wave2": [
+     137,
+     137
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-1",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 301,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     113,
+     113
+    ],
+    "wave1": [
+     59,
+     59
+    ],
+    "wave2": [
+     80,
+     80
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-1",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 302,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     113,
+     113
+    ],
+    "wave1": [
+     59,
+     59
+    ],
+    "wave2": [
+     80,
+     80
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-2",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 301,
+   "predicted": 0.9259259259259259,
+   "predictedPass": false,
+   "measured": 0.9259259259259259,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     109,
+     109
+    ],
+    "wave1": [
+     100,
+     108
+    ],
+    "wave2": [
+     101,
+     102
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-2",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 302,
+   "predicted": 0.4722222222222222,
+   "predictedPass": false,
+   "measured": 0.4722222222222222,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     108,
+     109
+    ],
+    "wave1": [
+     51,
+     108
+    ],
+    "wave2": [
+     96,
+     102
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-2",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 301,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     109,
+     109
+    ],
+    "wave1": [
+     108,
+     108
+    ],
+    "wave2": [
+     102,
+     102
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-2",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 302,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     109,
+     109
+    ],
+    "wave1": [
+     108,
+     108
+    ],
+    "wave2": [
+     102,
+     102
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-2",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 301,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     88,
+     88
+    ],
+    "wave1": [
+     76,
+     76
+    ],
+    "wave2": [
+     71,
+     71
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-2",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 302,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     88,
+     88
+    ],
+    "wave1": [
+     76,
+     76
+    ],
+    "wave2": [
+     71,
+     71
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-3",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 301,
+   "predicted": 0.25165562913907286,
+   "predictedPass": false,
+   "measured": 0.24503311258278146,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     181,
+     192
+    ],
+    "wave1": [
+     37,
+     151
+    ],
+    "wave2": [
+     155,
+     155
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-3",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 302,
+   "predicted": 0.23841059602649006,
+   "predictedPass": false,
+   "measured": 0.23178807947019867,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     181,
+     192
+    ],
+    "wave1": [
+     35,
+     151
+    ],
+    "wave2": [
+     155,
+     155
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-3",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 301,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     192,
+     192
+    ],
+    "wave1": [
+     151,
+     151
+    ],
+    "wave2": [
+     155,
+     155
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-3",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 302,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     192,
+     192
+    ],
+    "wave1": [
+     151,
+     151
+    ],
+    "wave2": [
+     155,
+     155
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-3",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 301,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     130,
+     130
+    ],
+    "wave1": [
+     109,
+     109
+    ],
+    "wave2": [
+     116,
+     116
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-3",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 302,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     130,
+     130
+    ],
+    "wave1": [
+     109,
+     109
+    ],
+    "wave2": [
+     116,
+     116
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-4",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 301,
+   "predicted": 0.5847457627118644,
+   "predictedPass": false,
+   "measured": 0.576271186440678,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     177,
+     177
+    ],
+    "wave1": [
+     96,
+     101
+    ],
+    "wave2": [
+     68,
+     118
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-4",
+   "role": "plan@counterexample",
+   "mask": 0,
+   "round": 302,
+   "predicted": 0.6271186440677966,
+   "predictedPass": false,
+   "measured": 0.6186440677966102,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     176,
+     177
+    ],
+    "wave1": [
+     98,
+     101
+    ],
+    "wave2": [
+     73,
+     118
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-4",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 301,
+   "predicted": 0.9915254237288136,
+   "predictedPass": true,
+   "measured": 0.9915254237288136,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     177,
+     177
+    ],
+    "wave1": [
+     101,
+     101
+    ],
+    "wave2": [
+     117,
+     118
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-4",
+   "role": "repair@counterexample",
+   "mask": 2,
+   "round": 302,
+   "predicted": 0.9974747474747475,
+   "predictedPass": true,
+   "measured": 0.9974747474747475,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     176,
+     177
+    ],
+    "wave1": [
+     101,
+     101
+    ],
+    "wave2": [
+     118,
+     118
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-4",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 301,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     141,
+     141
+    ],
+    "wave1": [
+     67,
+     67
+    ],
+    "wave2": [
+     72,
+     72
+    ]
+   }
+  },
+  {
+   "job": "blind2-healthy-4",
+   "role": "repair@incident",
+   "mask": 2,
+   "round": 302,
+   "predicted": 1.0,
+   "predictedPass": true,
+   "measured": 1.0,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     141,
+     141
+    ],
+    "wave1": [
+     67,
+     67
+    ],
+    "wave2": [
+     72,
+     72
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-0",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.8041666666666667,
+   "predictedPass": false,
+   "measured": 0.7125,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     196,
+     216
+    ],
+    "wave1": [
+     187,
+     202
+    ],
+    "wave2": [
+     171,
+     240
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-0",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.7375,
+   "predictedPass": false,
+   "measured": 0.6458333333333334,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     192,
+     216
+    ],
+    "wave1": [
+     178,
+     202
+    ],
+    "wave2": [
+     155,
+     240
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-2",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.9166666666666666,
+   "predictedPass": false,
+   "measured": 0.8194444444444444,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     185,
+     189
+    ],
+    "wave1": [
+     236,
+     288
+    ],
+    "wave2": [
+     237,
+     244
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-2",
+   "role": "plan@counterexample",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.9131944444444444,
+   "predictedPass": false,
+   "measured": 0.8784722222222222,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     186,
+     189
+    ],
+    "wave1": [
+     253,
+     288
+    ],
+    "wave2": [
+     240,
+     244
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-5",
+   "role": "plan@counterexample",
+   "mask": 18,
+   "round": 301,
+   "predicted": 0.7068965517241379,
+   "predictedPass": false,
+   "measured": 0.5646551724137931,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     171,
+     186
+    ],
+    "wave1": [
+     131,
+     232
+    ],
+    "wave2": [
+     179,
+     216
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-5",
+   "role": "plan@counterexample",
+   "mask": 18,
+   "round": 302,
+   "predicted": 0.625,
+   "predictedPass": false,
+   "measured": 0.5787037037037037,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     178,
+     186
+    ],
+    "wave1": [
+     192,
+     232
+    ],
+    "wave2": [
+     125,
+     216
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-5",
+   "role": "repair@counterexample",
+   "mask": 26,
+   "round": 301,
+   "predicted": 0.9936908517350158,
+   "predictedPass": true,
+   "measured": 0.9936908517350158,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     183,
+     186
+    ],
+    "wave1": [
+     232,
+     232
+    ],
+    "wave2": [
+     215,
+     216
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-5",
+   "role": "repair@counterexample",
+   "mask": 26,
+   "round": 302,
+   "predicted": 0.9827586206896551,
+   "predictedPass": true,
+   "measured": 0.9444444444444444,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     186,
+     186
+    ],
+    "wave1": [
+     227,
+     232
+    ],
+    "wave2": [
+     204,
+     216
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-5",
+   "role": "repair@incident",
+   "mask": 26,
+   "round": 301,
+   "predicted": 0.9947368421052631,
+   "predictedPass": true,
+   "measured": 0.9947368421052631,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     181,
+     183
+    ],
+    "wave1": [
+     210,
+     210
+    ],
+    "wave2": [
+     189,
+     190
+    ]
+   }
+  },
+  {
+   "job": "blind2-shift-5",
+   "role": "repair@incident",
+   "mask": 26,
+   "round": 302,
+   "predicted": 0.9904761904761905,
+   "predictedPass": true,
+   "measured": 0.9894736842105263,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     182,
+     183
+    ],
+    "wave1": [
+     208,
+     210
+    ],
+    "wave2": [
+     188,
+     190
+    ]
+   }
+  },
+  {
+   "job": "blind2-transient-1",
+   "role": "plan@counterexample",
+   "mask": 2,
+   "round": 301,
+   "predicted": 0.1896551724137931,
+   "predictedPass": false,
+   "measured": 0.1939655172413793,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     174,
+     184
+    ],
+    "wave1": [
+     187,
+     200
+    ],
+    "wave2": [
+     45,
+     232
+    ]
+   }
+  },
+  {
+   "job": "blind2-transient-1",
+   "role": "plan@counterexample",
+   "mask": 2,
+   "round": 302,
+   "predicted": 0.9439655172413793,
+   "predictedPass": false,
+   "measured": 0.9439655172413793,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     181,
+     184
+    ],
+    "wave1": [
+     192,
+     200
+    ],
+    "wave2": [
+     219,
+     232
+    ]
+   }
+  },
+  {
+   "job": "blind2-transient-1",
+   "role": "repair@counterexample",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.9439655172413793,
+   "predictedPass": false,
+   "measured": 0.9439655172413793,
+   "pass": false,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     180,
+     184
+    ],
+    "wave1": [
+     194,
+     200
+    ],
+    "wave2": [
+     219,
+     232
+    ]
+   }
+  },
+  {
+   "job": "blind2-transient-1",
+   "role": "repair@counterexample",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.9525862068965517,
+   "predictedPass": true,
+   "measured": 0.9525862068965517,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     181,
+     184
+    ],
+    "wave1": [
+     195,
+     200
+    ],
+    "wave2": [
+     221,
+     232
+    ]
+   }
+  },
+  {
+   "job": "blind2-transient-1",
+   "role": "repair@incident",
+   "mask": 10,
+   "round": 301,
+   "predicted": 0.9621621621621622,
+   "predictedPass": true,
+   "measured": 0.9621621621621622,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     177,
+     183
+    ],
+    "wave1": [
+     158,
+     163
+    ],
+    "wave2": [
+     178,
+     185
+    ]
+   }
+  },
+  {
+   "job": "blind2-transient-1",
+   "role": "repair@incident",
+   "mask": 10,
+   "round": 302,
+   "predicted": 0.9693251533742331,
+   "predictedPass": true,
+   "measured": 0.9693251533742331,
+   "pass": true,
+   "quality": true,
+   "groups": {
+    "offpeak": [
+     176,
+     183
+    ],
+    "wave1": [
+     158,
+     163
+    ],
+    "wave2": [
+     181,
+     185
+    ]
+   }
+  }
+ ]
+}

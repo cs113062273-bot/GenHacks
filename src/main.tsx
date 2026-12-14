@@ -13,6 +13,7 @@ import {
   Layers,
   SlidersHorizontal,
   ClipboardList,
+  Server,
 } from "lucide-react";
 import {
   presets,
@@ -33,16 +34,29 @@ import { Panel, Inspector, Modal } from "./common";
 import { Orders, Plans } from "./Analysis";
 import { Graph, Timeline, type Metric } from "./Graph";
 import { Sandbox } from "./Sandbox";
+import {
+  BoundaryDialog,
+  BoundarySummary,
+  useBoundary,
+} from "./FailureBoundary";
 import { Why } from "./Why";
+import { RealSystem } from "./RealSystem";
 import { Editor, Export, Help } from "./Editor";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/ibm-plex-sans";
 import "./style.css";
 import "./surfaces.css";
-const tabs = ["Recovery lab", "Plans", "Orders", "Sandbox"];
-const ids = ["lab", "plans", "orders", "sandbox"];
-const navIcons = [GitFork, ChartNoAxesColumn, ClipboardList, FlaskConical];
-type Dialog = "why" | "presets" | "goals" | "edit" | "help" | "export";
+const tabs = ["Recovery lab", "Plans", "Orders", "Sandbox", "Real system"];
+const ids = ["lab", "plans", "orders", "sandbox", "real"];
+const navIcons = [
+  GitFork,
+  ChartNoAxesColumn,
+  ClipboardList,
+  FlaskConical,
+  Server,
+];
+type Dialog =
+  "why" | "presets" | "goals" | "edit" | "help" | "export" | "boundary";
 const readTab = () => Math.max(0, ids.indexOf(location.hash.slice(1)));
 function restore() {
   try {
@@ -83,6 +97,7 @@ function App() {
   const b = useMemo(() => (mask ? simulate(input, mask) : a), [a, mask, input]);
   const current = preview ? b : a;
   const c = { input, settings, mask };
+  const edge = useBoundary(best && tab === 0 ? c : undefined);
   const windowIndex = useMemo(
     () =>
       input.arrivals
@@ -217,7 +232,7 @@ function App() {
           })}
         </nav>
         <div className="spacer" />
-        {tab !== 3 && (
+        {tab < 3 && (
           <span className="simulation">
             <Activity />
             Simulation
@@ -231,7 +246,7 @@ function App() {
         >
           <CircleHelp />
         </button>
-        {tab !== 3 && (
+        {tab < 3 && (
           <button
             className="outline"
             disabled={!best}
@@ -327,6 +342,8 @@ function App() {
                   a={a}
                   b={b}
                   best={best}
+                  pending={choice === undefined && !best}
+                  replaying={!!parent}
                   settings={settings}
                   setMask={(v) => {
                     setChoice(v);
@@ -339,6 +356,14 @@ function App() {
                   }
                   preview={preview}
                   toggle={() => setPreview(!preview)}
+                  boundary={
+                    <BoundarySummary
+                      input={input}
+                      state={edge.state}
+                      failed={edge.failed}
+                      open={() => setDialog("boundary")}
+                    />
+                  }
                 />
               ) : (
                 <Inspector
@@ -372,6 +397,9 @@ function App() {
           />
         ) : tab === 2 ? (
           <Orders
+            target={settings.target}
+            replaying={!!parent}
+            restore={parent ? () => adopt(parent) : undefined}
             options={list}
             success={batch?.input === input ? batch.success : []}
             choose={(m) => {
@@ -385,10 +413,12 @@ function App() {
             deadline={input.deadline}
             show={(at) => {
               setIndex(Math.floor(at / bin));
-              setPreview(false);
+              setPreview(!!parent);
               navigate(0);
             }}
           />
+        ) : tab === 4 ? (
+          <RealSystem />
         ) : best ? (
           <Sandbox config={c} result={b.result} adopt={adopt} />
         ) : (
@@ -447,6 +477,23 @@ function App() {
           config={c}
           list={list}
           close={close}
+        />
+      )}
+      {dialog === "boundary" && edge.state && (
+        <BoundaryDialog
+          config={c}
+          state={edge.state}
+          close={close}
+          replay={(v) => {
+            save(v, settings, mask);
+            setParent(c);
+            setPreview(true);
+          }}
+          use={(m) => {
+            setChoice(m);
+            setPreview(true);
+            close();
+          }}
         />
       )}
       {dialog === "help" && <Help close={close} />}
