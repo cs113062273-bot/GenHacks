@@ -20,6 +20,8 @@ Every result can be traced to individual orders: pick one and compare its calls 
 
 ## Try it in one minute
 
+Open **[the live lab](https://cs113062273-bot.github.io/GenHacks/)** in desktop Chrome. Everything below runs in the browser.
+
 1. **Recovery lab** opens on a retry storm. Press **Preview recovery**. The payment queue drains and the orange orders turn green in place.
 2. Press **Break this plan**. Drag the stress slider and watch the draws fail. **Replay a missed draw** loads that condition into the lab and jumps to the worst moment. **Repair the break** tunes timeouts, retries and pools for that condition and shows which of 24 new draws it rescues.
 3. Press **Measure on local services**. **Local testbed** shows recorded HTTP measurements, including a plan that passed a fast check but missed a surge under adaptive search.
