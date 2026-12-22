@@ -243,7 +243,7 @@ function App() {
       </a>
       <header>
         <a className="brand" href="#lab" translate="no">
-          <img src="/mark.svg" alt="" width="36" height="36" />
+          <img src={import.meta.env.BASE_URL + "mark.svg"} alt="" width="36" height="36" />
           Reflow
         </a>
         <nav>
