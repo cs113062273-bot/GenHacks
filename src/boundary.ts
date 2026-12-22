@@ -3,7 +3,7 @@
 // Every number is a simulator estimate over reserved planning draws. A counterexample is a constructed
 // condition, not an estimate of how often production reaches it.
 import type { Input } from "../contracts/wire.ts";
-import { simulate, worst, cost, draw, wave, duration, arrivals } from "./engine.ts";
+import { simulate, worst, cost, draw, wave, duration, arrivals, policyKey, type Policy } from "./engine.ts";
 
 export const roundSeed = (seed: number, t: number) =>
   1 + ((seed - 1 + 104729 * (t - 1)) % 2147483647);
@@ -122,9 +122,9 @@ export class Oracle {
     this.seeds = seeds ?? planningSeeds(c.seed);
     this.limit = limit;
   }
-  share(mask: number, x: number[]) {
+  share(mask: number | Policy, x: number[]) {
     const s = shift(this.c, x);
-    const key = `${mask}|${inputKey(s)}`;
+    const key = `${typeof mask === "number" ? mask : policyKey(mask)}|${inputKey(s)}`;
     const hit = this.memo.get(key);
     if (hit !== undefined) return hit;
     if (this.evals >= this.limit) throw new OutOfBudget();
@@ -172,14 +172,15 @@ function bisect(fails: (t: number) => boolean, tol: number, lo = 0, hi = 1) {
 // input resolution). Every evaluation counts against the budget.
 export function boundary(
   o: Oracle,
-  mask: number,
+  plan: number | Policy,
   opts: { margin?: number; breaks?: number; tol?: number } = {},
 ): Boundary {
   const qm = opts.margin ?? 0.5, // most draws miss
     qb = opts.breaks ?? 0.1, // counterexample: at least 90% of draws miss
     tol = opts.tol ?? 1 / 64;
+  const mask = typeof plan === "number" ? plan : -1;
   const out: Boundary = { mask, base: NaN, margin: null, axes: Array(N).fill(null), counterexample: null, minimal: false, evals: 0 };
-  const at = (x: number[]) => o.share(mask, x);
+  const at = (x: number[]) => o.share(plan, x);
   const diag = (t: number) => zero().map(() => t);
   const axis = (i: number, t: number) => zero().map((_, j) => (j === i ? t : 0));
   const start = o.evals;

@@ -256,7 +256,8 @@ def offline():
 
     jobs.default_device = lambda: "cpu"
     ws = {w.id: w for w in split("blind2")}
-    store = PairStore(allow_measure=False)
+    store = PairStore.blind2_archive()
+    assert not store.allow
 
     def setup(wid):
         w = ws[wid]

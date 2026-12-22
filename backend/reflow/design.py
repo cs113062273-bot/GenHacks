@@ -161,7 +161,12 @@ def choose(kg: dict, summary: dict) -> int:
 # ---------------------------------------------------------------- verdict
 
 def pct(x: float) -> str:
-    return f"{100 * x:.1f}%"
+    v = 100 * x
+    for digits in range(1, 5):
+        label = f"{v:.{digits}f}"
+        if float(label) <= v + 1e-9 or not float(label).is_integer():
+            return label + "%"
+    return f"<{round(v)}%"
 
 
 def _pooled_worst(pairs: list[dict]) -> float:

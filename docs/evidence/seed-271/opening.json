@@ -1,0 +1,37 @@
+{
+  "input": {
+    "seed": 271,
+    "rate": 16,
+    "surge": 220,
+    "deadline": 450,
+    "payment": 122,
+    "stock": 45,
+    "failure": 18,
+    "arrivals": null
+  },
+  "target": 95,
+  "boundary": {
+    "mask": 10,
+    "base": 0.9583333333333334,
+    "margin": 0.0625,
+    "axes": [
+      0.4375,
+      0.46875,
+      0.171875,
+      null,
+      0.296875
+    ],
+    "counterexample": {
+      "x": [
+        0.0703125,
+        0.0791015625,
+        0.1318359375,
+        0,
+        0.1318359375
+      ],
+      "share": 0.08333333333333333
+    },
+    "minimal": true,
+    "evals": 53
+  }
+}

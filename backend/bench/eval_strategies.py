@@ -114,7 +114,7 @@ def main():
     a = ap.parse_args()
     torch.set_num_threads(6)
     hyper = posterior.load_hyper()
-    store = PairStore(allow_measure=False)
+    store = PairStore.blind2_archive() if a.split == "blind2" else PairStore(allow_measure=False)
     saved = ROOT2 / f"{a.split}-T5-b5-t95" / "results"
     out = ROOT2 / "offline" / a.split
     summary = {}

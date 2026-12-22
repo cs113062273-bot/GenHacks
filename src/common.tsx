@@ -4,17 +4,9 @@ import {
   Check,
   Settings2,
   ArrowRight,
-  Clock3,
-  Layers,
-  Repeat2,
-  TimerOff,
-  Database,
-  Server,
   Undo2,
 } from "lucide-react";
 import {
-  actions,
-  cost,
   rate,
   meets,
   selected,
@@ -23,17 +15,32 @@ import {
   services,
   capacities,
   bin,
+  fmtCost,
+  policyName,
+  type Lab,
+  type Policy,
   type Result,
   type Run,
   type Frame,
 } from "./engine";
+import { Knobs } from "./Knobs";
 import type { Settings } from "../contracts/wire";
-export const pct = (n: number) => (100 * n).toFixed(1) + "%";
+// Never show a missed integer target as if it passed after rounding.
+export const pct=(n:number)=>{
+ const value=n*100;
+ for(const digits of [1,2,3,4]){
+  const label=value.toFixed(digits);
+  if(Number(label)<=value+1e-9||!Number.isInteger(Number(label)))return label+"%";
+ }
+ return "<"+Math.ceil(value)+"%";
+};
 export const signed = (n: number) => (n > 0 ? "+" + n : "" + n);
 export const planName = (mask: number) =>
   selected(mask)
     .map((x) => x.title)
     .join(" + ") || "No changes";
+export const labName = (c: Lab) =>
+  c.policy ? policyName(c.policy) : planName(c.mask);
 export function Modal({
   title,
   children,
@@ -98,7 +105,6 @@ export function Yield({ a, b }: { a: Run; b: Run }) {
     </div>
   );
 }
-const tools = [TimerOff, Clock3, Repeat2, Layers, Database, Server];
 export function Panel({
   a,
   b,
@@ -111,10 +117,19 @@ export function Panel({
   boundary,
   pending,
   replaying,
+  breakPlan,
+  prove,
+  plan,
+  setPlan,
 }: {
+  plan: Policy;
+  setPlan: (p: Policy) => void;
   a: Run;
   b: Run;
   boundary?: ReactNode;
+  // undefined while the boundary search runs, null when no breaking condition exists.
+  breakPlan?: (() => void) | null;
+  prove: () => void;
   pending?: boolean;
   replaying?: boolean;
   best?: Result;
@@ -128,6 +143,11 @@ export function Panel({
     good = meets(r, settings.target),
     auto = best?.mask === r.mask;
   const delta = difference(a, b);
+  // Walkthrough: preview the fix, stress it until it breaks, then measure the selected configuration.
+  const stage = !preview ? 0 : replaying || !good || breakPlan === null ? 2 : 1;
+  const limitingWave = r.waves.findIndex(
+    (w) => w.offered && rate(w) === worst(r),
+  );
   return (
     <aside>
       <div className="panelBody">
@@ -157,23 +177,25 @@ export function Panel({
           ) : (
             <span className={good ? "gain" : "loss"}>
               {good ? <Check /> : <X />}
-              {settings.target}% target {good ? "met" : "missed"}
+              {!good && limitingWave >= 0
+                ? `Surge ${limitingWave + 1} · ${pct(worst(r))} < ${settings.target}%`
+                : `${settings.target}% target ${good ? "met" : "missed"}`}
             </span>
           )}
           {pending ? (
             <span>Budget {settings.budget}</span>
           ) : (
             <span>
-              {auto && good ? "Min. cost" : "Cost"}{" "}
+              {auto && good ? "Preset min." : "Cost"}{" "}
               <b>
-                {r.cost} / {settings.budget}
+                {fmtCost(r.cost)} / {settings.budget}
               </b>
             </span>
           )}
         </button>
         {boundary}
         <div className="row repairs">
-          <h3>Interventions</h3>
+          <h3>Settings</h3>
           {auto ? (
             <button className="link" onClick={() => open("why")}>
               Why this plan? <ArrowRight />
@@ -181,52 +203,43 @@ export function Panel({
           ) : best ? (
             <button className="link" onClick={() => setMask(best.mask)}>
               <Undo2 />
-              Use best plan
+              Use best preset
             </button>
           ) : (
             <span>Searching…</span>
           )}
         </div>
-        <div>
-          {actions.map(({ title, note, cost: points }, i) => {
-            const Icon = tools[i],
-              m = r.mask ^ (1 << i),
-              on = Boolean(r.mask & (1 << i)),
-              over = cost(m) > settings.budget;
-            return (
-              <button
-                key={i}
-                className="action"
-                role="switch"
-                aria-checked={on}
-                title={
-                  over ? "Increase the cost budget to enable this change" : note
-                }
-                disabled={over}
-                onClick={() => setMask(m)}
-              >
-                <Icon />
-                <span>
-                  <b>{title}</b>
-                  <small>{note}</small>
-                </span>
-                <span className="points" aria-label={points + " cost points"}>
-                  {points}
-                </span>
-                <span className="switch" />
-              </button>
-            );
-          })}
-        </div>
+        <Knobs plan={plan} setPlan={setPlan} budget={settings.budget} />
       </div>
       <div className="panelFoot">
         {!good && auto && (
           <button className="notice" onClick={() => open("why")}>
-            No plan meets the target · {pct(worst(r))} worst rate
+            No preset meets the target · {pct(worst(r))} worst rate
           </button>
         )}
-        <button className="primary" disabled={pending} onClick={toggle}>
-          {preview ? "Show incident" : "Preview recovery"}
+        <ol className="story" aria-label="Walkthrough">
+          {["Fix", "Break", "Prove"].map((v, i) => (
+            <li
+              key={v}
+              className={i < stage ? "done" : i === stage ? "now" : ""}
+            >
+              <span>{i < stage ? <Check /> : i + 1}</span>
+              {v}
+            </li>
+          ))}
+        </ol>
+        <button
+          className="primary"
+          disabled={pending || (stage === 1 && !breakPlan)}
+          onClick={stage === 0 ? toggle : stage === 1 ? breakPlan! : prove}
+        >
+          {stage === 0
+            ? "Preview recovery"
+            : stage === 1
+              ? breakPlan
+                ? "Break this plan"
+                : "Finding where it breaks…"
+              : "Measure on local services"}
           <ArrowRight />
         </button>
         <button
@@ -345,7 +358,7 @@ export function Inspector({
                     <td key={k}>
                       {
                         [
-                          capacities(run.result.mask)[node],
+                          capacities(run.result.policy)[node],
                           Math.max(...run.frames.map((w) => w.queues[node])),
                           spans.filter((s) => s.state === "rejected").length,
                           spans.filter((s) => s.state === "skipped").length,

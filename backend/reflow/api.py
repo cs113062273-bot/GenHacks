@@ -106,7 +106,7 @@ def create_app(manager: Manager | None = None, dist: Path | None = None) -> Fast
     @app.get("/api/v1/capabilities")
     async def get_capabilities():
         # Clients show the fast check only when it is listed here; an older runner answers 404.
-        return reply({"version": VERSION, "policies": POLICIES}, schema="capabilities")
+        return reply({"version": VERSION, "policies": POLICIES, "tunedPair": True}, schema="capabilities")
 
     @app.post("/api/v1/runs")
     async def post_run(request: Request):

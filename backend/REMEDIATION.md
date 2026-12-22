@@ -150,7 +150,7 @@ node --experimental-strip-types tests/integration.mjs         # 先 backend\star
 
 ## 7. v2.1：回應第二輪審計（2026-12-14）
 
-依 [第二輪審計](AUDIT-v2.md) 與 [修正規格](../backend_fix_prompt.md) 修改後端。產品預設仍為 v2 規劃器，wire 契約不變。沒有追加量測、沒有重跑 blind2，也沒有修改凍結常數。
+依 [第二輪審計](AUDIT-v2.md) 與 [修正規格](specs/backend_fix_prompt.md) 修改後端。產品預設仍為 v2 規劃器，wire 契約不變。沒有追加量測、沒有重跑 blind2，也沒有修改凍結常數。
 
 **凍結版本隔離。** 修改前已用 check_blind2.py 驗過 25 個凍結檔與 lab.exe，並把凍結檔、lab.exe、模擬器原始碼、依賴鎖檔與審計腳本共 40 檔快照到 data/bench2/archive/blind2-source，freeze-blind2.json 原文不變。工作樹已不再符合凍結雜湊，舊版查核與重播一律經 [archive_blind2.py](bench/archive_blind2.py) 執行。它把快照複製到暫存目錄，以 junction 接上真實 data，所以載入的是原本的規劃器。用此方式重播 180 筆政策決策、323 份規劃紀錄、107 份 KG，全數吻合。
 
@@ -303,7 +303,7 @@ $env:PYTHONPATH = 'backend'
 
 ### 10.3 外部系統閉環：Online Boutique 結帳
 
-> **後續獨立核對**　以下保留歷史設計與原表。[最終審計](../FINAL_AUDIT.md) 查出四點需要連同原表解讀。代理實際以 Unavailable 觸發重試，成因不限於注入拒絕。慢讀取因素也會延遲 ShipOrder。目錄事故第一次無措施基準含 46 筆購物車建立失敗。未擴張的 P10–P90 範圍命中 55/66，表中 62/66 另加了兩側各 0.5 個百分點。原始判定一致數仍為 61/66。
+> **後續獨立核對**　以下保留歷史設計與原表。[最終審計](FINAL_AUDIT.md) 查出四點需要連同原表解讀。代理實際以 Unavailable 觸發重試，成因不限於注入拒絕。慢讀取因素也會延遲 ShipOrder。目錄事故第一次無措施基準含 46 筆購物車建立失敗。未擴張的 P10–P90 範圍命中 55/66，表中 62/66 另加了兩側各 0.5 個百分點。原始判定一致數仍為 61/66。
 
 **系統。** Google 的 Online Boutique（Apache-2.0，commit d2e4dbdd）。結帳路徑上的七個上游服務以原生程序執行：checkout、productcatalog、shipping（Go）、cart（C#，內建記憶體模式）、currency、payment（Node.js）、email（Python）。唯一的原始碼修改是 [productcatalog-windows.patch](ob/productcatalog-windows.patch)，讓目錄服務能在 Windows 編譯。每次結帳是真實的 gRPC 呼叫鏈：GetCart，每件商品 GetProduct 與 Convert，GetQuote、Convert、Charge、ShipOrder、EmptyCart、SendOrderConfirmation。服務自己的執行時間全部保留，不重播 Reflow 模擬器的抽樣。建置見 [ob/setup.ps1](ob/setup.ps1)。
 
@@ -398,7 +398,7 @@ python backend\ob\stack.py stop
 
 ## 11. 回應最終審計：重試副作用、量測同源、規劃器輸入（2026-12-14）
 
-依 [最終審計](../FINAL_AUDIT.md) 與 [修正單](../backend_final_prompt.md) 修改。歷史資料都沒有重算或改寫：data/ob、凍結的三份 plan.json、docs/ob-loop.json、docs/evidence 與 blind2 原檔。**修正後沒有重新量測 66 個條件**；66 次結果仍是舊版代理（記錄格式第 1 版）與規劃器 1 的證據。新版只做了下面的小規模煙霧測試。
+依 [最終審計](FINAL_AUDIT.md) 與 [修正單](specs/backend_final_prompt.md) 修改。歷史資料都沒有重算或改寫：data/ob、凍結的三份 plan.json、docs/ob-loop.json、docs/evidence 與 blind2 原檔。**修正後沒有重新量測 66 個條件**；66 次結果仍是舊版代理（記錄格式第 1 版）與規劃器 1 的證據。新版只做了下面的小規模煙霧測試。
 
 | 審計項目 | 判斷 | 處理 |
 |---|---|---|

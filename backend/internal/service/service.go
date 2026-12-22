@@ -38,19 +38,37 @@ type Profile struct {
 }
 
 // Spec is the exogenous design of one arm: schedule, per-call uniforms and settings.
+type Tuning struct {
+	Drop    bool `json:"drop"`
+	Timeout int  `json:"timeout"`
+	Retries int  `json:"retries"`
+	Jitter  bool `json:"jitter"`
+	Queue   int  `json:"queue"`
+	Pay     int  `json:"pay"`
+	Stock   int  `json:"stock"`
+	Ledger  int  `json:"ledger"`
+}
+
+func (t Tuning) Valid() bool {
+	return t.Timeout >= 60 && t.Timeout <= 440 && t.Timeout%20 == 0 &&
+		t.Retries >= 0 && t.Retries <= 3 && t.Queue >= 1 && t.Queue <= 12 &&
+		t.Pay >= 4 && t.Pay <= 12 && t.Stock >= 3 && t.Stock <= 9 && t.Ledger >= 2 && t.Ledger <= 6
+}
+
 type Spec struct {
-	Run      string          `json:"run"`
-	Arm      string          `json:"arm"`
-	Mask     int             `json:"mask"`
-	Deadline int             `json:"deadline"`
-	Payment  int             `json:"payment"`
-	Stock    int             `json:"stock"`
-	Failure  int             `json:"failure"`
-	Schedule []int           `json:"schedule"`
-	Draws    [][6][3][2]float64 `json:"service"`
-	Jitter   [][2]float64    `json:"jitter"`
-	Tracing  bool            `json:"tracing"`
-	Spans    bool            `json:"spans"`
+	Tuning   *Tuning            `json:"tuning,omitempty"`
+	Run      string             `json:"run"`
+	Arm      string             `json:"arm"`
+	Mask     int                `json:"mask"`
+	Deadline int                `json:"deadline"`
+	Payment  int                `json:"payment"`
+	Stock    int                `json:"stock"`
+	Failure  int                `json:"failure"`
+	Schedule []int              `json:"schedule"`
+	Draws    [][6][4][2]float64 `json:"service"`
+	Jitter   [][2]float64       `json:"jitter"`
+	Tracing  bool               `json:"tracing"`
+	Spans    bool               `json:"spans"`
 }
 
 func Capacities(mask int) [6]int {
@@ -221,10 +239,14 @@ func Transport() *http.Transport {
 func New(spec *Spec, prof Profile, tr *telemetry.Tracer, spans *telemetry.Sink) *Lab {
 	l := &Lab{Spec: spec, Profile: prof, Tr: tr, SpanSink: spans, ledger: map[string]int{}}
 	caps := Capacities(spec.Mask)
+	queue := 6
+	if t := spec.Tuning; t != nil {
+		caps[3], caps[4], caps[5], queue = t.Pay, t.Stock, t.Ledger, t.Queue
+	}
 	for i := range l.nodes {
 		limit := -1
 		if i >= 2 {
-			limit = 6 * caps[i]
+			limit = queue * caps[i]
 		}
 		l.nodes[i] = &node{idx: i, slots: caps[i], limit: limit}
 		l.clients[i] = &http.Client{Transport: Transport()}
@@ -320,10 +342,10 @@ func (l *Lab) calibrate() {
 }
 
 type doc struct {
-	Order int               `json:"order"`
-	SKU   int               `json:"sku"`
-	Lines []map[string]any  `json:"lines"`
-	Note  string            `json:"note"`
+	Order int              `json:"order"`
+	SKU   int              `json:"sku"`
+	Lines []map[string]any `json:"lines"`
+	Note  string           `json:"note"`
 }
 
 // burn performs real JSON encode/decode and table updates.
@@ -407,7 +429,7 @@ func (l *Lab) submit(n int, id, attempt int, expire int64) result {
 func (l *Lab) run(nd *node, it *item) {
 	for it != nil {
 		start := l.Clock.Us()
-		if l.Spec.Mask&1 != 0 && start > it.expire {
+		if (l.Spec.Mask&1 != 0 || (l.Spec.Tuning != nil && l.Spec.Tuning.Drop)) && start > it.expire {
 			nd.mu.Lock()
 			nd.skipped++
 			nd.mu.Unlock()
@@ -562,7 +584,7 @@ func (l *Lab) handle(n int) http.HandlerFunc {
 			case 2, 3:
 				if res.status == "error" {
 					reply = Reply{false, "error"}
-				} else if l.Spec.Mask&1 != 0 && l.Clock.Us() > c.Until {
+				} else if (l.Spec.Mask&1 != 0 || (l.Spec.Tuning != nil && l.Spec.Tuning.Drop)) && l.Clock.Us() > c.Until {
 					reply = Reply{false, "expired"}
 				} else {
 					p := l.post(ctx, n, n+2, c)
@@ -622,6 +644,10 @@ func (l *Lab) branch(ctx context.Context, c Call, b int, parent string) bool {
 	if l.Spec.Mask&4 != 0 {
 		maxRetry = 1
 	}
+	jitter := l.Spec.Mask&4 != 0
+	if t := l.Spec.Tuning; t != nil {
+		timeout, maxRetry, jitter = int64(t.Timeout)*1000, t.Retries, t.Jitter
+	}
 	for a := 0; ; a++ {
 		now := l.Clock.Us()
 		if now >= c.Deadline {
@@ -662,7 +688,7 @@ func (l *Lab) branch(ctx context.Context, c Call, b int, parent string) bool {
 			return false
 		}
 		delay := int64(5_000)
-		if l.Spec.Mask&4 != 0 {
+		if jitter {
 			delay = int64(10+math.Floor(70*l.Spec.Jitter[c.ID][b-2])) * 1000
 		}
 		if l.Clock.Us()+delay >= c.Deadline {

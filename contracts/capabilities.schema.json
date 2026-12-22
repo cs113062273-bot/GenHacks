@@ -6,6 +6,9 @@
       "type": "string",
       "const": "reflow.v1"
     },
+    "tunedPair": {
+      "type": "boolean"
+    },
     "policies": {
       "minItems": 1,
       "type": "array",

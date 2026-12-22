@@ -119,7 +119,7 @@ try {
   assert.deepEqual(fast.trials.map(t => t.index), [1, 2]);
   assert.ok(fast.trials.every(t => t.phase === "confirm" && t.mask === fast.decision.mask));
   await p.getByText(/2 \/ 2 fast-check confirmations/).waitFor();
-  assert.equal(await p.getByRole("table", { name: "Confirmation results by cohort" }).locator("tbody tr").count(), 2);
+  assert.equal(await p.getByRole("table", { name: "Confirmation results by group" }).locator("tbody tr").count(), 2);
   log("fast", fid, fast.decision.verdict, fast.decision.mask);
 
   // 2. Five-round adaptive search, with a page reload mid-run that must resume polling the same job.

@@ -12,7 +12,7 @@ from functools import lru_cache
 
 from jsonschema import Draft202012Validator
 
-from .config import CONTRACTS, MAX_ORDERS, cost
+from .config import tuned_cost, CONTRACTS, MAX_ORDERS, cost
 
 NAMES = ("request", "health", "job", "trial", "error", "config", "capabilities")
 POLICIES = ["paired", "search", "fast"]  # what this runner accepts; GET /api/v1/capabilities
@@ -62,6 +62,8 @@ def validate_request(data) -> dict:
     """Structural then semantic validation. Raises WireError with one readable message."""
     check("request", data)
     inp, st = data["input"], data["settings"]
+    if "tuning" in data and tuned_cost(data["tuning"]) > st["budget"] + 1e-9:
+        raise WireError("The tuned plan exceeds its budget.")
     if cost(int(data["mask"])) > st["budget"]:
         raise WireError(f"The plan costs {cost(int(data['mask']))} points, above the budget of {st['budget']}.")
     arr = inp["arrivals"]
@@ -85,7 +87,10 @@ def validate_request(data) -> dict:
 
 def validate_job(job: dict) -> dict:
     check("job", job)
+    req = validate_request(job["request"])
     for t in job["trials"]:
+        if (t["mask"] == 64) != ("tuning" in req) or ("tuning" in req and (t["phase"] != "confirm" or t["index"] != 1)):
+            raise WireError("A tuned plan requires exactly one matching paired confirmation.")
         b, c = t["baseline"], t["candidate"]
         if b["offered"] != c["offered"] or any(x["offered"] != y["offered"] for x, y in zip(b["waves"], c["waves"])):
             raise WireError("Arms of a trial have different denominators.")

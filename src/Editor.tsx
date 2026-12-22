@@ -1,8 +1,7 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Download } from "lucide-react";
 import schedules from "../docs/azure-windows.json";
 import {
-  config,
   input,
   settings,
   type Input,
@@ -13,16 +12,23 @@ import {
   parseCSV,
   validateConfig,
   arrivals,
-  cost,
   actions,
+  policyCost,
   selected,
   rate,
   services,
   difference,
+  fmtCost,
+  rowDetail,
+  rowCost,
+  settingRows,
+  type Lab,
+  type Policy,
   type Run,
   type Result,
 } from "./engine";
-import { Modal, pct, planName } from "./common";
+import { Modal, pct, labName } from "./common";
+import { lab } from "./lab";
 import { download } from "./Sandbox";
 const fields = [
   ["rate", "Base orders / s", 5, 100],
@@ -42,7 +48,7 @@ export function Editor({
   c: Config;
   goals: boolean;
   close: () => void;
-  save: (input: Input, s: Settings, mask?: number) => void;
+  save: (input: Input, s: Settings, mask?: number, policy?: Policy) => void;
 }) {
   const [arr, setArr] = useState(c.input.arrivals),
     [err, setErr] = useState("");
@@ -96,9 +102,7 @@ export function Editor({
               </label>
             </div>
             <p>
-              Each policy change costs 1 point, each expanded service pool 2 and
-              the ledger expansion 3. These are planning weights. Updating them
-              selects the best eligible plan.
+              Each changed setting costs one point. Each added payment worker costs ½ point, stock ⅔ and ledger 1½. Updating the goal selects the best eligible preset.
             </p>
           </>
         ) : (
@@ -190,10 +194,11 @@ export function Editor({
                         setArr(parseCSV(raw));
                       else {
                         const data = JSON.parse(raw),
-                          saved = validateConfig(
-                            config.parse(data.config ?? data),
-                          );
-                        save(saved.input, saved.settings, saved.mask);
+                          { policy, ...wire } = lab.parse(data.config ?? data),
+                          saved = validateConfig(wire);
+                        if (policy && policyCost(policy) > saved.settings.budget + 1e-9)
+                          throw Error("The plan exceeds its budget.");
+                        save(saved.input, saved.settings, saved.mask, policy);
                       }
                     } catch (e) {
                       setErr(
@@ -230,7 +235,7 @@ export function Export({
   list,
   close,
 }: {
-  c: Config;
+  c: Lab;
   a: Run;
   b: Run;
   list: Result[];
@@ -240,9 +245,9 @@ export function Export({
   const report = [
     "# Reflow · checkout simulation",
     "",
-    planName(c.mask),
+    labName(c),
     "",
-    "This is a simulated comparison. Local service measurements are available separately in Sandbox.",
+    "This is a simulated comparison. Local service measurements are available separately in Local testbed.",
     "",
     ...(c.input.arrivals &&
     schedules.some(
@@ -259,7 +264,7 @@ export function Export({
       " ms · target " +
       c.settings.target +
       "% overall and per nonempty surge · cost " +
-      cost(c.mask) +
+      fmtCost(b.result.cost) +
       "/" +
       c.settings.budget +
       " points.",
@@ -284,7 +289,11 @@ export function Export({
       diff.regressed +
       " regressed. Each order is counted once at its original arrival.",
     "",
-    ...selected(c.mask).map((a) => "- " + a.title + " · " + a.note),
+    ...(c.policy
+      ? settingRows
+          .filter((r) => rowCost(c.policy!, r.key) > 1e-9)
+          .map((r) => "- " + r.title + " · " + rowDetail(c.policy!, r.key))
+      : selected(c.mask).map((a) => "- " + a.title + " · " + a.note)),
     "",
     "## Reproduction",
     "",
@@ -341,7 +350,7 @@ export function Help({ close }: { close: () => void }) {
   return (
     <Modal title="How Reflow works" close={close}>
       <p>
-        Find the least costly way to keep checkout orders on time through two
+        Compare ways to keep checkout orders on time through two
         traffic surges. The lab runs a discrete-event simulation in your
         browser.
       </p>
@@ -349,27 +358,36 @@ export function Help({ close }: { close: () => void }) {
       <p>
         Checkout needs both inventory and payment. Each extra layer represents
         up to one worker pool of waiting calls. Orange starts above three pools.
-        Select a service to see its queue and expired work. Flow marks indicate
-        calls, not individual packets.
+        Select a service to see its queue and expired work. Dashed loops mark
+        heavy retries. Flow marks show call activity.
       </p>
       <h3>Replay the same traffic</h3>
       <p>
-        Drag the timeline or press Space to play. Shaded bands mark surges.
-        Queues show the end of each 250 ms bin. Retry rates and on-time
+        Switch between Incident and With plan to see the same orders change. In
+        Order outcomes, each column covers 250 ms. Select a mark to compare both
+        traces. Drag to seek or press Space to play. Use left and right to seek,
+        up and down to pick an order and Enter to open it. Shaded bands mark
+        surges. Queues show the end of each 250 ms bin. Retry rates and on-time
         percentages use a trailing second. Orders are grouped by arrival,
         including misses.
       </p>
       <h3>Challenge the plan</h3>
       <p>
-        Toggle changes and inspect both runs in Orders. Each policy has the same
-        seeded inputs. Both branches start with 120 ms timeouts and two retries.
-        Late work can still consume slots. Database calls model idempotent
-        operations.
+        Tune any setting and inspect both runs in Orders. Every plan sees the
+        same seeded inputs. Both branches start with 120 ms timeouts and two
+        retries. Late work can still consume slots. Database calls model
+        idempotent operations.
+      </p>
+      <p>
+        Break this plan searches for a small change that defeats the plan.
+        Repair the break compares the current and tuned settings on 24 new
+        draws. Select a pair to replay its exact workload. Explore other stress
+        levels to see how cost changes across a wider search.
       </p>
       <h3>Verify separately</h3>
       <p>
-        Sandbox tests local services when connected. A simulation winner is
-        specific to this schedule and the six available changes. Use another
+        Local testbed can measure your exact tuned plan or search the 64 preset combinations on local services. Recorded runs are available offline. A simulation winner is specific to this schedule and the
+        settings searched. Use another
         seed to probe sensitivity. Real system shows recorded live runs of the
         same loop on Online Boutique, a separate open-source shop with its own
         services and actions.

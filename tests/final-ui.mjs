@@ -27,8 +27,13 @@ try {
   await p.goto("http://127.0.0.1:5408/");
   await p.locator(".boundary:enabled").waitFor();
   await shot("lab");
-  await click(/Failure boundary/);
+  await click(/Break this plan/);
   await p.getByText("94.95%", { exact: true }).first().waitFor();
+  const stress = p.getByRole("slider", {name:"Stress level"});
+  await stress.press("Home");
+  await p.getByText("23 pass", {exact:true}).waitFor();
+  await stress.press("End");
+  await p.getByText("22 miss", {exact:true}).waitFor();
   await shot("boundary");
   await click(/Replay a missed draw/);
   await click("Inspect worst group misses");

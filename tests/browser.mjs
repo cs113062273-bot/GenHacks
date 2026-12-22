@@ -16,8 +16,9 @@ const click = (name) => btn(name).click();
 const see = (text) => page.getByText(text, { exact: false }).first().waitFor();
 const tab = (name) => page.getByRole("link", { name, exact: true }).click();
 const snap = async (name) => {
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: "docs/screens/" + name + ".png" });
+  await page.mouse.move(1, 1);
+  await page.waitForTimeout(750);
+  await page.screenshot({ path: (process.env.REFLOW_SHOTS ?? "docs/screens") + "/" + name + ".png" });
 };
 const getFile = async (action) => {
   const [download] = await Promise.all([
@@ -27,10 +28,11 @@ const getFile = async (action) => {
   return await readFile(await download.path());
 };
 try {
-  await mkdir("docs/screens", { recursive: true });
+  await mkdir(process.env.REFLOW_SHOTS ?? "docs/screens", { recursive: true });
   await page.goto(root);
   await see("Why this plan?");
   await page.locator("canvas").waitFor();
+  await page.locator(".boundary:enabled").waitFor({ timeout: 20000 });
   await snap("lab");
   await click("Why this plan?");
   await see("additional simulations");
@@ -39,7 +41,16 @@ try {
   await page.keyboard.press("Escape");
   await click("Preview recovery");
   await snap("recovered");
-  await click("Show incident");
+  const cursor = page.getByLabel("Replay time");
+  await cursor.press("ArrowUp");
+  const order = await page.locator(".orderTip b").first().innerText();
+  await cursor.press("Enter");
+  await see(order + " ·");
+  await page.locator(".orderItem[aria-pressed=true]").waitFor();
+  await click("Locate on map");
+  await btn(order).waitFor();
+  await page.keyboard.press("Escape");
+  await click("Incident");
   await page.getByRole("button", { name: /Payment, .*inspect/ }).click();
   await see("Busy slots");
   await snap("inspect");
@@ -56,8 +67,8 @@ try {
   await click("3D");
   await click("Expand map");
   await page.keyboard.press("Escape");
-  await page.getByRole("switch", { name: /Extend attempt/ }).click();
-  await click("Use best plan");
+  await page.getByRole("button", { name: "Increase Attempt timeout" }).click();
+  await click("Use best preset");
   await tab("Plans");
   await click("Stress-test plans");
   await see("Eight scenarios per plan");
@@ -69,7 +80,7 @@ try {
   await click("Single changes");
   await snap("plans");
   await page.locator(".plain").first().click();
-  await click("Use best plan");
+  await click("Use best preset");
   await tab("Orders");
   await page.getByLabel("Order number").fill("100");
   await see("Order #100");
@@ -78,7 +89,7 @@ try {
   await click("Edit target and budget");
   await page.locator("input[name=budget]").fill("0");
   await click("Find best plan");
-  await see("No plan meets");
+  await see("No preset meets");
   await click("Edit target and budget");
   await page.locator("input[name=budget]").fill("5");
   await click("Find best plan");
@@ -115,7 +126,8 @@ try {
       buffer: buf,
     });
   await see("Why this plan?");
-  await tab("Sandbox");
+  await page.route("**/api/v1/**",route=>route.fulfill({status:503,json:{message:"Testing offline"}}));
+  await tab("Local testbed");
   await see("Runner offline");
   const req = await getFile(() => click("Export run request"));
   request.parse(JSON.parse(req));
@@ -125,6 +137,7 @@ try {
   await click("Checkout retry storm");
   await page.getByText("Inventory bottleneck").click();
   await see("Why this plan?");
+  await page.getByLabel("Timeline metric").selectOption("Order outcomes");
   await snap("inventory");
   await click("Inventory bottleneck");
   await page.getByText("Healthy checkout").click();

@@ -147,6 +147,9 @@ func main() {
 	if err := json.Unmarshal(raw, spec); err != nil {
 		fail(err)
 	}
+	if (spec.Mask == 64) != (spec.Tuning != nil) || spec.Mask < 0 || spec.Mask > 64 || (spec.Tuning != nil && !spec.Tuning.Valid()) {
+		fail(fmt.Errorf("invalid tuned settings or mask"))
+	}
 	if len(spec.Draws) != len(spec.Schedule) || len(spec.Jitter) != len(spec.Schedule) || len(spec.Schedule) == 0 {
 		fail(fmt.Errorf("schedule and draws disagree"))
 	}
@@ -260,7 +263,7 @@ func main() {
 	runtime.ReadMemStats(&ms)
 	writeJSON(filepath.Join(*out, "workers.json"), stats)
 	writeJSON(filepath.Join(*out, "meta.json"), map[string]any{
-		"env": env(), "run": spec.Run, "arm": spec.Arm, "mask": spec.Mask, "orders": len(spec.Schedule),
+		"tuning": spec.Tuning, "env": env(), "run": spec.Run, "arm": spec.Arm, "mask": spec.Mask, "orders": len(spec.Schedule),
 		"wallEpoch": lab.Clock.Wall.Format(time.RFC3339Nano), "timer": probe, "warm": map[string]any{"connections": conns, "ms": warmMs},
 		"dispatch": sum, "clientDoneUs": clientDone, "idleUs": idleAt, "drainUs": idleAt - max(clientDone, lastDeadline),
 		"drainLimitUs": int64(*drainMs) * 1000, "complete": complete, "tracing": spec.Tracing, "spans": spec.Spans,

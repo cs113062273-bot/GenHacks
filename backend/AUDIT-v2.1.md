@@ -1,6 +1,6 @@
 # Reflow v2.1 修正驗收
 
-2026-12-14，台北。查核對象為 [修正指令](../backend_fix_prompt.md) 和 [Claude 的實作紀錄](REMEDIATION.md)。[blind2 原審計](AUDIT-v2.md) 保留原始時間點的結果。
+2026-12-14，台北。查核對象為 [修正指令](specs/backend_fix_prompt.md) 和 [Claude 的實作紀錄](REMEDIATION.md)。[blind2 原審計](AUDIT-v2.md) 保留原始時間點的結果。
 
 **已驗收的範圍包括 v2 修正、fast 等價性及 guided 在缺資料時停止的行為。guided 的比較效果仍未知。** 目前產品提供 v2 搜尋與單對驗證。fast 和 guided 都只供離線評估。使用者按下「Selected plan only」時，系統會驗證自己選的方案一次，與 fast 的跨種子選案和兩對確認不同。
 

@@ -159,8 +159,15 @@ class Experiment:
                     return
                 self.emit(self.job)
 
-            run = runner.run_arm(proj.arm_spec(f"{self.job['id']}-r{t}", arm, m, self.req["input"]),
+            spec = proj.arm_spec(f"{self.job['id']}-r{t}", arm, m, self.req["input"])
+            if m == 64:
+                spec["tuning"] = self.req["tuning"]
+            run = runner.run_arm(spec,
                                  self.root / "arms" / f"r{t}-{arm}", self.cancel, self.profile, self.tail_seed, on_tick=tick)
+            if m == 64:
+                meta = json.loads((self.root / "arms" / f"r{t}-{arm}" / "meta.json").read_text(encoding="utf-8"))
+                if meta.get("tuning") != spec["tuning"]:
+                    raise aggregate.InvalidArm("The service binary did not confirm the tuning. Rebuild the local testbed.")
             wall += time.monotonic() - t0
             cpu += run.cpu_seconds
             rss = max(rss, run.rss_peak)
@@ -180,6 +187,34 @@ class Experiment:
         return torch.tensor([[posterior.logit(*p.group_counts(m)[g]) for g in tab.groups] for m in tab.masks], dtype=posterior.DT)
 
     # ------------------------------------------------------------- main loop
+    def _paired_tuning(self, proj: Projection, tau: float) -> dict:
+        # No posterior, interactions or ranking over masks for a user-specified policy.
+        self.strategy_used = "paired"
+        self.phase = "confirm"
+        order = "AB" if proj.seed % 2 else "BA"
+        self.say("Confirming the exact tuned settings against the incident")
+        m = self.measure(1, 64, order, proj)
+        if self.cancel.is_set():
+            raise runner.Cancelled()
+        before, after = proj.results[0], proj.results[64]
+        analysis = evidence.round_analysis(m.base, m.cand, 64, before, after)
+        trial = {"index": 1, "mask": 64, "phase": "confirm", "baseline": m.base.counts,
+                 "candidate": m.cand.counts, "rescued": analysis["rescued"], "regressed": analysis["regressed"],
+                 "gainCI": analysis["gainCI"], "predictedGain": (after["onTime"] - before["onTime"]) / before["offered"],
+                 "reason": "The selected settings were fixed before this pair. Both arms used the same arrivals and draws."}
+        self.rounds.append({"round": 1, "phase": "confirm", "mask": 64, "table": analysis["table"], "quality": analysis["quality"],
+                            "regressed": [o for o in analysis["orders"] if o["change"] == "regressed"], "regressedIds": analysis["regressedIds"]})
+        quality = m.base.quality["ok"] and m.cand.quality["ok"]
+        verdict, detail, stats = design.verdict(64, [{"base": m.base, "cand": m.cand, "ok": quality}],
+                                                tau, self.req["settings"]["target"], planned=1)
+        decision = {"mask": 64, "verdict": verdict, "detail": detail}
+        evidence.write_json(self.root / "rounds" / "1" / "analysis.json", analysis | {"order": order})
+        evidence.write_json(self.root / "decision.json", decision | {"stats": stats})
+        evidence.write_json(self.root / "lock.json", {"branch": "paired", "tuning": self.req["tuning"]})
+        self.update(status="completed", trials=[trial], decision=decision, message=f"Tuned pair complete · {verdict}")
+        self.finish_manifest(64)
+        return self.job
+
     def run(self) -> dict:
         torch.set_num_threads(TORCH_THREADS)
         req = self.req
@@ -193,6 +228,8 @@ class Experiment:
         p1 = self.projection(1)
         if len(p1.schedule) > MAX_ORDERS:
             raise ValueError(f"The workload has {len(p1.schedule)} orders; the local testbed accepts at most {MAX_ORDERS} per arm.")
+        if "tuning" in req:
+            return self._paired_tuning(p1, tau)
         cands = [m for m in range(64) if cost(m) <= req["settings"]["budget"]]
         tab = posterior.build_table(cands, p1, self.s.options.offset)
         obs = posterior.Obs()
@@ -415,7 +452,7 @@ class Experiment:
                "groups": self.s.groups, "kg": self.s.kg, "device": self.s.device,
                "risk": {"ensemble": self.s.risk, "seeds": self.s.ens_k, "sigmaE": self.s.sigma_e, "stopP": self.s.stop_p,
                         "verifyLeader": self.s.verify_leader, "planRounds": list(ensemble.PLAN_ROUNDS[:self.s.ens_k])},
-               "interaction": evidence.interaction(locked, self.projections[1]) if locked is not None and 1 in self.projections else None}
+               "interaction": evidence.interaction(locked, self.projections[1]) if locked is not None and locked != 64 and 1 in self.projections else None}
         evidence.write_json(self.root / "manifest.json", man)
         if self.light:
             return man

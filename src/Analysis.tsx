@@ -81,7 +81,7 @@ export function Plans({
         <div>
           <h1>Compare plans</h1>
           <p>
-            {list.length} of 64 combinations within budget. The{" "}
+            {list.length} of 64 preset combinations within budget. The{" "}
             {settings.target}% target applies overall and to each nonempty
             surge.
           </p>
@@ -378,6 +378,7 @@ function Waterfall({
   );
 }
 export function Orders({
+  initialOrder,
   target,
   replaying,
   restore,
@@ -389,6 +390,7 @@ export function Orders({
   success,
   choose,
 }: {
+  initialOrder?: number;
   options: Result[];
   target: number;
   replaying?: boolean;
@@ -410,16 +412,24 @@ export function Orders({
   const gap = Math.ceil((affected.offered * target) / 100) - affected.onTime;
   const groupName = worst ? "Surge " + worst : "All orders";
   const [filter, setFilter] = useState(
-      replaying && gap > 0
-        ? "Worst group misses"
-        : replaying && b.result.offered > b.result.onTime
-          ? "Missed with plan"
-          : diff.rescued
-            ? "Rescued"
-            : "All",
+      initialOrder !== undefined
+        ? "All"
+        : replaying && gap > 0
+          ? "Worst group misses"
+          : replaying && b.result.offered > b.result.onTime
+            ? "Missed with plan"
+            : diff.rescued
+              ? "Rescued"
+              : "All",
     ),
     [query, setQuery] = useState(""),
-    [index, setIndex] = useState(-1);
+    [index, setIndex] = useState(initialOrder ?? -1);
+  useEffect(() => {
+    if (initialOrder !== undefined)
+      document
+        .querySelector(".orderItem[aria-pressed=true]")
+        ?.scrollIntoView({ block: "center" });
+  }, [initialOrder]);
   const get = (i: number) =>
     a.orders[i].done
       ? b.orders[i].done
@@ -435,7 +445,7 @@ export function Orders({
         (filter === "Worst group misses" &&
           b.orders[o.id].done === null &&
           (worst === 0 || wave(o.at) === worst - 1)) ||
-        (filter === "Always missed" &&
+        (filter === "Missed by all presets" &&
           options.length &&
           !options.some((r) => success[r.mask][o.id])) ||
         get(o.id) === filter) &&
@@ -513,7 +523,7 @@ export function Orders({
                 "Worst group misses",
                 "Missed",
                 "On time",
-                "Always missed",
+                "Missed by all presets",
               ].map((f) => (
                 <option key={f}>{f}</option>
               ))}
@@ -541,7 +551,7 @@ export function Orders({
               <h2>
                 Order #{order.id + 1} · {get(order.id)}
               </h2>
-              <button className="outline" onClick={() => show(order.at)}>
+              <button className="outline" onClick={() => show(order.id)}>
                 <ArrowLeft />
                 Locate on map
               </button>
@@ -555,7 +565,7 @@ export function Orders({
                 {alternatives.length ? (
                   <>
                     <span>
-                      {alternatives.length} of {options.length} eligible plans
+                      {alternatives.length} of {options.length} eligible presets
                       get this order through. Cheapest option ·{" "}
                       {planName(alternatives[0].mask)}
                     </span>
@@ -567,7 +577,7 @@ export function Orders({
                     </button>
                   </>
                 ) : (
-                  "This order misses its deadline in every plan within budget."
+                  "This order misses its deadline in every preset within budget."
                 )}
               </div>
             )}

@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 import { Download, Play, Check, ChevronRight } from "lucide-react";
-import type { Config, Input } from "../contracts/wire";
-import { Modal, planName } from "./common";
+import type { Input } from "../contracts/wire";
+import { planOf, policyKey, policyOf, type Lab, type Policy } from "./engine";
+import { Repair } from "./RepairPanel";
+import { Harden } from "./Harden";
+import { Modal, planName, labName } from "./common";
 import { download } from "./Sandbox";
-import { initial } from "./engine";
+import { initial, arrivals } from "./engine";
+import opening from "../docs/evidence/seed-271/opening.json";
 import measured from "../docs/evidence/seed-271/boundary.json";
 
 type Pair = (typeof measured.pairs)[number];
 // Earlier testbed pairs for the lab's opening case, shown only when the lab holds exactly that case.
-function evidenceFor(c: Config, x: number[] | undefined) {
+function evidenceFor(c: Lab, x: number[] | undefined) {
   const same =
+    !c.policy &&
     (Object.keys(initial) as (keyof Input)[]).every(
       (k) => JSON.stringify(c.input[k]) === JSON.stringify(initial[k]),
     ) &&
@@ -21,6 +26,8 @@ function evidenceFor(c: Config, x: number[] | undefined) {
 }
 import {
   describe,
+  shift,
+  planningSeeds,
   sentence,
   factors,
   zero,
@@ -37,17 +44,20 @@ export type BoundaryState = {
   repair?: (Holding & { atCounterexample: number }) | null;
   progress?: number;
 };
-export const boundaryKey = (c: Config) =>
-  JSON.stringify([c.input, c.mask, c.settings.target]);
+export const boundaryKey = (c: Lab) =>
+  JSON.stringify([c.input, c.policy ? policyKey(c.policy) : c.mask, c.settings.target]);
 
 // One worker per configuration: the plan's boundary first, then every plan's margin for the frontier.
-export function useBoundary(c: Config | undefined) {
+const openingKey = JSON.stringify([opening.input,opening.boundary.mask,opening.target]);
+const openingState:BoundaryState={ key: openingKey, boundary: opening.boundary, replay:null };
+export function useBoundary(c: Lab | undefined, showFrontier=false) {
   const [state, setState] = useState<BoundaryState>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!c) return;
     const key = boundaryKey(c);
     setFailed(false);
+    if(key===openingKey&&!showFrontier)return;
     const id = setTimeout(() => {
       const w = new Worker(new URL("./boundary.worker.ts", import.meta.url), {
         type: "module",
@@ -71,16 +81,17 @@ export function useBoundary(c: Config | undefined) {
       w.onerror = () => setFailed(true);
       w.postMessage({
         input: c.input,
-        mask: c.mask,
+        mask: planOf(c),
+        showFrontier,
         target: c.settings.target,
       });
       cleanup = () => w.terminate();
     }, 400);
     let cleanup = () => clearTimeout(id);
     return () => cleanup();
-  }, [c && boundaryKey(c)]);
+  }, [c && boundaryKey(c), showFrontier]);
   return {
-    state: c && state?.key === boundaryKey(c) ? state : undefined,
+    state: c && state?.key === boundaryKey(c) ? state : c&&boundaryKey(c)===openingKey?openingState:undefined,
     failed,
   };
 }
@@ -122,11 +133,16 @@ export function BoundarySummary({
   return (
     <button
       className="boundary"
+      title="Failure boundary"
       onClick={open}
       disabled={!b}
       aria-haspopup="dialog"
     >
-      <span>Failure boundary</span>
+      <span>
+        {b?.counterexample && b.base >= 0.5
+          ? "Break this plan"
+          : "Failure boundary"}
+      </span>
       <b
         className={
           !b ? "" : b.margin === null ? "gain" : b.margin < 0.25 ? "loss" : ""
@@ -141,11 +157,124 @@ export function BoundarySummary({
               : b.margin === null
                 ? "No joint break found"
                 : w
-                  ? `Risk at ${w.short}`
+                  ? w.short
                   : "Multiple factors"}
       </b>
       <ChevronRight />
     </button>
+  );
+}
+
+function Pressure({
+  config,
+  x,
+  replay,
+}: {
+  config: Lab;
+  x: number[];
+  replay: (input: Input,plan?:Policy) => void;
+}) {
+  const [level, setLevel] = useState(10);
+  const [columns, setColumns] = useState<number[][]>([]);
+  const [error, setError] = useState(false);
+  const key = boundaryKey(config);
+  useEffect(() => {
+    const worker = new Worker(
+      new URL("./pressure.worker.ts", import.meta.url),
+      { type: "module" },
+    );
+    worker.onmessage = ({ data }) =>
+      setColumns((old) => {
+        const next = old.slice();
+        next[data.step] = data.rates;
+        return next;
+      });
+    worker.onerror = () => setError(true);
+    worker.postMessage({ config, x });
+    return () => worker.terminate();
+  }, [key, JSON.stringify(x)]);
+  if (error)
+    return <p>Stress sweep unavailable. See the computed boundary below.</p>;
+  const column = columns[level];
+  const passed = (v: number) => v * 100 + 1e-9 >= config.settings.target;
+  const misses = column?.filter((v) => !passed(v)).length;
+  const change = x.map((v) => (v * level) / 10);
+  const text = describe(config.input, change)
+    .filter((d) => d.from !== d.to)
+    .map((d) => d.short)
+    .join(" · ");
+  const worst = column?.indexOf(Math.min(...column));
+  return (
+    <div className="stressPair"><section className="pressure">
+      <div className="row">
+        <h3>Turn up the pressure</h3>
+        <span role="status">
+          {column ? (
+            <>
+              <b className="gain">{24 - misses} pass</b> ·{" "}
+              <b className="loss">{misses} miss</b>
+            </>
+          ) : (
+            "Simulating…"
+          )}
+        </span>
+      </div>
+      <p>
+        24 planning draws. Select a column to replay its worst run.
+      </p>
+      <div className="sweep" role="group" aria-label="Stress levels">
+        {Array.from({ length: 11 }, (_, k) => (
+          <button
+            key={k}
+            aria-pressed={level === k}
+            aria-label={
+              `Stress step ${k} of 10` +
+              (columns[k] ? `, ${columns[k].filter(passed).length} pass` : "")
+            }
+            onClick={() => setLevel(k)}
+          >
+            {Array.from({ length: 24 }, (_, j) => (
+              <i
+                key={j}
+                className={
+                  !columns[k] ? "" : passed(columns[k][j]) ? "pass" : "miss"
+                }
+              />
+            ))}
+          </button>
+        ))}
+      </div>
+      <input
+        aria-label="Stress level"
+        type="range"
+        min={0}
+        max={10}
+        value={level}
+        onChange={(e) => setLevel(+e.target.value)}
+      />
+      <div className="row">
+        <small>Original load</small>
+        <small>Breaking change</small>
+      </div>
+      <p>{text || "Original workload"}</p>
+      <button
+        className="primary"
+        disabled={!column}
+        onClick={() => {
+          const s = shift(config.input, change);
+          replay({
+            ...s,
+            arrivals: arrivals(s),
+            seed: planningSeeds(config.input.seed)[worst],
+          });
+        }}
+      >
+        <Play />
+        {misses ? "Replay a missed draw" : "Replay the lowest passing draw"}
+        {column && " · " + (column[worst] * 100).toFixed(2) + "% worst group"}
+      </button>
+    </section>
+    <Repair config={config} x={x} step={level} replay={replay}/></div>
   );
 }
 
@@ -156,12 +285,13 @@ export function BoundaryDialog({
   replay,
   use,
 }: {
-  config: Config;
+  config: Lab;
   state: BoundaryState;
   close: () => void;
-  replay: (input: Input) => void;
-  use: (mask: number) => void;
+  replay: (input: Input,plan?:Policy) => void;
+  use: (plan: number | Policy) => void;
 }) {
+  const [explore,setExplore]=useState(false);
   const b = state.boundary,
     cx = b.counterexample,
     target = c.settings.target;
@@ -169,7 +299,10 @@ export function BoundaryDialog({
   const evidence = evidenceFor(c, cx?.x);
   return (
     <Modal title="Failure boundary" close={close}>
-      <h3>{planName(c.mask)}</h3>
+      <h3>{labName(c)}{state.key===openingKey&&" · Saved simulation"}</h3>
+      {cx && changes.length > 0 && (
+        <Pressure config={c} x={cx.x} replay={replay} />
+      )}
       <p>
         At the original load, <b>{draws(b.base)} of 24</b> draws meet the{" "}
         {target}% target.
@@ -184,7 +317,7 @@ export function BoundaryDialog({
         <div className="counterexample">
           <h3>
             {changes.length
-              ? "Combined stress test"
+              ? "Breaking change"
               : "Failure at the original load"}
           </h3>
           {changes.length ? (
@@ -207,7 +340,7 @@ export function BoundaryDialog({
                 ? "Reducing any changed factor by one input step brings misses below 90%."
                 : "The budget ran out before every smaller step was checked.")}
           </p>
-          {state.replay && (
+          {state.replay && changes.length === 0 && (
             <button className="outline" onClick={() => replay(state.replay!)}>
               <Play />
               Replay a missed draw in the lab
@@ -250,7 +383,7 @@ export function BoundaryDialog({
                 </tbody>
               </table>
               <small>
-                Worst cohort of the plan arm in pairs measured for this case on
+                Worst group of the plan arm in pairs measured for this case on
                 rounds that no trial, label or planning draw uses. Source:
                 docs/evidence/seed-271/boundary.json.
               </small>
@@ -259,36 +392,18 @@ export function BoundaryDialog({
         </div>
       )}
       {!cx && <p>No tested condition caused 90% of draws to miss.</p>}
-      {cx && state.front && (
-        <div className="boundaryFix">
-          <b>{state.repair ? "Repair found" : "No qualifying repair"}</b>
-          {state.repair ? (
-            <>
-              <p>
-                {planName(state.repair.mask)} costs {state.repair.cost} points
-                {state.repair.cost > c.settings.budget ? " (over budget)" : ""}.
-                It passes {draws(state.repair.base)}/24 at the original load and{" "}
-                {draws(state.repair.atCounterexample)}/24 under stress.
-              </p>
-              {state.repair.cost <= c.settings.budget && (
-                <button
-                  className="link"
-                  onClick={() => use(state.repair!.mask)}
-                >
-                  Use repair <ChevronRight />
-                </button>
-              )}
-            </>
-          ) : (
-            <p>
-              None of the 64 plans passes at least 22 of 24 draws at both loads.
-            </p>
-          )}
-          <a className="link" href="#real" onClick={close}>
-            See repairs measured on Online Boutique <ChevronRight />
-          </a>
-        </div>
-      )}
+      <details className="presetDetails" onToggle={e=>setExplore(e.currentTarget.open)}><summary>Explore other stress levels and costs</summary>{explore&&<Harden
+        input={c.input}
+        target={target}
+        current={c.policy ?? policyOf(c.mask)}
+        budget={c.settings.budget}
+        use={use}
+      />}</details>
+      <a className="link toReal" href="#real" onClick={close}>
+        See a separate experiment on Online Boutique <ChevronRight />
+      </a>
+      <details className="presetDetails">
+        <summary>Preset combinations under stress</summary>
       <h3>Headroom of each factor alone</h3>
       <table>
         <thead>
@@ -322,13 +437,12 @@ export function BoundaryDialog({
         </p>
       ) : (
         <>
-          <table>
+          <table className="frontier">
             <thead>
               <tr>
-                <th>Plan</th>
+                <th>Plan · most draws miss once</th>
                 <th>Cost</th>
                 <th>Draws met</th>
-                <th>Most draws miss once</th>
                 <th />
               </tr>
             </thead>
@@ -337,25 +451,27 @@ export function BoundaryDialog({
                 .filter((h) => h.base >= 0.5)
                 .map((h) => (
                   <tr key={h.mask}>
-                    <td>{planName(h.mask)}</td>
+                    <td>
+                      <b>{planName(h.mask)}</b>
+                      <small>
+                        {h.margin === null
+                          ? "No joint break found"
+                          : h.margin === 0
+                            ? "Already misses"
+                            : uniformText(c.input, h.margin)}
+                      </small>
+                    </td>
                     <td>{h.cost}</td>
                     <td>{draws(h.base)} / 24</td>
                     <td>
-                      {h.margin === null
-                        ? "No joint break found"
-                        : h.margin === 0
-                          ? "Already"
-                          : uniformText(c.input, h.margin)}
-                    </td>
-                    <td>
-                      {h.mask === c.mask ? (
+                      {h.mask === c.mask && !c.policy ? (
                         <span className="gain">
                           <Check />
                           Current
                         </span>
                       ) : (
-                        <button className="link" onClick={() => use(h.mask)}>
-                          Use
+                        <button className="link" disabled={h.cost>10} onClick={() => use(h.mask)}>
+                          {h.cost>10?"Over limit":h.cost>c.settings.budget?"Raise to "+h.cost+" & use":"Use"}
                         </button>
                       )}
                     </td>
@@ -365,12 +481,11 @@ export function BoundaryDialog({
           </table>
         </>
       )}
+      </details>
       <p className="stressInfo">
-        Simulation over 24 planning draws that no measured trial uses. The
-        stress box worsens traffic and surges up to 50%, surge latencies up to
-        60% and errors up to 12 points. A breaking change is a constructed
-        condition, not a forecast of how often it occurs. Replay it, then run
-        the selected plan on Sandbox to measure it on the local testbed.
+        The sweep uses 24 planning draws. The repair must pass at least 22 of 24 at both loads on each of two selection sets. Its paired check uses separate rounds 501–524. Green passes, orange misses. The default pair starts at the current plan’s lowest rate. Traffic and surges can rise up to
+        50%, surge latencies up to 60% and errors up to 12 points. A breaking
+        change is a stress test, not a forecast.
       </p>
       <button
         className="link"
@@ -381,7 +496,7 @@ export function BoundaryDialog({
             config: c,
             boundary: b,
             frontier: state.front ?? null,
-            repair: state.repair ?? null,
+            presetRepair: state.repair ?? null,
           })
         }
       >

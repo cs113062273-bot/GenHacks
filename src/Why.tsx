@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Download } from "lucide-react";
 import type { Config } from "../contracts/wire";
 import { actions, meets, worst, type Result } from "./engine";
@@ -73,16 +73,16 @@ export function Why({
           ? cheaper.filter((r) => meets(r, target)).length +
             " of " +
             cheaper.length +
-            " cheaper combinations meet it."
-          : "There is no cheaper plan."}
+            " cheaper preset combinations meet it."
+          : "There is no cheaper preset."}
       </p>
       {!meets(chosen, target) && (
         <p className="stressInfo">
           {Number.isFinite(minCost)
-            ? "The cheapest passing plan costs " + minCost + " points."
+            ? "The cheapest passing preset costs " + minCost + " points."
             : "Even with unlimited points, none of the 64 plans passes."}{" "}
-          {never} orders miss in every plan within budget. Inspect them under
-          Orders → Always missed.
+          {never} orders miss in every preset within budget. Inspect them under
+          Orders → Missed by all presets.
         </p>
       )}
       <table>

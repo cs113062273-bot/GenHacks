@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   FlaskConical,
   RefreshCw,
   Download,
   ArrowRight,
   LoaderCircle,
+  FolderOpen,
 } from "lucide-react";
 import {
   job,
@@ -15,11 +16,13 @@ import {
   FAST_CONFIRMS,
   FAST_TRIALS,
   type Job,
-  type Config,
   type Trial,
 } from "../contracts/wire";
-import { rate, worst, cost, validateConfig, type Result } from "./engine";
-import { planName, pct, signed } from "./common";
+import { rate, worst, cost, policyName, policyCost, rowCost, rowDetail, settingRows, validateConfig, type Lab, type Result } from "./engine";
+import savedSearch from "../docs/evidence/seed-271/search.json";
+import savedFast from "../docs/evidence/seed-271/fast.json";
+import { planName, labName, pct, signed } from "./common";
+const MeasuredRepair=lazy(()=>import("./MeasuredRepair"));
 export function download(name: string, data: unknown) {
   const url = URL.createObjectURL(
     new Blob(
@@ -67,10 +70,12 @@ export function validateJob(raw: unknown) {
   const j = parsed.data,
     r = j.request;
   validateConfig(r);
+  if ("tuning" in r && policyCost(r.tuning)>r.settings.budget+1e-9) throw Error("Tuning exceeds budget.");
   const invalid = j.trials.some((t, i) => {
     const a = t.baseline,
       b = t.candidate;
     return (
+      (t.mask===64)!==("tuning" in r) || (t.mask===64 && t.phase!=="confirm") ||
       t.index !== i + 1 ||
       t.index > r.trials ||
       a.offered !== b.offered ||
@@ -258,7 +263,7 @@ function DecisionEvidence({ report }: { report: Job }) {
     <section className="decisionEvidence" aria-label="Decision evidence">
       <div className="decisionTitle" data-verdict={verdict}>
         <strong>{verdict}</strong>
-        <span>{planName(mask)}</span>
+        <span>{"tuning" in request ? policyName(request.tuning) : planName(mask)}</span>
       </div>
       {request.policy !== "paired" && (
         <div className="planDelta">
@@ -274,7 +279,7 @@ function DecisionEvidence({ report }: { report: Job }) {
           </span>
         </div>
       )}
-      <table aria-label="Confirmation results by cohort">
+      <table aria-label="Confirmation results by group">
         <thead>
           <tr>
             <th scope="col">Target {target}%</th>
@@ -347,7 +352,7 @@ function Evidence({ trial: t }: { trial: Trial }) {
     <details id={`trial-${t.index}`}>
       <summary>
         #{t.index} · {t.phase === "test" ? "Search" : "Confirmation"} ·{" "}
-        {planName(t.mask)} <b>{signed(t.rescued - t.regressed)} on time</b>
+        {t.mask===64?"Tuned plan":planName(t.mask)} <b>{signed(t.rescued - t.regressed)} on time</b>
       </summary>
       <p>{t.reason}</p>
       <table>
@@ -397,15 +402,47 @@ function Evidence({ trial: t }: { trial: Trial }) {
     </details>
   );
 }
+function RecordedComparison() {
+  const [pair] = useState(() =>
+    matchReports([validateJob(savedSearch), validateJob(savedFast)]),
+  );
+  const [selected, choose] = useState(pair[0]);
+  const [search, fast] = pair;
+  const caught =
+    fast.decision!.verdict === "supported" &&
+    search.decision!.verdict !== "supported";
+  return (
+    <>
+      <h2>
+        {caught
+          ? "Fast check passed this plan. Adaptive search found a surge where it fell short."
+          : "Adaptive search and fast check on the same workload"}
+      </h2>
+      <p>
+        Recorded on this testbed · Checkout retry storm · Seed{" "}
+        {selected.request.input.seed}
+      </p>
+      <ReportComparison pair={pair} selected={selected} choose={choose} />
+      <DecisionEvidence report={selected} />
+      {selected.trials.map((t) => (
+        <Evidence key={selected.id + t.index} trial={t} />
+      ))}
+    </>
+  );
+}
+
 export function Sandbox({
   config,
   result,
   adopt,
 }: {
-  config: Config;
+  config: Lab;
   result: Result;
-  adopt: (c: Config) => void;
+  adopt: (c: Lab) => void;
 }) {
+  const [showReceipts,setShowReceipts]=useState(false);
+  const [tunedReady, setTunedReady] = useState(false);
+  const { policy: tuned, ...wire } = config;
   const [ready, setReady] = useState<boolean>(),
     [note, setNote] = useState("Checking local runner…"),
     [err, setErr] = useState(""),
@@ -421,9 +458,9 @@ export function Sandbox({
     [comparison, setComparison] = useState<[Job, Job]>(),
     [offline, setOffline] = useState(false);
   const [rev, setRev] = useState(0);
-  const req = request.parse({
+  const req = request.parse(tuned ? {version:"reflow.v1",input:wire.input,settings:wire.settings,mask:64,tuning:tuned,policy:"paired",trials:1} : {
     version: "reflow.v1",
-    ...config,
+    ...wire,
     policy,
     trials: policy === "paired" ? 1 : policy === "fast" ? FAST_TRIALS : trials,
   });
@@ -443,9 +480,9 @@ export function Sandbox({
           setNote(message(e));
         }
       });
-    runnerPolicies().then((policies) => {
-      if (live) setOffered(policies);
-    });
+    api("capabilities").then(d=>capabilities.parse(d)).then(d=>{
+      if(live){setOffered(d.policies);setTunedReady(!!d.tunedPair)}
+    }).catch(()=>{if(live){setOffered([]);setTunedReady(false)}});
     return () => {
       live = false;
     };
@@ -488,6 +525,7 @@ export function Sandbox({
         ),
       );
       setReport(j);
+      setShowReceipts(false);
       setId(j.id);
       setComparison(undefined);
       setOffline(false);
@@ -501,20 +539,21 @@ export function Sandbox({
   }
   return (
     <section className="page sandbox">
-      <h1>Sandbox verification</h1>
+      <h1>Local testbed</h1>
       <p>
-        Replay the same traffic against isolated local services. Each trial
-        measures the incident and one plan.
+        Six real HTTP services on this machine. Each trial replays the same
+        traffic through the incident and one plan.
       </p>
       <div className="sandboxGrid">
         <section>
           <h3>Simulation to test</h3>
-          <h2>{planName(config.mask)}</h2>
+          <h2>{tuned?"Tuned checkout":labName(config)}</h2>
+          {tuned&&<div className="diffs runDiff">{settingRows.filter(r=>rowCost(tuned,r.key)>1e-9).map(r=><div key={r.key}><span>{r.title}</span><b>{rowDetail(tuned,r.key)}</b></div>)}</div>}
           <p>
             {result.offered} orders · {pct(rate(result))} on time ·{" "}
-            {pct(worst(result))} worst cohort
+            {pct(worst(result))} worst group
           </p>
-          <div className="seg">
+          {tuned ? <p className="tunedNote">One paired trial against the incident. Both arms use the same traffic and service draws.</p> : <><div className="seg">
             <button
               aria-pressed={policy === "search"}
               onClick={() => setPolicy("search")}
@@ -561,8 +600,8 @@ export function Sandbox({
               </select>
             </label>
           ) : (
-            <p>One independent paired confirmation.</p>
-          )}
+            <p>One paired confirmation.</p>
+          )}</>}
           <div className="row">
             <b>
               {ready
@@ -583,9 +622,11 @@ export function Sandbox({
             </button>
           </div>
           <p role="status">{note}</p>
+          {tuned && ready && !tunedReady && <p>This runner has no tuned trials. Rebuild with backend/setup.ps1 and restart.</p>}
           {ready &&
+            (!tuned || tunedReady) &&
             (!active(report) || offline) &&
-            (policy !== "fast" || fastOk) && (
+            (tuned || policy !== "fast" || fastOk) && (
               <button
                 disabled={busy}
                 className="primary"
@@ -602,9 +643,15 @@ export function Sandbox({
             <Download />
             Export run request
           </button>
+          {(!tuned||report)&&!showReceipts&&(!active(report)||offline)&&<button className="link recordedLink" onClick={()=>setShowReceipts(true)}>Explore three measured pool sizes <ArrowRight/></button>}
           <label className="file">
             Open a report or compare two
+            <span className="outline pick">
+              <FolderOpen />
+              Choose JSON reports
+            </span>
             <input
+              className="visually-hidden"
               type="file"
               accept=".json"
               multiple
@@ -625,7 +672,8 @@ export function Sandbox({
                       reports.length === 2 ? matchReports(reports) : undefined;
                     setComparison(pair);
                     setReport(pair?.[0] ?? reports[0]);
-                    setOffline(true);
+                    setShowReceipts(false);
+                  setOffline(true);
                     setErr("");
                   } catch (e) {
                     setErr(message(e));
@@ -664,14 +712,21 @@ export function Sandbox({
           )}
         </section>
         <section>
-          {!report ? (
-            <>
-              <h2>Measured results</h2>
-              <p>
-                Run an experiment or open its JSON report to compare predicted
-                and measured gains.
-              </p>
-            </>
+          {showReceipts || (!report&&tuned) ? <>
+          {(report||!tuned)&&<button className="link" onClick={()=>setShowReceipts(false)}>Back to {report?"last report":"experiments"}</button>}
+          <Suspense fallback={<p>Loading measured orders…</p>}><MeasuredRepair config={config} download={download} adopt={adopt}/></Suspense></> : !report ? (
+            ready === false ? (
+              <RecordedComparison />
+            ) : (
+              <>
+                <h2>Measured results</h2>
+                <p>
+                  Run an experiment or open a JSON report to compare predicted
+                  and measured gains.
+                </p>
+                <button className="link" onClick={()=>setShowReceipts(true)}>Explore a recorded repair <ArrowRight/></button>
+              </>
+            )
           ) : (
             <>
               <div className="row">
@@ -730,7 +785,8 @@ export function Sandbox({
                       adopt({
                         input: report.request.input,
                         settings: report.request.settings,
-                        mask: report.decision!.mask,
+                        mask: report.decision!.mask===64?0:report.decision!.mask,
+                        policy:"tuning" in report.request?report.request.tuning:undefined,
                       })
                     }
                   >

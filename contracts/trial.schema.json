@@ -10,7 +10,7 @@
     "mask": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 63
+      "maximum": 64
     },
     "phase": {
       "type": "string",

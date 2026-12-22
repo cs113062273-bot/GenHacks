@@ -26,6 +26,7 @@ import {
   type Run,
   type Frame,
 } from "./engine";
+import { OrderLegend, OrderReplay } from "./OrderReplay";
 import type { createScene, Point } from "./scene";
 
 export function useSize() {
@@ -95,6 +96,7 @@ const edges = [
 const icons = [Network, ShoppingCart, Box, CreditCard, Database, Server];
 export function Graph({
   run,
+  preview,
   frame,
   playing,
   focus,
@@ -103,6 +105,7 @@ export function Graph({
   expand,
 }: {
   run: Run;
+  preview: boolean;
   frame: Frame;
   playing: boolean;
   focus: number | null;
@@ -118,15 +121,15 @@ export function Graph({
   const drag = useRef<number[]>([]);
   const planar = flat || failed;
   const size = Math.min(w / 955, h / 475, 1.36) * zoom;
-  const cap = capacities(run.result.mask);
+  const cap = capacities(run.result.policy);
   const depths = frame.queues.map((q, i) => Math.min(6, Math.ceil(q / cap[i])));
   const pts = [
-    [0.109, 0.59],
-    [0.324, 0.435],
-    [0.506, 0.215],
-    [0.596, 0.675],
-    [0.818, 0.215],
-    [0.851, 0.646],
+    [0.109, 0.57],
+    [0.315, 0.412],
+    [0.528, 0.258],
+    [0.59, 0.68],
+    [0.824, 0.245],
+    [0.862, 0.646],
   ].map(([x, y], i) => ({
     x: w * (0.5 + (x - 0.5) * zoom) + offset[0],
     y:
@@ -135,16 +138,21 @@ export function Graph({
       (i === 2 || i === 4
         ? planar
           ? 0
-          : Math.max(0, (depths[i] - 2) * size * 10)
+          : Math.max(0, (depths[i] - 1) * size * 8.5)
         : 0),
   }));
+  const retries = [2, 3].filter(
+    (i) => frame.retry[i] >= 2 && frame.retry[i] >= frame.calls[i] * 0.4,
+  );
   const reset = () => {
     setZoom(1);
     setOffset([0, 0]);
   };
   return (
     <div
-      className={"graph" + (playing ? " playing" : "")}
+      className={
+        "graph" + (playing ? " playing" : "") + (preview ? " planned" : "")
+      }
       ref={ref}
       role="group"
       tabIndex={0}
@@ -197,43 +205,72 @@ export function Graph({
             hot = depths[j] >= 4;
           const dx = b.x - a.x,
             dy = b.y - a.y;
-          const d = `M${a.x},${a.y} c${dx * 0.44},${dy * 0.01} ${dx * 0.56},${dy * 0.99} ${dx},${dy}`;
+          const d = `M${a.x},${a.y} c${dx * 0.44},0 ${dx * 0.56},${dy} ${dx},${dy}`;
           const color = hot
-            ? "#f35b28"
-            : frame.calls[j]
-              ? "#5998bd"
-              : "#b8c6d1";
+            ? "#ff5215"
+            : !frame.calls[j]
+              ? "#a9b8ca"
+              : preview
+                ? "#009b7d"
+                : "#3487c5";
           const raised = focus === i || focus === j;
+          const width = Math.max(9, size * (raised ? 19 : 15));
           return (
-            <g key={j} opacity={focus === null || raised ? 1 : 0.32}>
-              <path d={d} stroke="#dce5eb" strokeWidth={11} fill="none" />
-              <path d={d} stroke="white" strokeWidth={8} fill="none" />
+            <g
+              key={j}
+              opacity={focus === null || raised ? 1 : 0.32}
+              fill="none"
+            >
+              <path
+                d={d}
+                stroke="#708ca9"
+                opacity=".26"
+                transform={`translate(0,${5 * size})`}
+                strokeWidth={width + 3}
+              />
+              <path d={d} stroke="#9eb1c3" strokeWidth={width + 2} />
+              <path d={d} stroke="#fff" strokeWidth={width} />
               <path
                 d={d}
                 stroke={color}
-                opacity=".43"
-                strokeWidth={raised ? 6 : 4}
-                fill="none"
+                opacity=".29"
+                strokeWidth={width - 4}
               />
               {frame.calls[j] > 0 && (
                 <path
                   className="flow"
                   d={d}
                   pathLength="100"
-                  strokeDasharray={frame.calls[j] > 10 ? "3 7" : "3 17"}
+                  strokeDasharray={frame.calls[j] > 10 ? "4 6" : "4 16"}
+                  strokeDashoffset="2"
                   strokeLinecap="round"
                   stroke={color}
-                  strokeWidth="4"
-                  fill="none"
+                  strokeWidth={width * 0.45}
                 />
               )}
+            </g>
+          );
+        })}
+        {retries.map((j) => {
+          const a = pts[1],
+            b = pts[j],
+            dir = j === 3 ? 1 : -1;
+          const d = `M${a.x},${a.y} C${a.x - w * 0.19 * zoom},${a.y + dir * h * 0.28 * zoom} ${a.x + w * 0.04 * zoom},${b.y + dir * h * (j === 3 ? 0.32 : 0.2) * zoom} ${b.x},${b.y}`;
+          return (
+            <g
+              key={j}
+              opacity={focus === null || focus === 1 || focus === j ? 1 : 0.3}
+              fill="none"
+            >
+              <path d={d} stroke="#ffd3b8" strokeWidth={8 * size} />
               <path
-                transform={`translate(${a.x + dx * 0.5} ${a.y + dy * 0.5}) rotate(${(Math.atan2(dy * 1.65, dx) * 180) / Math.PI})`}
-                d="M-3 -5L3 0L-3 5"
-                stroke={color}
-                strokeWidth={3}
-                fill="none"
-                strokeLinejoin="round"
+                className="flow"
+                d={d}
+                pathLength="100"
+                strokeDasharray="2 3"
+                strokeLinecap="round"
+                stroke="#f35919"
+                strokeWidth={4 * size}
               />
             </g>
           );
@@ -243,10 +280,10 @@ export function Graph({
             key={i}
             cx={p.x}
             cy={p.y + 7 * size}
-            rx={73 * size}
-            ry={37 * size}
+            rx={planar ? 34 : 76 * size}
+            ry={planar ? 26 : 42 * size}
             style={{ filter: "blur(10px)" }}
-            opacity={depths[i] >= 4 ? 0.36 : 0.24}
+            opacity={depths[i] >= 4 ? 0.48 : 0.31}
             fill={depths[i] >= 4 ? "#ee6334" : "#4a6376"}
           />
         ))}
@@ -262,7 +299,7 @@ export function Graph({
           Icon = icons[i],
           q = frame.queues[i];
         const above =
-          (i >= 4 ? 90 : 72) * size + (planar ? 0 : depths[i] * 8.5 * size);
+          (i >= 4 ? 90 : 104) * size + (planar ? 0 : depths[i] * 8.5 * size);
         return (
           <button
             className={
@@ -291,7 +328,7 @@ export function Graph({
               className="nodeText"
               style={{
                 top: planar
-                  ? 64
+                  ? 62
                   : i === 4 && depths[4] + depths[5] >= 4
                     ? -13
                     : 24 + 44 * size,
@@ -299,8 +336,8 @@ export function Graph({
                   30 +
                   (!planar && i === 4 && depths[4] + depths[5] >= 4
                     ? Math.min(w - x - 48, 76 * size + 49)
-                    : !planar && i === 2 && depths[2] + depths[3] >= 7
-                      ? -34 * size
+                    : !planar && i === 2
+                      ? -Math.min(58 * size, w * 0.055 * zoom)
                       : 0),
               }}
             >
@@ -310,24 +347,24 @@ export function Graph({
                 {q ? q + " queued" : frame.calls[i] * 4 + " calls/s"}
               </span>
             </span>
-            {frame.retry[i] > 1 &&
-              (i === 3 || i === 2) &&
-              frame.retry[i] >= frame.calls[i] * 0.4 && (
-                <span
-                  className="retry"
-                  title="Retries in the last 250 ms"
-                  style={{
-                    left: 30 + (i === 3 ? 1 : -1) * (70 * size + 52),
-                    bottom: planar ? 39 : 24 + above * 0.51,
-                  }}
-                >
-                  <Repeat2 size={15} />
-                  {frame.retry[i]} retries
-                </span>
-              )}
           </button>
         );
       })}
+      {retries.map((i) => (
+        <button
+          key={i}
+          className="retry"
+          style={{
+            left: pts[1].x + w * zoom * (i === 3 ? 0.052 : -0.065),
+            top: pts[1].y + h * zoom * (i === 3 ? 0.403 : -0.245),
+          }}
+          title={services[i] + " retries in the last 250 ms"}
+          onClick={() => select(i)}
+        >
+          <Repeat2 />
+          {frame.retry[i]} retries
+        </button>
+      ))}
       <div className="maptools">
         {!failed && (
           <button
@@ -366,13 +403,14 @@ export function Graph({
         </button>
       </div>
       <div className="key">
-        <i /> Flowing <i className="congested" /> Congested{" "}
-        <span>{planar ? "" : "Layers show queue depth"}</span>
+        <i /> {preview ? "With plan" : "Incident"} <i className="congested" />{" "}
+        Congested <span>{planar ? "" : "Layers show queue depth"}</span>
       </div>
     </div>
   );
 }
-export type Metric = "Retries" | "On-time orders" | "Queue depth";
+export type Metric =
+  "Order outcomes" | "Retries" | "On-time orders" | "Queue depth";
 function series(frames: Frame[], metric: Metric) {
   return frames.map((_, i) => {
     const part = frames.slice(Math.max(0, i - 3), i + 1);
@@ -395,6 +433,9 @@ export function Timeline({
   playing,
   play,
   metric,
+  pinned,
+  preview,
+  open,
   setMetric,
 }: {
   a: Run;
@@ -404,10 +445,16 @@ export function Timeline({
   playing: boolean;
   play: () => void;
   metric: Metric;
+  pinned?: number;
+  preview: boolean;
+  open: (id: number) => void;
   setMetric: (v: Metric) => void;
 }) {
   const { width: w, height: h, ref } = useSize();
-  const values = [series(a.frames, metric), series(b.frames, metric)];
+  const orders = metric === "Order outcomes";
+  const values = orders
+    ? []
+    : [series(a.frames, metric), series(b.frames, metric)];
   const peak = Math.max(1, ...values.flat().filter(Number.isFinite));
   const x = scaleLinear([0, duration], [42, w - 20]),
     y = scaleLinear(
@@ -448,87 +495,104 @@ export function Timeline({
           value={metric}
           onChange={(e) => setMetric(e.target.value as Metric)}
         >
+          <option>Order outcomes</option>
           <option value="Retries">Retries / s</option>
           <option value="On-time orders">On-time orders (%)</option>
           <option>Queue depth</option>
         </select>
-        {values.map((v, j) => (
-          <span className={"series s" + j} key={j}>
-            {j ? "With plan" : "Incident"}{" "}
-            <b>{isFinite(v[index]) ? Math.round(v[index]) : "–"}</b>
-          </span>
-        ))}
+        {orders ? (
+          <OrderLegend run={preview ? b : a} pinned={pinned} open={open} />
+        ) : (
+          values.map((v, j) => (
+            <span className={"series s" + j} key={j}>
+              {j ? "With plan" : "Incident"}{" "}
+              <b>{isFinite(v[index]) ? Math.round(v[index]) : "–"}</b>
+            </span>
+          ))
+        )}
       </div>
       <div className="plot" ref={ref}>
-        <svg width={w} height={h} aria-hidden>
-          <defs>
-            <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
-              <stop stopColor="#ff7848" stopOpacity=".24" />
-              <stop offset="100%" stopColor="#ff7848" stopOpacity=".02" />
-            </linearGradient>
-          </defs>
-          {[4, 14].map((s) => (
-            <rect
-              key={s}
-              x={x(s * 1000)}
-              width={x(6000) - x(0)}
-              y={5}
-              height={h - 28}
-              fill="#f6f8fa"
-            />
-          ))}
-          {y.ticks(3).map((k) => (
-            <g key={k}>
-              <text x="32" y={y(k) + 4} textAnchor="end">
-                {k}
-              </text>
-              <path
-                stroke="#d8dee4"
-                strokeDasharray="3 3"
-                d={`M42 ${y(k)} H${w - 20}`}
-              />
-            </g>
-          ))}
-          {x.ticks(7).map((k) => (
-            <text key={k} x={x(k)} y={h - 3} textAnchor="middle">
-              {k / 1000}s
-            </text>
-          ))}
-          <path d={fill(values[0]) || ""} fill="url(#amber)" />
-          {values.map((v, j) => (
-            <path
-              key={j}
-              d={path(v) || ""}
-              fill="none"
-              strokeWidth="2.3"
-              stroke={j ? "#008d77" : "#f26130"}
-            />
-          ))}
-          <path stroke="#273545" strokeWidth="1.5" d={`M${x(t)} 4v${h - 26}`} />
-          {values.map(
-            (v, j) =>
-              isFinite(v[index]) && (
-                <circle
-                  key={j}
-                  cx={x(t)}
-                  cy={y(v[index])}
-                  r="5"
-                  stroke="white"
-                  strokeWidth="2"
-                  fill={j ? "#008d77" : "#f26130"}
+        {orders ? (
+          <OrderReplay
+            {...{ a, b, preview, index, seek, open, w, h, pinned }}
+          />
+        ) : (
+          <>
+            <svg width={w} height={h} aria-hidden>
+              <defs>
+                <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+                  <stop stopColor="#ff7848" stopOpacity=".24" />
+                  <stop offset="100%" stopColor="#ff7848" stopOpacity=".02" />
+                </linearGradient>
+              </defs>
+              {[4, 14].map((s) => (
+                <rect
+                  key={s}
+                  x={x(s * 1000)}
+                  width={x(6000) - x(0)}
+                  y={5}
+                  height={h - 28}
+                  fill="#f6f8fa"
                 />
-              ),
-          )}
-        </svg>
-        <input
-          type="range"
-          min={0}
-          max={a.frames.length - 1}
-          value={index}
-          onChange={(e) => seek(+e.target.value)}
-          aria-label="Replay time"
-          aria-valuetext={t / 1000 + " seconds"}
-        />
+              ))}
+              {y.ticks(3).map((k) => (
+                <g key={k}>
+                  <text x="32" y={y(k) + 4} textAnchor="end">
+                    {k}
+                  </text>
+                  <path
+                    stroke="#d8dee4"
+                    strokeDasharray="3 3"
+                    d={`M42 ${y(k)} H${w - 20}`}
+                  />
+                </g>
+              ))}
+              {x.ticks(7).map((k) => (
+                <text key={k} x={x(k)} y={h - 3} textAnchor="middle">
+                  {k / 1000}s
+                </text>
+              ))}
+              <path d={fill(values[0]) || ""} fill="url(#amber)" />
+              {values.map((v, j) => (
+                <path
+                  key={j}
+                  d={path(v) || ""}
+                  fill="none"
+                  strokeWidth="2.3"
+                  stroke={j ? "#008d77" : "#f26130"}
+                />
+              ))}
+              <path
+                stroke="#273545"
+                strokeWidth="1.5"
+                d={`M${x(t)} 4v${h - 26}`}
+              />
+              {values.map(
+                (v, j) =>
+                  isFinite(v[index]) && (
+                    <circle
+                      key={j}
+                      cx={x(t)}
+                      cy={y(v[index])}
+                      r="5"
+                      stroke="white"
+                      strokeWidth="2"
+                      fill={j ? "#008d77" : "#f26130"}
+                    />
+                  ),
+              )}
+            </svg>
+            <input
+              type="range"
+              min={0}
+              max={a.frames.length - 1}
+              value={index}
+              onChange={(e) => seek(+e.target.value)}
+              aria-label="Replay time"
+              aria-valuetext={t / 1000 + " seconds"}
+            />
+          </>
+        )}
       </div>
     </section>
   );

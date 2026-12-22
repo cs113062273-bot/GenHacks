@@ -20,13 +20,18 @@ export type Settings = z.infer<typeof settings>;
 export const config = z.strictObject({ input, settings, mask: int(0, 63) });
 export type Config = z.infer<typeof config>;
 const version = z.literal("reflow.v1");
-export const request = config.extend({
+export const tuning = z.strictObject({
+ drop:z.boolean(), timeout:int(60,440).multipleOf(20), retries:int(0,3), jitter:z.boolean(),
+ queue:int(1,12), pay:int(4,12), stock:int(3,9), ledger:int(2,6)
+});
+// 64 is reserved for a paired trial carrying an explicit policy, never a preset bit mask.
+export const request = z.union([config.extend({
   version,
   // fast: plan ranked across planning seeds, two confirmations on rounds 4 and 5 (trials must be 5).
   // Offered only when GET /api/v1/capabilities lists it.
   policy: z.enum(["paired", "search", "fast"]),
   trials: int(1, 12),
-});
+}), z.strictObject({version,input,settings,mask:z.literal(64),tuning,policy:z.literal("paired"),trials:z.literal(1)})]);
 export type RequestBody = z.infer<typeof request>;
 const counts = z.strictObject({
   offered: int(),
@@ -39,7 +44,7 @@ const counts = z.strictObject({
 const interval = z.tuple([z.number(), z.number()]);
 export const trial = z.strictObject({
   index: int(1, 12),
-  mask: int(0, 63),
+  mask: int(0, 64),
   phase: z.enum(["test", "confirm"]),
   baseline: counts,
   candidate: counts,
@@ -93,7 +98,7 @@ export const job = z
     trials: z.array(trial).max(12),
     decision: z
       .strictObject({
-        mask: int(0, 63),
+        mask: int(0, 64),
         verdict: z.enum(["supported", "inconclusive", "missed"]),
         detail: z.string().min(1),
       })
@@ -112,5 +117,6 @@ export const health = z.strictObject({
 export const error = z.strictObject({ message: z.string() });
 export const capabilities = z.strictObject({
   version,
+  tunedPair: z.boolean().optional(),
   policies: z.array(z.enum(["paired", "search", "fast"])).min(1),
 });

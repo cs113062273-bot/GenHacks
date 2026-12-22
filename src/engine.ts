@@ -21,16 +21,69 @@ export const actions = [
 ];
 export const cost = (mask: number) =>
   actions.reduce((v, a, i) => v + ((mask >> i) & 1) * a.cost, 0);
+// A tunable plan. The 64 preset combinations are the lattice policyOf(0..63); every other value is a
+// custom setting supported by the paired measurement path.
+export type Policy = {
+  drop: boolean; // skip queued calls whose caller already timed out
+  timeout: number; // per-attempt timeout, ms
+  retries: number; // retries after the first attempt
+  jitter: boolean; // 10-80 ms jittered backoff instead of a fixed 5 ms
+  queue: number; // queued calls allowed per worker before new calls are refused
+  pay: number; // worker pools
+  stock: number;
+  ledger: number;
+};
+export const knobs = {
+  timeout: { min: 60, max: 440, step: 20 },
+  retries: { min: 0, max: 3, step: 1 },
+  queue: { min: 1, max: 12, step: 1 },
+  pay: { min: 4, max: 12, step: 1 },
+  stock: { min: 3, max: 9, step: 1 },
+  ledger: { min: 2, max: 6, step: 1 },
+} as const;
+export type Knob = keyof typeof knobs;
+export const policyOf = (m: number): Policy => ({
+  drop: !!(m & 1),
+  timeout: m & 2 ? 320 : 120,
+  retries: m & 4 ? 1 : 2,
+  jitter: !!(m & 4),
+  queue: 6,
+  pay: m & 8 ? 8 : 4,
+  stock: m & 16 ? 6 : 3,
+  ledger: m & 32 ? 4 : 2,
+});
+export const baseline = policyOf(0);
+// What the lab holds: the wire config plus a tuned plan when it lies off the preset lattice.
+export type Lab = Config & { policy?: Policy };
+export const planOf = (c: Lab): number | Policy => c.policy ?? c.mask;
+const samePolicy = (a: Policy, b: Policy) =>
+  (Object.keys(a) as (keyof Policy)[]).every((k) => a[k] === b[k]);
+// The preset mask a policy equals, or null when it lies off the lattice.
+export function maskOf(p: Policy) {
+  for (let m = 0; m < 64; m++) if (samePolicy(p, policyOf(m))) return m;
+  return null;
+}
+// Change points, consistent with the presets: each changed setting costs 1, each added worker
+// costs what the preset charged per worker (payment 0.5, stock 2/3, ledger 1.5).
+export function policyCost(p: Policy) {
+  return (
+    +p.drop +
+    +(p.timeout !== 120) +
+    +(p.retries !== 2 || p.jitter) +
+    +(p.queue !== 6) +
+    (p.pay - 4) / 2 +
+    ((p.stock - 3) * 2) / 3 +
+    ((p.ledger - 2) * 3) / 2
+  );
+}
+export const policyKey = (p: Policy) =>
+  `${+p.drop}${+p.jitter}.${p.timeout}.${p.retries}.${p.queue}.${p.pay}.${p.stock}.${p.ledger}`;
 export const selected = (mask: number) =>
   actions.filter((_, i) => (mask >> i) & 1);
-export const capacities = (m: number) => [
-  6,
-  8,
-  5,
-  m & 8 ? 8 : 4,
-  m & 16 ? 6 : 3,
-  m & 32 ? 4 : 2,
-];
+export const capacities = (plan: number | Policy) => {
+ const p=typeof plan==="number"?policyOf(plan):plan;
+ return [6,8,5,p.pay,p.stock,p.ledger];
+};
 export const initial: Input = {
   seed: 271,
   rate: 16,
@@ -115,7 +168,8 @@ export type Order = {
 };
 export type Stat = { offered: number; onTime: number };
 export type Result = Stat & {
-  mask: number;
+  mask: number; // preset combination, or -1 for a tuned policy off the lattice
+  policy: Policy;
   cost: number;
   waves: Stat[];
   attempts: number;
@@ -139,8 +193,14 @@ export const worst = (s: Result) =>
   Math.min(rate(s), ...s.waves.filter((v) => v.offered).map(rate));
 export const meets = (s: Result, target: number) =>
   worst(s) * 100 + 1e-9 >= target;
-export function simulate(c: Input, mask: number, detail = true): Run {
-  const cap = capacities(mask);
+export function simulate(
+  c: Input,
+  plan: number | Policy,
+  detail = true,
+): Run {
+  const p = typeof plan === "number" ? policyOf(plan) : plan;
+  const mask = typeof plan === "number" ? plan : (maskOf(p) ?? -1);
+  const cap = capacities(p);
   type Task = () => void;
   // Integer-ms timing wheel. Append in insertion order, including zero-delay callbacks.
   const calendar: (Task[] | undefined)[] = [];
@@ -172,7 +232,8 @@ export function simulate(c: Input, mask: number, detail = true): Run {
   }));
   const r: Result = {
     mask,
-    cost: cost(mask),
+    policy: p,
+    cost: mask >= 0 ? cost(mask) : policyCost(p),
     offered: orders.length,
     onTime: 0,
     waves: [0, 1].map(() => ({ offered: 0, onTime: 0 })),
@@ -200,7 +261,7 @@ export function simulate(c: Input, mask: number, detail = true): Run {
       w.calls[n]++;
       if (a > 0) w.retry[n]++;
     }
-    if (n >= 2 && waiting[n].length - head[n] >= cap[n] * 6) {
+    if (n >= 2 && waiting[n].length - head[n] >= cap[n] * p.queue) {
       if (detail)
         o.spans.push({
           node: n,
@@ -216,7 +277,7 @@ export function simulate(c: Input, mask: number, detail = true): Run {
     }
     waiting[n].push(() => {
       const start = now;
-      if (mask & 1 && now > expire) {
+      if (p.drop && now > expire) {
         if (detail)
           o.spans.push({
             node: n,
@@ -277,7 +338,7 @@ export function simulate(c: Input, mask: number, detail = true): Run {
         if (now >= deadline) return;
         r.attempts++;
         if (a > 0) r.retries++;
-        const until = Math.min(deadline, now + (mask & 2 ? 320 : 120));
+        const until = Math.min(deadline, now + p.timeout);
         let resolved = false;
         function finish(ok: boolean) {
           if (resolved) return;
@@ -289,9 +350,10 @@ export function simulate(c: Input, mask: number, detail = true): Run {
               if (f) f.onTime++;
               if (cohort >= 0) r.waves[cohort].onTime++;
             }
-          } else if (a < (mask & 4 ? 1 : 2)) {
-            const delay =
-              mask & 4 ? 10 + Math.floor(draw(c.seed, o.id, 200 + n) * 70) : 5;
+          } else if (a < p.retries) {
+            const delay = p.jitter
+              ? 10 + Math.floor(draw(c.seed, o.id, 200 + n) * 70)
+              : 5;
             if (now + delay < deadline)
               at(now + delay, () => attempt(n, a + 1));
           }
@@ -303,7 +365,7 @@ export function simulate(c: Input, mask: number, detail = true): Run {
             return;
           }
           // Without cancellation, the downstream write can run after the caller timed out.
-          if (now <= until || !(mask & 1)) call(o, n + 2, a, until, finish);
+          if (now <= until || !p.drop) call(o, n + 2, a, until, finish);
         });
       }
       call(o, 0, 0, deadline, () =>
@@ -381,3 +443,66 @@ export function validateConfig(c: Config) {
     throw Error("Sort arrival times first.");
   return c;
 }
+// Display of tunable settings, in the panel's order.
+export const settingRows = [
+  { key: "drop", title: "Drop stale work" },
+  { key: "timeout", title: "Attempt timeout" },
+  { key: "retries", title: "Retries" },
+  { key: "queue", title: "Queue limit" },
+  { key: "pay", title: "Payment pool" },
+  { key: "stock", title: "Stock pool" },
+  { key: "ledger", title: "Ledger pool" },
+] as const;
+export type RowKey = (typeof settingRows)[number]["key"];
+export function rowCost(p: Policy, k: RowKey) {
+  switch (k) {
+    case "drop":
+      return +p.drop;
+    case "timeout":
+      return +(p.timeout !== 120);
+    case "retries":
+      return +(p.retries !== 2 || p.jitter);
+    case "queue":
+      return +(p.queue !== 6);
+    case "pay":
+      return (p.pay - 4) / 2;
+    case "stock":
+      return ((p.stock - 3) * 2) / 3;
+    case "ledger":
+      return ((p.ledger - 2) * 3) / 2;
+  }
+}
+export function rowValue(p: Policy, k: RowKey) {
+  switch (k) {
+    case "drop":
+      return p.drop ? "On" : "Off";
+    case "timeout":
+      return p.timeout + " ms";
+    case "retries":
+      return p.retries === 0 ? "None" : String(p.retries);
+    case "queue":
+      return p.queue + " per worker";
+    default:
+      return p[k] + " workers";
+  }
+}
+export const fmtCost = (v: number) =>
+  Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1);
+// A tuned plan named by what it changes from the incident.
+export function policyName(p: Policy) {
+  const parts = settingRows
+    .filter((r) => rowCost(p, r.key) > 1e-9)
+    .map((r) =>
+      r.key === "drop"
+        ? r.title
+        : r.key === "retries"
+          ? `Retries ${rowValue(p, r.key)}${p.jitter ? " jittered" : ""}`
+          : `${r.title} ${rowValue(p, r.key)}`,
+    );
+  return parts.join(" + ") || "No changes";
+}
+// The same with the retry backoff spelled out, for lists outside the panel.
+export const rowDetail = (p: Policy, k: RowKey) =>
+  k === "retries" && p.retries > 0
+    ? `${p.retries}, ${p.jitter ? "jittered 10–80 ms" : "fixed 5 ms"} backoff`
+    : rowValue(p, k);

@@ -35,7 +35,7 @@
 |[Netflix concurrency-limits](https://github.com/Netflix/concurrency-limits)、[Steadybit](https://docs.steadybit.com/concepts/actions)、[k6](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/)|已有適應性併發限制、情境驗證與負載工具。這裡要求將 generator 遺漏留在分母，使用同樣的逐單輸入校正規劃。|
 |[BOCS](https://proceedings.mlr.press/v80/baptista18a.html)、[BoTorch](https://botorch.org/docs/tutorials/discrete_multi_fidelity_bo)|離散組合優化與多資訊源 KG 均有先例。本案提出的假設限於用排隊投影加配對殘差、分開確認，能否在真服務上更少誤判。|
 
-沒有重現學術系統或獨立證實商業產品優劣。只以可控制的自建 baseline 報數字。線上規劃器、訓練與後端量測規格見 [backend_prompt.md](../backend_prompt.md)。
+沒有重現學術系統或獨立證實商業產品優劣。只以可控制的自建 baseline 報數字。線上規劃器、訓練與後端量測規格見 [backend_prompt.md](../backend/specs/backend_prompt.md)。
 
 ## 實驗結果
 

@@ -12,7 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import aggregate
-from .config import LAB, NODE, cost, plan_name
+from .config import tuned_cost, LAB, NODE, cost, plan_name
 
 
 def write_json(path: Path, data, indent: int | None = 1) -> None:
@@ -123,9 +123,11 @@ def report(job: dict, rounds: list[dict], manifest: dict) -> str:
              f"target {r['settings']['target']}% · budget {r['settings']['budget']} points", "",
              "Controlled local testbed: six loopback HTTP services with injected demand and failures. No real cards, stores or "
              "customers. A verdict is not a deployment approval.", ""]
+    if "tuning" in r:
+        lines += ["Tuned settings", "", json.dumps(r["tuning"], sort_keys=True), ""]
     d = job["decision"]
     if d:
-        lines += [f"## Decision: {d['verdict']} · {plan_name(d['mask'])} (cost {cost(d['mask'])})", "", d["detail"], ""]
+        lines += [f"## Decision: {d['verdict']} · {plan_name(d['mask'])} (cost {tuned_cost(r['tuning']) if 'tuning' in r else cost(d['mask']):g})", "", d["detail"], ""]
     lines += ["## Trials", "", "| # | Phase | Plan | Incident on time | Plan on time | Rescued | Regressed | Predicted gain | Measured gain | 95% interval |",
               "|---|---|---|---|---|---|---|---|---|---|"]
     for t in job["trials"]:

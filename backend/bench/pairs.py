@@ -62,13 +62,25 @@ class PairStore:
         self.root = root
         self.allow = allow_measure
         self.measured = 0  # pairs measured in this process
+        self._archive_sha = None
+
+    @classmethod
+    def blind2_archive(cls):
+        """Reproduce the frozen run with its original binary identity. Never execute a new arm."""
+        frozen = json.loads((ROOT2 / "freeze-blind2.json").read_text())
+        digest = frozen["labBinarySha256"]
+        if frozen["split"] != "blind2" or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError("Invalid blind2 freeze record")
+        store = cls(allow_measure=False)
+        store._archive_sha = digest
+        return store
 
     def dir(self, w: Workload, t: int, mask: int) -> Path:
         return self.root / w.id / f"r{t}" / f"m{mask}"
 
     def key(self, w: Workload, t: int, mask: int, order: str, proj: Projection) -> dict:
         return {"workload": w.id, "round": t, "mask": mask, "order": order, "profile": w.profile, "tailSeed": w.tail_seed,
-                "binary": binary_sha(), "design": design_key(proj)}
+                "binary": self._archive_sha or binary_sha(), "design": design_key(proj)}
 
     def has(self, w: Workload, t: int, mask: int, order: str, proj: Projection) -> bool:
         f = self.dir(w, t, mask) / "pair.json"
@@ -107,8 +119,12 @@ class PairStore:
         if self.has(w, t, mask, order, proj):
             meta = json.loads((d / "pair.json").read_text())
             return Measured(self._load(d, "b", proj, deadline), self._load(d, "c", proj, deadline), order, meta["wall"], meta["cpu"], 0)
-        if not self.allow:
+        if not self.allow or self._archive_sha is not None:
             raise PairMissing(f"pair {w.id} r{t} m{mask} {order} not measured")
+        if (d / "pair.json").is_file():
+            old = json.loads((d / "pair.json").read_text())
+            if old["key"]["binary"] != key["binary"]:
+                raise PairMissing("A different testbed binary owns this pair. Use a separate measurement directory.")
         if d.exists():
             shutil.rmtree(d)  # an interrupted or stale pair is measured again as a whole
         d.mkdir(parents=True)

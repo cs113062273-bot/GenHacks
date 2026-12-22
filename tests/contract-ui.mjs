@@ -55,7 +55,7 @@ try {
           : snapshot.request.mask;
       const a = simulate(input, 0),
         b = simulate(input, mask);
-      const summary = ({ mask, cost, retries, ...rest }) => rest;
+      const summary = ({ mask, cost, retries, policy: settings, ...rest }) => rest;
       snapshot.status = "completed";
       snapshot.trials = [1, 2]
         .slice(0, policy === "fast" ? 2 : 1)
@@ -96,7 +96,7 @@ try {
   assert.equal(snapshot.request.policy, "paired");
   const paired = structuredClone(snapshot);
   await p.getByText(/Measured gain/).waitFor();
-  const grid = p.getByRole("table", { name: "Confirmation results by cohort" });
+  const grid = p.getByRole("table", { name: "Confirmation results by group" });
   assert.equal(await grid.locator("tbody tr").count(), 1);
   const fixture = structuredClone(snapshot);
   fixture.request.settings.target = 95;

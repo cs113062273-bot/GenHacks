@@ -4,13 +4,14 @@ import {
   arrivals,
   draw,
   simulate,
-  rank,
+  rank, policyCost,
   validateConfig,
 } from "../src/engine.ts";
 import { readFileSync } from "node:fs";
-const body = validateConfig(
-  request.parse(JSON.parse(readFileSync(0, "utf8").replace(/^\uFEFF/, ""))),
-);
+const body = request.parse(JSON.parse(readFileSync(0, "utf8").replace(/^\uFEFF/, "")));
+const tuned = "tuning" in body ? body.tuning : undefined;
+validateConfig(tuned ? {...body,mask:0} : body);
+if(tuned && policyCost(tuned)>body.settings.budget+1e-9) throw Error("Tuning exceeds budget");
 const { input: c, settings } = body;
 if (
   (body.policy === "paired" && body.trials !== 1) ||
@@ -23,9 +24,10 @@ const results = Array.from(
   { length: 64 },
   (_, m) => simulate(c, m, false).result,
 );
+if(tuned) results.push(simulate(c,tuned,false).result);
 const draws = schedule.map((_, id) => [
   ...Array.from({ length: 6 }, (_, n) =>
-    Array.from({ length: 3 }, (_, a) => {
+    Array.from({ length: tuned ? 4 : 3 }, (_, a) => {
       const k = 10 + n * 20 + a * 3;
       return [draw(c.seed, id, k), draw(c.seed, id, k + 1)];
     }),
@@ -39,6 +41,6 @@ process.stdout.write(
     schedule,
     draws,
     results,
-    ranking: rank(results, settings).map((r) => r.mask),
+    ranking: tuned ? [64] : rank(results, settings).map((r) => r.mask),
   }),
 );

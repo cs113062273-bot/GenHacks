@@ -1,4 +1,4 @@
-import { arrivals, simulate, worst } from "./engine";
+import { arrivals, simulate, worst, type Policy } from "./engine";
 import {
   Oracle,
   boundary,
@@ -12,7 +12,7 @@ import type { Input } from "../contracts/wire";
 
 // A draw on which the plan misses at the counterexample, for replay in the lab. The job's own draw is
 // preferred; otherwise a planning draw on the shifted schedule.
-function replay(c: Input, mask: number, x: number[], target: number): Input {
+function replay(c: Input, mask: number | Policy, x: number[], target: number): Input {
   const s = shift(c, x);
   const miss = (v: Input) => worst(simulate(v, mask, false).result) * 100 + 1e-9 < target;
   if (miss(s)) return s;
@@ -23,7 +23,7 @@ function replay(c: Input, mask: number, x: number[], target: number): Input {
 }
 
 self.onmessage = ({ data }) => {
-  const { input, mask, target } = data as { input: Input; mask: number; target: number };
+  const { input, mask, target } = data as { input: Input; mask: number | Policy; target: number };
   const o = new Oracle(input, target);
   const b = boundary(o, mask);
   self.postMessage({
@@ -31,6 +31,7 @@ self.onmessage = ({ data }) => {
     boundary: b,
     replay: b.counterexample && b.base >= 0.1 ? replay(input, mask, b.counterexample.x, target) : null,
   });
+  if(!data.showFrontier)return;
   const masks = Array.from({ length: 64 }, (_, m) => m);
   const rows = [];
   for (let i = 0; i < masks.length; i += 8) {

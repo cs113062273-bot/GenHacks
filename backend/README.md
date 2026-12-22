@@ -67,9 +67,9 @@ powershell -ExecutionPolicy Bypass -File backend\bench.ps1 -Step audit
 
 ### 外部系統：Online Boutique 結帳閉環
 
-**先看[最終獨立審計](../FINAL_AUDIT.md)。** 離線查驗原始結果請在專案根目錄執行 `python tests/audit_ob.py`。若需從移除注入設定的資料重新規劃，使用 `.venv\Scripts\python.exe tests/audit_ob.py --replay`。兩者都不會開啟服務或覆寫量測。下方是歷史實驗建置流程，請在獨立副本及空的 data/ob 中重建，避免舊的目錄快取與新計畫混用。report 會改寫 docs/ob-loop.json。
+**先看[最終獨立審計](FINAL_AUDIT.md)。** 離線查驗原始結果請在專案根目錄執行 `python tests/audit_ob.py`。若需從移除注入設定的資料重新規劃，使用 `.venv\Scripts\python.exe tests/audit_ob.py --replay`。兩者都不會開啟服務或覆寫量測。下方是歷史實驗建置流程，請在獨立副本及空的 data/ob 中重建，避免舊的目錄快取與新計畫混用。report 會改寫 docs/ob-loop.json。
 
-歷史版代理對一般 Unavailable 也會重試。只有確認尚未送達時才符合這組實驗的付款重試假設。這個實驗使用本機模擬商店，不可把策略用於實際付款。[修正與測試](../backend_final_prompt.md)。
+歷史版代理對一般 Unavailable 也會重試。只有確認尚未送達時才符合這組實驗的付款重試假設。這個實驗使用本機模擬商店，不可把策略用於實際付款。[修正與測試](specs/backend_final_prompt.md)。
 
 在 Google 的 [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo)（Apache-2.0，commit d2e4dbdd）上跑完整閉環：原始事故、反例搜尋、實測失敗、修復、獨立重測。七個上游服務以原生程序執行（Go、C#、Node.js、Python），cartservice 用內建記憶體模式。唯一的原始碼修改是 [productcatalog-windows.patch](ob/productcatalog-windows.patch)：把 Unix 訊號處理移到 build tag 檔，讓目錄服務能在 Windows 編譯。
 

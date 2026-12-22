@@ -179,14 +179,14 @@ function Scatter({ runs, target }: { runs: Run[]; target: number }) {
           y={H - 6}
           textAnchor="middle"
         >
-          Predicted worst cohort, median of 24 draws (%)
+          Predicted worst group, median of 24 draws (%)
         </text>
         <text
           className="axis"
           transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`}
           textAnchor="middle"
         >
-          Measured worst cohort (%)
+          Measured worst group (%)
         </text>
         {runs.map((r, i) => (
           <g

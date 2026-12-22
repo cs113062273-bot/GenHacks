@@ -30,6 +30,76 @@ const outcome = (o: Cart, i: number) =>
       ? "Rescued"
       : "Both missed";
 const modes = ["Rescued", "Regressed", "Both missed", "Both on time"];
+// One strand per changed cart. The table also includes carts with unchanged outcomes.
+function ChangedCarts({
+  arm,
+  mode,
+  select,
+}: {
+  arm: number;
+  mode: string;
+  select: (v: string) => void;
+}) {
+  const groups = modes
+    .slice(0, 2)
+    .map((name) => carts.filter((o) => outcome(o, arm) === name));
+  const [saved, lost] = groups.map((group) => group.length);
+  const pitch = 86 / (saved + lost);
+  return (
+    <div className="cartFlow">
+      <div>
+        <b>{saved + lost} carts changed outcome</b>
+        <span>
+          {saved - lost > 0 ? "+" : ""}
+          {saved - lost} net on time
+        </span>
+        <small>Each line is one cart.</small>
+      </div>
+      <svg
+        viewBox="0 0 580 110"
+        aria-label={`${saved} switched from missed to on time and ${lost} from on time to missed.`}
+        role="img"
+      >
+        {groups.map((group, i) => {
+          const before = i ? "On time" : "Missed",
+            after = i ? "Missed" : "On time";
+          const from = i ? 7 : 103 - saved * pitch,
+            to = i ? 103 - lost * pitch : 7;
+          const label = (y: number) =>
+            Math.min(96, Math.max(13, y + (group.length * pitch) / 2)) + 5;
+          const color = i ? "#ec5421" : "#009876";
+          return (
+            <g key={i} className="bundle" onClick={() => select(modes[i])}>
+              <text x={84} y={label(from)} textAnchor="end">
+                {before}
+              </text>
+              <text x={456} y={label(to)} fill={i ? "#ad370f" : "#006e54"}>
+                {group.length} {after.toLowerCase()}
+              </text>
+              {group.map((o, j) => {
+                const dy = (j + 0.5) * pitch;
+                return (
+                  <path
+                    key={o.i}
+                    d={`M98 ${from + dy} C266 ${from + dy} 280 ${to + dy} 443 ${to + dy}`}
+                    fill="none"
+                    stroke={color}
+                    strokeWidth={pitch * 0.78}
+                    opacity={mode === modes[i] ? 1 : 0.54}
+                  >
+                    <title>
+                      Order #{o.i + 1} · {before} → {after}
+                    </title>
+                  </path>
+                );
+              })}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
 export function MatchedOrders({ digest }: { digest: string | null }) {
   const [open, setOpen] = useState(false);
   const [arm, setArm] = useState(2);
@@ -44,9 +114,8 @@ export function MatchedOrders({ digest }: { digest: string | null }) {
       {open && (
         <Modal title="Matched checkout orders" close={() => setOpen(false)}>
           <p>
-            Separate audit · Payment &amp; email · Seed {raw.seed}. Four
-            40-second runs share the same carts and arrival schedule. Faults can
-            land on different calls.
+            Recorded audit · The same {carts.length} carts arrived on the same
+            schedule in four runs. Faults could hit different calls.
           </p>
           <div className="matchedRates">
             {stages.map((name, i) => (
@@ -79,6 +148,7 @@ export function MatchedOrders({ digest }: { digest: string | null }) {
               ))}
             </select>
           </div>
+          <ChangedCarts arm={arm} mode={mode} select={setMode} />
           <div className="obTabs">
             {modes.map((v) => (
               <button

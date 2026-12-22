@@ -43,7 +43,14 @@ def cost(mask: int) -> int:
     return sum(c for i, c in enumerate(COSTS) if mask >> i & 1)
 
 
+def tuned_cost(p: dict) -> float:
+    return (p["drop"] + (p["timeout"] != 120) + (p["retries"] != 2 or p["jitter"]) + (p["queue"] != 6)
+            + (p["pay"] - 4) / 2 + (p["stock"] - 3) * 2 / 3 + (p["ledger"] - 2) * 1.5)
+
+
 def plan_name(mask: int) -> str:
+    if mask == 64:
+        return "Tuned plan"
     if not mask:
         return "No change"
     return " + ".join(a for i, a in enumerate(ACTIONS) if mask >> i & 1)
