@@ -1,0 +1,15 @@
+Copyright (c) 2026 Hao. All rights reserved.
+
+The source code, documentation, measurements and images in this repository are
+published so that GenHacks 2026 organizers and judges can evaluate the project.
+
+Organizers and judges may view, download, build and run this repository for the
+purpose of evaluating the submission. No other right to copy, modify, distribute
+or use this work is granted without written permission from the author.
+
+Third-party components keep their own licenses. See public/THIRD-PARTY.txt,
+package-lock.json, backend/requirements.lock and backend/go.sum. The Azure
+Functions Invocation Trace 2021 is provided by Microsoft under CC BY 4.0.
+Online Boutique is provided by Google under Apache-2.0.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

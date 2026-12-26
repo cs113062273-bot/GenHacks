@@ -12,3 +12,9 @@ data/
 docs/*.local.md
 backend/.tools/
 .pytest_cache/
+demo-video/
+
+docs/screens/*
+!docs/screens/lab.png
+!docs/screens/order-detail.png
+!docs/screens/pressure.png

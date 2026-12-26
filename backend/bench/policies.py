@@ -357,7 +357,7 @@ def run_surrogate(ctx: Ctx, model) -> dict:
 ABLATIONS = {
     "reflow": {},
     # Historical name: residuals against the first round's projection. Both arms still share every exogenous draw,
-    # so this is not an unpaired-seed ablation (see AUDIT.md section 2).
+    # so this is not an unpaired-seed ablation.
     "abl_unpaired": {"same_round_offset": False},
     "abl_nopairwise": {"options": {"pairwise": False}},
     "abl_noprojection": {"options": {"offset": False, "features": False}},
@@ -373,7 +373,7 @@ def run_reflow(ctx: Ctx, name: str, hyper: posterior.Hyper) -> dict:
     cfg = copy.deepcopy(ABLATIONS[name])
     opts = posterior.Options(**cfg.pop("options", {}))
     h = posterior.Hyper() if cfg.pop("untrained", False) else hyper
-    settings = Settings(hyper=h, options=opts, risk=False, **cfg)  # this harness reproduces the v1 planner (PROTOCOL.md)
+    settings = Settings(hyper=h, options=opts, risk=False, **cfg)  # this harness reproduces the v1 planner
     job = {"version": "reflow.v1", "id": f"bench-{name}-{ctx.w.id}", "request": ctx.request, "status": "queued", "message": "",
            "trials": [], "decision": None}
     root = DATA / "runs" / f"T{ctx.T}-b{ctx.budget}-t{ctx.request['settings']['target']}" / name / ctx.w.id

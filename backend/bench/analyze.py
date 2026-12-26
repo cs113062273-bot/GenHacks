@@ -1,6 +1,6 @@
 """Job-level evaluation tables from benchmark results and frozen label pairs.
 
-Pre-specified primary comparison (backend/bench/PROTOCOL.md): Reflow vs sim_rank (the lab's simulator recommendation),
+Pre-specified primary comparison fixed before measurement: Reflow vs sim_rank (the lab's simulator recommendation),
 on the held-out synthetic test split, metric = final independent confirmation pass rate, job-level paired bootstrap
 (10000 resamples). Every other comparison is secondary.
 

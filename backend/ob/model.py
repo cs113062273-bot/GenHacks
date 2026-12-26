@@ -14,7 +14,7 @@ extra delay of each call on its sequential path, after the mesh policies.
 Planning draws: each draw refits on a bootstrap resample of the incident calls
 and simulates a fresh seeded workload, so the pass share carries both workload
 noise and fit uncertainty. The bootstrap resamples one observation; it does not
-carry the variation between observations (see REMEDIATION.md 10.3).
+carry the variation between observations.
 
 Planner 2 (spec.PLANNER) also reads two counters the mesh writes on its own
 dispatch path, never the injector's settings: whether a call ended because the

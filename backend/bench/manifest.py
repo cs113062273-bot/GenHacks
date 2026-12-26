@@ -134,7 +134,7 @@ def split(name: str) -> list[Workload]:
             out.append(Workload(f"ext-azure-{i}", "ext", "external", req, "", 0, f"Azure 2021 window {i}, second 3600, {len(s)} arrivals"))
         return out
     if name == "blind2":
-        # v2 blind split: six jobs per family, frozen with PROTOCOL-v2.md before any of its arms is measured.
+        # v2 blind split: six jobs per family, frozen before any of its arms is measured.
         return [make("blind2", f, j) for f in FAMILIES for j in range(6)]
     if name == "oracle":
         picks = [("bottleneck", 0), ("bottleneck", 1), ("double", 0), ("transient", 1), ("shift", 0), ("healthy", 0)]

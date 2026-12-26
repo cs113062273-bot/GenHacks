@@ -1,4 +1,4 @@
-"""v2 blind evaluation (PROTOCOL-v2.md). Stops on any missing or errored job instead of shrinking a denominator.
+"""v2 blind evaluation (docs/evaluation.md, section 4). Stops on any missing or errored job instead of shrinking a denominator.
 
 Primary, pre-registered: per-job label pass share of the locked plan (quality-ok label pairs on rounds
 101-103 with W >= tau, divided by the quality-ok label pairs), Reflow v2 minus sim_rank, job-level

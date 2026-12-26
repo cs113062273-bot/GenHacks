@@ -1,4 +1,4 @@
-"""Adapt Azure Functions Invocation Trace 2021 (Microsoft, CC BY 4.0). See docs/decision.md."""
+"""Adapt Azure Functions Invocation Trace 2021 (Microsoft, CC BY 4.0). See docs/evaluation.md."""
 import csv, math, json, sys
 from pathlib import Path
 starts=[43200*i for i in range(28)]

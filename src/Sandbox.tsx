@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   FlaskConical,
   RefreshCw,
@@ -18,7 +18,7 @@ import {
   type Job,
   type Trial,
 } from "../contracts/wire";
-import { rate, worst, cost, policyName, policyCost, rowCost, rowDetail, settingRows, validateConfig, type Lab, type Result } from "./engine";
+import { rate, worst, cost, policyName, policyCost, rowCost, rowDetail, settingRows, simulate, validateConfig, type Lab, type Result } from "./engine";
 import savedSearch from "../docs/evidence/seed-271/search.json";
 import savedFast from "../docs/evidence/seed-271/fast.json";
 import { planName, labName, pct, signed } from "./common";
@@ -247,6 +247,82 @@ function lowestSearchRate(search: Trial[], mask: number, target: number) {
     .sort((a, b) => rate(a) - rate(b))[0];
 }
 
+// One replay on the requested seed: the simulator can forecast it order for order.
+function Forecast({ report }: { report: Job }) {
+  const { request, trials } = report;
+  const trial = trials[0];
+  const forecast = useMemo(
+    () =>
+      simulate(
+        request.input,
+        "tuning" in request ? request.tuning : request.mask,
+      ).result,
+    [request],
+  );
+  if (!trial || forecast.offered !== trial.candidate.offered) return null;
+  const cells = [
+    { label: "Incident, measured", counts: trial.baseline, tone: "loss" },
+    { label: "Plan, simulated", counts: forecast, tone: "" },
+    { label: "Plan, measured", counts: trial.candidate, tone: "gain" },
+  ];
+  return (
+    <div className="forecast" role="group" aria-label="Simulated and measured on-time orders">
+      {cells.map(({ label, counts, tone }) => (
+        <div key={label}>
+          <span>{label}</span>
+          <b className={tone}>{pct(rate(counts))}</b>
+          <small>
+            {counts.onTime} of {counts.offered} on time
+          </small>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const services = ["Gateway", "Checkout", "Inventory", "Stock DB", "Payment", "Ledger"];
+
+/** The order schedule both arms receive, filled up to the reported arm time less about 1 s of service start-up. */
+function RunProgress({ report }: { report: Job }) {
+  const { input } = report.request;
+  const columns = useMemo(() => {
+    const counts = Array<number>(96).fill(0);
+    simulate(input, 0).orders.forEach((o) => counts[Math.floor(o.at / 250)]++);
+    return counts;
+  }, [input]);
+  const [, name, arm, seconds] =
+    report.message.match(/measuring (Plan|Incident) arm.*?arm ([12]) of 2 · (\d+) s/) ?? [];
+  if (!name) return null;
+  const top = Math.max(1, ...columns);
+  const order = arm === "1" ? [name, name === "Plan" ? "Incident" : "Plan"] : [name === "Plan" ? "Incident" : "Plan", name];
+  return (
+    <div className="runProgress">
+      <ul aria-label="Services">
+        {services.map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ul>
+      {order.map((label, k) => {
+        const sent = k + 1 < +arm ? 24 : k + 1 === +arm ? Math.max(0, +seconds - 1) : 0;
+        return (
+          <div className="runLane" key={label}>
+            <b>{label === "Plan" ? "With plan" : "Incident"}</b>
+            <div aria-hidden="true">
+              {columns.map((n, i) => (
+                <i key={i} className={i / 4 < sent ? "sent" : ""} style={{ height: (100 * n) / top + "%" }} />
+              ))}
+            </div>
+            <small>{sent >= 24 ? "Sent" : sent ? sent + " s" : "Next"}</small>
+          </div>
+        );
+      })}
+      <small>
+        {columns.reduce((a, b) => a + b, 0)} orders on the same schedule, sent to six HTTP services in each run
+      </small>
+    </div>
+  );
+}
+
 function DecisionEvidence({ report }: { report: Job }) {
   const { decision, request, trials } = report;
   if (!decision) return null;
@@ -257,14 +333,22 @@ function DecisionEvidence({ report }: { report: Job }) {
   const seen = search.filter((t) => mask === 0 || t.mask === mask).length;
   const checks = trials.filter((t) => t.phase === "confirm" && t.mask === mask);
   const target = request.settings.target;
+  const single =
+    request.policy === "paired" &&
+    verdict === "inconclusive" &&
+    checks.length === 1 &&
+    [checks[0].candidate, ...checks[0].candidate.waves].every(
+      (g) => g.onTime * 100 >= g.offered * target,
+    );
   const low =
     verdict === "inconclusive" && lowestSearchRate(search, mask, target);
   return (
     <section className="decisionEvidence" aria-label="Decision evidence">
       <div className="decisionTitle" data-verdict={verdict}>
-        <strong>{verdict}</strong>
+        <strong>{single ? "Target met in 1 replay" : verdict}</strong>
         <span>{"tuning" in request ? policyName(request.tuning) : planName(mask)}</span>
       </div>
+      {request.policy === "paired" && <Forecast report={report} />}
       {request.policy !== "paired" && (
         <div className="planDelta">
           {added !== 0 && <span>Added · {planName(added)}</span>}
@@ -342,7 +426,7 @@ function DecisionEvidence({ report }: { report: Job }) {
           </span>
         </button>
       )}
-      <p>{decision.detail}</p>
+      <p>{decision.detail.replaceAll("worst cohort", "worst group")}</p>
     </section>
   );
 }
@@ -767,6 +851,7 @@ export function Sandbox({
                   {progressText(report)}
                 </div>
               )}
+              {active(report) && !offline && <RunProgress report={report} />}
               {active(report) && !offline && (
                 <button
                   className="outline"

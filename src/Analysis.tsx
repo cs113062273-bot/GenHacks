@@ -528,7 +528,7 @@ export function Orders({
                 <option key={f}>{f}</option>
               ))}
             </select>
-            {matches.length} orders
+            {matches.length}&nbsp;{matches.length === 1 ? "order" : "orders"}
           </div>
           <div className="scroll" key={query + filter}>
             {matches.map((o) => (

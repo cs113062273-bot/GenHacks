@@ -31,11 +31,15 @@ export function Why({
   const chosen = list.find((r) => r.mask === c.mask)!;
   const cheaper = list.filter((r) => r.cost < chosen.cost),
     target = c.settings.target;
+  const parts = actions.filter((_, i) => c.mask & (1 << i));
   const ablations = actions.flatMap((a, i) =>
     c.mask & (1 << i)
       ? [
           {
-            label: "Without “" + a.title + "”",
+            label:
+              parts.length === 2
+                ? "Only “" + parts.find((x) => x !== a)!.title + "”"
+                : "Without “" + a.title + "”",
             r: list.find((r) => r.mask === (c.mask ^ (1 << i)))!,
           },
         ]
@@ -43,9 +47,9 @@ export function Why({
   );
   const base = list.find((r) => r.mask === 0)!;
   const examples = [
+    ...(c.mask ? [{ label: "Incident", r: base }] : []),
+    ...(ablations.length > 1 ? ablations : []),
     { label: "Selected plan", r: chosen },
-    ...ablations,
-    ...(ablations.length > 1 ? [{ label: "Incident", r: base }] : []),
   ];
   const passed = rows.filter((r) => meets(r.after, target)).length;
   const never = success[0].reduce(
@@ -90,6 +94,7 @@ export function Why({
           <tr>
             <th>Same traffic</th>
             <th>On time</th>
+            <th>vs incident</th>
             <th>Worst rate</th>
           </tr>
         </thead>
@@ -99,6 +104,15 @@ export function Why({
               <td>{label}</td>
               <td>
                 {r.onTime} / {r.offered}
+              </td>
+              <td>
+                {r === base ? (
+                  "—"
+                ) : (
+                  <b className={r.onTime > base.onTime ? "gain" : "loss"}>
+                    {signed(r.onTime - base.onTime)}
+                  </b>
+                )}
               </td>
               <td>{pct(worst(r))}</td>
             </tr>

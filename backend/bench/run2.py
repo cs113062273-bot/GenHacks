@@ -1,10 +1,10 @@
 """v2 benchmark: policies on a split with the pair-level store, then three frozen label pairs per locked plan.
 
-    python backend/bench/run2.py blind2                    # every policy of PROTOCOL-v2.md
+    python backend/bench/run2.py blind2                    # every blind-evaluation policy
     python backend/bench/run2.py blind2 --only blind2-double-3
     python backend/bench/run2.py test --policies reflow --dry   # development replay without measuring
 
-Policies (PROTOCOL-v2.md):
+Policies:
   sim_rank   the lab's simulator recommendation, confirmed on rounds T-1, T (2 pairs)
   sim_rank5  the same plan confirmed on all five rounds (same measurement budget as the adaptive planners)
   ens_rank   the planning ensemble's choice before any measurement, confirmed on rounds T-1, T (2 pairs)
