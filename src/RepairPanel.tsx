@@ -31,7 +31,7 @@ export function Repair({config,x,step,replay}:Props){
  const rows=checks[step];
  useEffect(()=>{
    if(rows)return;
-   const id=setTimeout(()=>worker.current?.postMessage({config,x,step}),90);
+   const id=setTimeout(()=>worker.current?.postMessage({config,x,step}),350);
    return ()=>clearTimeout(id);
  },[step,rows]);
  const active=pick??(rows?rows.findIndex(r=>r.before===Math.min(...rows.map(r=>r.before))):0);
@@ -48,7 +48,7 @@ export function Repair({config,x,step,replay}:Props){
  const cost=result?.cost??0;
  const changes=plan?settingRows.filter(({key})=>rowDetail(current,key)!==rowDetail(plan,key)):[];
  return <section className="repair">
-   <div className="row"><h3>Repair the break</h3><span className="row"><small>{cached?"Saved search":"Local search"}</small>{rows&&pair&&<button className="saveCheck" aria-label="Export paired simulation" title="Export paired simulation" onClick={()=>download("reflow-repair.json",{version:"reflow.v1",source:"simulation",origin:config,breakingChange:x,step,search:result,rounds:[501,524],pairs:rows,selected:active+1,config:{input:pair.input,settings:{target,budget:Math.max(budget,Math.ceil(cost-1e-9))},mask:0,policy:plan}})}><Download/></button>}</span></div>
+   <div className="row"><h3>Repair the break</h3><span className="row"><small>{cached?"Saved search":"Local search"}</small><button className="saveCheck" disabled={!rows||!pair} aria-label="Export paired simulation" title="Export paired simulation" onClick={()=>rows&&pair&&download("reflow-repair.json",{version:"reflow.v1",source:"simulation",origin:config,breakingChange:x,step,search:result,rounds:[501,524],pairs:rows,selected:active+1,config:{input:pair.input,settings:{target,budget:Math.max(budget,Math.ceil(cost-1e-9))},mask:0,policy:plan}})}><Download/></button></span></div>
    {error?<p role="alert">Repair search stopped. Reopen this dialog to retry.</p>:!result?<p role="status"><LoaderCircle className="spin"/> Testing changes at the original and breaking loads…</p>:!plan?
      <p>No setting cleared both loads in this search. Try lowering the target or changing the workload.</p>:<>
      <p className="repairMeta">Tuned for step 10 · Cost <b>{fmtCost(cost)}</b> {cost>budget?" / "+budget+" budget": "points"}{!result.preset?" · No preset qualified":""}</p>
@@ -66,7 +66,7 @@ export function Repair({config,x,step,replay}:Props){
      <small>Top · current　Bottom · repair　{rows&&to<NEED?"Below 22-pass goal":"Select a pair"}</small>
      <div className="pairedDetail">
        {pair?<><div className="row"><b>Draw {active+1} · Worst group</b><strong>{percent(pair.before)} → <span className={pass(pair.after)?"gain":"loss"}>{percent(pair.after)}</span></strong></div>
-       <span>{pair.rescued} rescued · {pair.regressed} regressed vs current · {pass(pair.after)?"Pass":"Miss"} at {target}%</span></>:"Matching orders…"}
+       <span>{pair.rescued} rescued · {pair.regressed} regressed vs current · {pass(pair.after)?"Pass":"Miss"} at {target}%</span></>:<><div className="row"><b>Worst group</b><strong>…</strong></div><span>Matching orders…</span></>}
      </div>
      <button className="primary" disabled={!pair||cost>10} onClick={()=>pair&&replay(pair.input,plan)}>
        {cost>10?"Above the 10-point limit":cost>budget?"Raise budget to "+Math.ceil(cost-1e-9)+" & replay":"Replay with repair"} <ArrowRight/>
